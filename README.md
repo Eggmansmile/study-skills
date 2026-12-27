@@ -51,6 +51,8 @@ A question from a fluid machinery course, answered by Claude Sonnet, once withou
 
 The skill added the formula, defined every symbol and said how to raise NPSHa. The difference is modest. Both answers went over the 180-word limit (191 and 196 words).
 
+For a longer test, see [rewriting a rough note](examples/cavitation-rewrite.md).
+
 ## Research (onderzoek)
 
 Every rule has a row with its source, a status (read in full, abstract only, guideline or preference) and its limits, including counter-evidence:
