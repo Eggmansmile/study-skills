@@ -23,6 +23,14 @@ Stijlafspraak, geen bewezen leerwinst (zie `onderzoek.md`). `scripts/stijlcheck.
 | drie synoniemen op een rij, *zou mogelijk kunnen* | één woord, *kan* |
 | fungeert als, beschikt over | is, heeft |
 | weggelaten *die, dat, omdat* | laat de kleine woorden staan |
+| delve, intricate, pivotal, showcase, underscore, testament, tapestry, serves as, stands as, boasts | het gewone woord, *is* of *has* |
+| *-ing*-staart (*…, highlighting its importance*) | (schrap), of een zin met een gevolg dat uit het feit volgt |
+| hangt samen met, is linked to, is associated with | het precieze verband (*veroorzaakt, verlaagt*) als de bron dat geeft; enkel bij een correlatie mag het |
+| experts say, studies show, onderzoek toont aan (zonder bron) | de bron en haar resultaat, anders schrappen |
+| Goede vraag!, Hopelijk helpt dit, Great question!, I hope this helps, verwijzing naar trainingsdata of kennisgrens | (schrap) |
+| Here's the thing, Let's dive in, some might say, Ultimately, less X, more Y | (schrap, begin met het feit) |
+| could potentially, might arguably | één woord: *can, may* |
+| opeenvolgende zinnen met dezelfde opening die als losse opsomming klinken | voeg ze samen, met behoud van de vaste term |
 
 Wissel zinslengte af, zodat de tekst niet robotachtig klinkt. Hoogstens één alledaagse analogie per begrip.
 

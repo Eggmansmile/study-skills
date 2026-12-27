@@ -74,6 +74,18 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Examenvragen en korte voorbeelden enkel op vraag (secties 3 en 7) | voorkeur, tegen het bewijs voor voorbeelden (Rawson 2015) en zelftesten (Yang 2021) in als standaard | P; Ruben, 2026-12-27 |
 | Uitgewerkt voorbeeld enkel waar het iets toevoegt: meerdere stappen, teken, eenheden of formulekeuze (sectie 3) | [Barbieri e.a. (2023)](https://doi.org/10.1007/s10648-023-09745-1): g = 0,48 in 55 studies | A / O (wiskunde); P; Ruben, 2026-12-27 |
 
+## Humanizer en zijn bronnen (27-12-2026)
+Audit van [`blader/humanizer`](https://github.com/blader/humanizer) (commit 772ddef, 26 patronen) door Gemini Helium; de bronnen zijn via een agent op abstract of pagina gelezen (A). Geen ervan meet begrip bij lezers.
+
+| Bron | Wat ze toont | Gevolg |
+|---|---|---|
+| [Wikipedia, Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) | Veldgids om AI-tekst te herkennen; noemt de tekens zelf mogelijke signalen, geen bewijs | Herkomst van de extra rijen in `ai-tics.md`; status P |
+| [Rallapalli e.a. (2026)](https://aclanthology.org/2026.findings-emnlp.1375/), 11 modellen, 8 genres | Stijlkenmerken hangen af van model en genre | Steunt "los woord telt niet, opeenstapeling wel" |
+| [El Attar e.a. (2026)](https://arxiv.org/abs/2606.04177), 30 modellen, 10 domeinen | De meeste herkenningskenmerken hangen af van de context | Idem |
+| [Blinde vergelijking, issue 229](https://github.com/blader/humanizer/issues/229) | AI-jury koos de herschrijving in 16 van 16 paren; jury uit één modelfamilie, geen mensen | Niet als bewijs gebruiken |
+
+Niet overgenomen: feiten uit eigen kennis toevoegen (tegen sectie 1, bronbinding), passief vermijden ([Martínez e.a. 2022](https://doi.org/10.1016/j.cognition.2022.105070) vond geen nadeel), koppeltekens en kromme aanhalingstekens (niet relevant voor Typst/LaTeX en NL).
+
 ## Leren met een samenvatting
 - Zelf ophalen wint van herlezen na dagen: [Roediger & Karpicke (2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x) (A); [Rowland (2014)](https://doi.org/10.1037/a0037559) g = 0,50 (O); [Donoghue & Hattie (2021)](https://doi.org/10.3389/feduc.2021.581216), 242 studies: gespreid oefenen en toetsen best, samenvatten en onderlijnen minst (A).
 - Afleiding: schrijft een AI de hele samenvatting, dan valt een deel van het leereffect waarschijnlijk weg. Daarom beslist Ruben en overhoort hij zichzelf.
@@ -114,6 +126,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.23: humanizer-patronen in `ai-tics.md` en `stijlcheck.py`, bronnen toegevoegd | vraag van Ruben (P) |
 | 2026-12-27 | 0.6.22: uitgewerkt voorbeeld niet meer automatisch, enkel als het iets toevoegt | keuze van Ruben |
 | 2026-12-27 | 0.6.21: uitgewerkt voorbeeld weer standaard bij een nieuw soort berekening | keuze van Ruben: betere context, ook al wordt de tekst langer |
 | 2026-12-27 | 0.6.20: mechanisme ook bij een trend uit grafiek of formule; bronvoorbeeld niet verder uitwerken; verouderde rij "voegt niets toe" geschrapt | test met 0.6.19 (één run); vraag van Ruben om te herstellen wat nodig is |
