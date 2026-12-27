@@ -100,6 +100,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.3.29: andere vakken enkel als de bronnen van het vak het niet uitleggen | vraag van Ruben (P) |
 | 2026-12-27 | 0.3.28: niet enkel de slides lezen, ook notities en samenvattingen | vraag van Ruben (P) |
 | 2026-12-27 | 0.3.27: de formule enkel bij een foute poging, en *Probeer dit:* vraagt precies één handeling | extern rapport: 0.3.26 vroeg drie stappen ineens, tegen het eigen voorbeeld in, en gaf zonder poging de formulekeuze weg, die trap 2 is (redenering) |
 | 2026-12-27 | 0.3.26: een hint toont de formule van de foute of eerste stap in een eigen blok, met symbolen, en eindigt met *Probeer dit:* | Ruben: de hint hielp niet om verder te rekenen (P, T). Past bij Wisniewski e.a. (2020): feedback met veel informatie werkt beter. De uitkomst blijft verborgen |

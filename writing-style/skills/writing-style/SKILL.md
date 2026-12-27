@@ -9,7 +9,7 @@ De lezer moet de stof na één keer lezen begrijpen en op het examen kunnen gebr
 
 ## 1. Bronnen
 - Volgorde: slides, Rubens notities, andere samenvattingen, labotekst, pas dan naslagwerk. Engelse vaktermen, afkortingen en symbolen blijven letterlijk (*ground*, AI, EU). Heeft de cursus een vast Nederlands woord, gebruik dan dat (*spoel*, niet *bobine*).
-- **Lees nooit enkel de slides.** Zoek bij het schrijven, herschrijven of verbeteren van een uitleg het begrip (Nederlands en Engels, `rg`) ook in zijn notities en in de andere samenvattingen, ook die van andere vakken, en haal daar het mechanisme en het gebruik uit. Bij enkel inkorten dienen ze als controle en voeg je niets toe. Zeg in één regel wat je waar haalde. Bij tegenspraak winnen de slides, en een fout die je in een bron ziet meld je.
+- **Lees nooit enkel de slides.** Zoek bij het schrijven, herschrijven of verbeteren van een uitleg het begrip (Nederlands en Engels, `rg`) ook in zijn notities en in de samenvattingen van dat vak, en haal daar het mechanisme en het gebruik uit. Kijk pas bij andere vakken als die bronnen het niet uitleggen. Bij enkel inkorten dienen ze als controle en voeg je niets toe. Zeg in één regel wat je waar haalde. Bij tegenspraak winnen de slides, en een fout die je in een bron ziet meld je.
 - Beter uitleggen dan de slide mag, zolang fysica en eenheden kloppen. Een goede zin van Ruben wijzig je pas na akkoord.
 - Geen "(slide 6)" of paginanummers in tekst of bijschriften, tenzij het zijn eigen notitie is.
 - Staat iets niet in de bron, zet dan `TODO` en meld het in de chat. Vul het gat nooit zelf op. In een laboverslag laat je het veld leeg, zonder `TODO`.
