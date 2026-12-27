@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Haalt een figuur uit een slide-PDF als PNG die prismantis in de chat tekent (pad zonder spaties, < 2 MB).
+# slidefig <pdf> <pagina>                  hele pagina, witrand weg
+# slidefig <pdf> <pagina> X Y B H          uitsnede in hele % van de pagina (links, boven, breedte, hoogte)
+# slidefig -i <pdf> <pagina>               ingebedde beelden (pdfimages), vanaf 250x150 px
+set -euo pipefail
+fout() { echo "slidefig: $*" >&2; exit 1; }
+mode=page
+while [[ ${1:-} == -* ]]; do case $1 in -i) mode=img;; -h|--help) sed -n '2,5p' "$0"; exit 0;; *) sed -n '2,5p' "$0" >&2; exit 2;; esac; shift; done
+[[ $# -eq 2 || ( $# -eq 6 && $mode == page ) ]] || { sed -n '2,5p' "$0" >&2; exit 2; }
+pdf=$1; shift; [[ -f $pdf ]] || fout "bestand niet gevonden: $pdf"
+n=(); for a in "$@"; do [[ $a =~ ^[0-9]{1,5}$ ]] || fout "geen geheel getal: $a"; n+=($((10#$a))); done
+p=${n[0]}; max=$(pdfinfo "$pdf" | awk '/^Pages:/{print $2}')
+(( p >= 1 && p <= max )) || fout "pagina $p bestaat niet (1 tot $max)"
+out=/tmp/claude-$(id -u)/figs; mkdir -p -m 700 "${out%/*}"; mkdir -p "$out"; find "$out" -type f -mtime +30 -delete
+naam=$(basename "$pdf" .pdf | tr -cs 'A-Za-z0-9\n' '-' | cut -c1-40)$(printf %s "$pdf" | md5sum | cut -c1-4)-p$p
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+klaar() { # bron doel [magick-opties]
+  local px kl
+  for kl in PNG24 PNG8; do for px in 1600 1100; do
+    magick "$1" -background white -alpha remove -alpha off "${@:3}" -bordercolor white -border 12 -resize "${px}x${px}>" "$kl:$2"
+    (( $(stat -c%s "$2") < 2000000 )) && { echo "![$(basename "$2" .png)]($2)"; return; }
+  done; done
+  fout "blijft groter dan 2 MB: $2"
+}
+if [[ $mode == img ]]; then
+  pdfimages -png -f "$p" -l "$p" "$pdf" "$tmp/i"; gevonden=0
+  mapfile -t rij < <(pdfimages -list -f "$p" -l "$p" "$pdf" | awk 'NR>2 {print $2, $3}')
+  for r in "${!rij[@]}"; do
+    read -r k type <<<"${rij[r]}"; [[ $type == image ]] || continue
+    f=$tmp/i-$(printf %03d "$k").png; [[ -e $f ]] || continue
+    read -r w h kleuren < <(magick identify -format '%w %h %k\n' "$f")
+    (( w >= 250 && h >= 150 )) || continue
+    volgende=${rij[r+1]:-}
+    if [[ $volgende == *" smask" ]]; then   # pdfimages bewaart de transparantie apart: zet ze terug
+      magick "$f" \( "$tmp/i-$(printf %03d "${volgende% *}").png" -resize "${w}x${h}!" \) -alpha off -compose CopyOpacity -composite "$tmp/m.png"
+      magick "$tmp/m.png" -background white -alpha remove -alpha off "$f"
+      kleuren=$(magick identify -format '%k' "$f")
+    fi
+    (( kleuren > 1 )) || continue
+    klaar "$f" "$out/$naam-i$k.png"; gevonden=1
+  done
+  (( gevonden )) || fout "geen bruikbaar ingebed beeld: waarschijnlijk vectorwerk, gebruik de pagina of een uitsnede"
+else
+  crop=(); s=
+  pdftoppm -r 200 -png -singlefile -f "$p" -l "$p" "$pdf" "$tmp/p"
+  if (( ${#n[@]} == 5 )); then
+    (( n[3] > 0 && n[4] > 0 && n[1] + n[3] <= 100 && n[2] + n[4] <= 100 )) || fout "uitsnede valt buiten de pagina"
+    read -r w h < <(magick identify -format '%w %h\n' "$tmp/p.png")
+    crop=(-crop "$((w*n[3]/100))x$((h*n[4]/100))+$((w*n[1]/100))+$((h*n[2]/100))" +repage); s=-${n[1]}-${n[2]}-${n[3]}-${n[4]}
+    (( $(magick "$tmp/p.png" "${crop[@]}" -format '%k' info:) > 1 )) || fout "uitsnede is leeg"
+  fi
+  klaar "$tmp/p.png" "$out/$naam$s.png" "${crop[@]}" -trim +repage
+fi
