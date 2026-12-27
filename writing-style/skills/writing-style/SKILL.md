@@ -16,6 +16,7 @@ De lezer moet de stof na één keer lezen begrijpen en op het examen kunnen gebr
 ## 2. Proza of lijst?
 Lopende tekst is de standaard, zeker voor redeneringen, mechanismen, de bespreking van een figuur en definities die op elkaar voortbouwen.
 - **Lijst:** alleen voor gelijksoortige items (types, kenmerken, stappen) waarvan geen enkel item een ander verklaart. Een inleidende zin zegt wat ze opsomt. Een vette kern vooraan mag als ze het opzoeken versnelt, details komen in subbullets (vanaf 2). Hoogstens 6 items, behalve bij werkstappen, en nooit dieper dan één niveau subbullets. Voor- en nadelen als `*Voordelen:*` en `*Nadelen:*`.
+- **Eigenschappen:** drie of meer losse eigenschappen van een onderdeel (*cheapest, reliable, single-use*) zet je in bullets, ook als de bron ze in een zin heeft en ook bij inkorten. Wat een eigenschap verklaart of eruit volgt, blijft erbij in een volle zin.
 - **Tabel:** een vergelijking over meerdere eigenschappen.
 
 *Fout:* bullets "Emissies: +200%", "Energy intensity: -50%", "Carbon intensity: daalt traag".
