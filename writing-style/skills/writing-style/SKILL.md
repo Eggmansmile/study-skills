@@ -42,7 +42,7 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 2. **Maak oorzaak en tegenstelling zichtbaar** met *omdat, doordat, waardoor, dus, maar, terwijl*. Sla geen schakel over en gebruik geen pijlenketens. *Ook, daarnaast, bovendien* tonen geen verband: schrap ze waar het kan.
    *Fout:* Stroom stijgt → I²R stijgt → sensor warmt op → meetfout.
    *Goed:* De meetstroom ontwikkelt vermogen $P = I^2 R$, waardoor de sensor zichzelf opwarmt en de meting te hoog uitvalt.
-3. **Gewone woorden, exacte vaktermen.** Herhaal de term in plaats van te variëren of vaag "dit" te schrijven. Weinig nieuwe begrippen per zin.
+3. **Gewone woorden, exacte vaktermen.** Herhaal de term in plaats van te variëren. Begin een zin niet met een los *dit, dat* of *deze*, maar noem het ding (*die spanningsval*). Weinig nieuwe begrippen en hoogstens één nieuwe logische stap per zin. Stapel niet meer dan 3 naamwoorden of samenstellingsdelen (*rotorstroom-koppelkarakteristiekafwijking*).
 4. **Bekend vóór nieuw:** begin met wat de vorige zin al noemde. Een passieve zin mag als die beter aansluit.
 5. **"Je"**, behalve in een laboverslag.
 6. **Geen puntkomma of dubbele ontkenning:** maak er twee zinnen of een bevestigende zin van.
@@ -61,6 +61,11 @@ Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *
 
 ## 7. Condenseren en herschrijven
 - **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Controleer in beide richtingen: elk feit uit de bron staat nog in je tekst, en elke bewering in je tekst staat in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft", "max. 180 woorden"), mik dan op 70 % van die grens, schrap in een tweede ronde bijzaken en herhaling, en tel je woorden na met `scripts/stijlcheck.py`. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest). Ook zonder gevraagde lengte wordt een herschrijving niet langer dan de bron, tenzij er een schakel of rekenstap ontbrak.
+- **Mechanisme behouden, context schrappen.** Zet bij het inkorten eerst de keten oorzaak → mechanisme → gevolg vast. Schrap enkel context, herhaling of een nevenonderwerp.
+  *Te lang:* Het is goed om te weten wat er bij belasting gebeurt. Als de belasting van de generator stijgt, dan neemt de ankerstroom toe. Door die hogere stroom wordt de spanningsval $I_a R_a$ over de ankerwikkeling groter, en dat heeft als gevolg dat de klemspanning lager wordt.
+  *Te kort:* Bij hogere belasting daalt de klemspanning.
+  *Goed:* Bij hogere belasting stijgt de ankerstroom, waardoor de spanningsval $I_a R_a$ groeit en de klemspanning daalt.
+- **Twee passes bij moeilijke stof:** schrijf eerst de volledige redenering uit en schrap daarna pas. Pers in de tweede pass nooit twee oorzaak-gevolgstappen in één bijzin.
 - Geef eerst per hoofdstuk een lijst (oud, nieuw, reden, woordwinst) en herschrijf pas na akkoord. Een screenshot van één stuk is het akkoord voor dat stuk.
 - Korter maken is niet in bullets hakken: mechanismen en argumenten blijven proza (sectie 2).
 - Uitgewerkte oefening materiaalselectie (Ashby): volg `references/ashby.md`.
@@ -78,4 +83,5 @@ Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *
 ## 9. Controle
 1. Bedenk per deel een examenvraag en kijk of de tekst alleen genoeg is om ze te beantwoorden. Zo niet, voeg de ontbrekende definitie, schakel of het voorbeeld toe. Vlot lezen bewijst niet dat de tekst begrepen wordt. Bij een volledige samenvatting of hoofdstuk beantwoordt een verse lezer die vragen: een worker of agent die enkel de tekst (zonder de modelantwoorden) en de vragen krijgt, alleen uit die tekst antwoordt en bij elk antwoord de gebruikte zin citeert. Geen zin om te citeren telt als niet beantwoord. Herstel wat hij fout of niet kan beantwoorden.
 2. Doe de schraptest, vooral op de eerste en laatste zin van elke alinea. Ook bij tekst van een worker.
-3. Draai bij langere tekst en bij een woordgrens `python3 <skill-map>/scripts/stijlcheck.py <bestand>` (of `-` via stdin). Het script telt de prozawoorden en herkent alleen vaste woorden, dus jij beslist per melding.
+3. Doe de tussenstaptest: staat bij elk gevolg (*daalt, stijgt, blokkeert, faalt*) het directe mechanisme in dezelfde of de vorige zin? Zo niet, dan is er te hard ingekort.
+4. Draai bij langere tekst en bij een woordgrens `python3 <skill-map>/scripts/stijlcheck.py <bestand>` (of `-` via stdin). Het script telt de prozawoorden en herkent alleen vaste woorden, dus jij beslist per melding.

@@ -67,6 +67,9 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Losse AI-woorden tellen enkel in een opeenstapeling | [arXiv 2606.04177](https://arxiv.org/abs/2606.04177): veel AI-signalen hangen af van model en genre | O; enkel abstract gelezen |
 | Inhoud vergelijken voor en na het herschrijven | idee uit [`blader/humanizer`](https://github.com/blader/humanizer) en [`Dodaios/ste80-humanizer`](https://github.com/Dodaios/ste80-humanizer) (GitHub); geen lezerstest gevonden | P |
 | Werkstappen: voorwaarde eerst, één handeling per stap | [Simplified Technical English](https://www.asd-ste100.org/); [Shubert e.a. (1995)](https://doi.org/10.2190/wg69-d74b-4dll-2wbk) en een [studie met 175 vliegtuigmecaniciens](https://doi.org/10.1177/154193129604000502) vonden beter begrip, vooral bij moeilijke teksten | O; enkel abstract of zoeksamenvatting, onderhoudsteksten |
+| Mechanisme behouden, context schrappen, met drieluik als voorbeeld (sectie 7); tussenstaptest (sectie 9) | vraag van Ruben; voorbeelden sturen stijl sterker ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)); sluit aan bij [Clark e.a. (2026)](https://arxiv.org/abs/2610.29162) | P / C; regels zelf niet getest |
+| Eerst uitleggen, dan pas inkorten (sectie 7) | redenering: tegelijk uitleggen en inkorten geeft dichte tekst | P; geen studie over twee passes |
+| Geen los verwijswoord, max. 3 gestapelde naamwoorden, één logische stap per zin (sectie 4) | [ASD-STE100](https://www.asd-ste100.org/), enkel deze structuurregels, niet de woordenlijst; één idee per zin ook bij [Google](https://developers.google.com/tech-writing/one/short-sentences) | C; Engelse onderhoudsteksten, naar het Nederlands afgeleid |
 
 ## Leren met een samenvatting
 - Zelf ophalen wint van herlezen na dagen: [Roediger & Karpicke (2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x) (A); [Rowland (2014)](https://doi.org/10.1037/a0037559) g = 0,50 (O); [Donoghue & Hattie (2021)](https://doi.org/10.3389/feduc.2021.581216), 242 studies: gespreid oefenen en toetsen best, samenvatten en onderlijnen minst (A).
@@ -108,6 +111,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.17: mechanisme behouden bij inkorten, voorbeeld in drie versies, twee passes, drie STE100-structuurregels, tussenstaptest | vraag van Ruben |
 | 2026-12-27 | 0.6.16: onderzoeksrijen uit zelf geopende studies erbij, geen regel gewijzigd | vraag van Ruben. Kang (2014), Brummer (2024) en Kandemir (2026) niet te openen, dus niet toegevoegd |
 | 2026-12-27 | 0.6.15: `stijlcheck.py` telt prozawoorden en herstelt zes parsefouten (Typst-regelnummers en -koppen, `tabularx`, regels die met `\` beginnen, afgebroken woordgroepen, ontbrekende tics) | fouten nagespeeld met een test; woordgrens twee keer overschreden (T). Niet overgenomen: verse lezer van een ander model (geen waargenomen fout, enkel Panickssery op oude modellen) |
 | 2026-12-27 | 0.6.14: modelantwoorden apart achteraan (verse lezer krijgt ze niet), figuurlabels kort en niet herhaald | audit door Gemini (extern rapport); Ruben liet de keuze aan Claude. Yang (2021) voor de feedback. Niet overgenomen: `media-tools.md` in `uni-exercises` en een andere niveauverlaging in `studiecoach` |
