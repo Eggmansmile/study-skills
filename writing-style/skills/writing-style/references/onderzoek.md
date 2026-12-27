@@ -113,6 +113,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.20: mechanisme ook bij een trend uit grafiek of formule; bronvoorbeeld niet verder uitwerken; verouderde rij "voegt niets toe" geschrapt | test met 0.6.19 (één run); vraag van Ruben om te herstellen wat nodig is |
 | 2026-12-27 | 0.6.19: voorbeelden en examenvragen enkel op vraag; verhelderende uitleg uit de bron mag weer, met melding | keuze van Ruben |
 | 2026-12-27 | 0.6.18: herschrijven voegt niets toe, meldt gaten onder de tekst, uitzondering op "niet langer dan de bron" geschrapt | vraag van Ruben na test: skill maakte tekst langer |
 | 2026-12-27 | 0.6.17: mechanisme behouden bij inkorten, voorbeeld in drie versies, twee passes, drie STE100-structuurregels, tussenstaptest | vraag van Ruben |
