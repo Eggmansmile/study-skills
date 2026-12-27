@@ -152,7 +152,7 @@ These are covered by the [uni-exercises](uni-exercises) plugin, not by writing-s
 
 ## What is different here
 
-- **Goal is passing an exam without the text or the AI.** The writing repos above aim at natural or unambiguous text. This one adds a worked example for each new type of calculation, symbols before use and a check of whether the text alone answers likely exam questions. Exam questions and other examples appear in the text only when you ask for them.
+- **Goal is passing an exam without the text or the AI.** The writing repos above aim at natural or unambiguous text. This one adds worked examples where a calculation needs one, symbols before use and a check of whether the text alone answers likely exam questions. Exam questions and other examples appear in the text only when you ask for them.
 - **Dutch and English**, with course terms and symbols kept exactly as on the slides.
 - **Prose for reasoning.** Lists only for items that do not explain each other.
 - **Very short is not the target.** A link in the reasoning is never cut to save words.
