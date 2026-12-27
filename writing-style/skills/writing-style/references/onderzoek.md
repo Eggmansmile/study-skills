@@ -72,7 +72,7 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Geen los verwijswoord, max. 3 gestapelde naamwoorden, één logische stap per zin (sectie 4) | [ASD-STE100](https://www.asd-ste100.org/), enkel deze structuurregels, niet de woordenlijst; één idee per zin ook bij [Google](https://developers.google.com/tech-writing/one/short-sentences) | C; Engelse onderhoudsteksten, naar het Nederlands afgeleid |
 | Herschrijven mag uitleg uit de bron toevoegen die het begrip helpt, en meldt die (sectie 7) | voorkeur | P; Ruben, 2026-12-27 |
 | Examenvragen en korte voorbeelden enkel op vraag (secties 3 en 7) | voorkeur, tegen het bewijs voor voorbeelden (Rawson 2015) en zelftesten (Yang 2021) in als standaard | P; Ruben, 2026-12-27 |
-| Uitgewerkt voorbeeld bij een nieuw soort berekening standaard, ook bij herwerken (sectie 3) | [Barbieri e.a. (2023)](https://doi.org/10.1007/s10648-023-09745-1): g = 0,48 in 55 studies | A / O (wiskunde); P; Ruben, 2026-12-27 |
+| Uitgewerkt voorbeeld enkel waar het iets toevoegt: meerdere stappen, teken, eenheden of formulekeuze (sectie 3) | [Barbieri e.a. (2023)](https://doi.org/10.1007/s10648-023-09745-1): g = 0,48 in 55 studies | A / O (wiskunde); P; Ruben, 2026-12-27 |
 
 ## Leren met een samenvatting
 - Zelf ophalen wint van herlezen na dagen: [Roediger & Karpicke (2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x) (A); [Rowland (2014)](https://doi.org/10.1037/a0037559) g = 0,50 (O); [Donoghue & Hattie (2021)](https://doi.org/10.3389/feduc.2021.581216), 242 studies: gespreid oefenen en toetsen best, samenvatten en onderlijnen minst (A).
@@ -114,6 +114,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.22: uitgewerkt voorbeeld niet meer automatisch, enkel als het iets toevoegt | keuze van Ruben |
 | 2026-12-27 | 0.6.21: uitgewerkt voorbeeld weer standaard bij een nieuw soort berekening | keuze van Ruben: betere context, ook al wordt de tekst langer |
 | 2026-12-27 | 0.6.20: mechanisme ook bij een trend uit grafiek of formule; bronvoorbeeld niet verder uitwerken; verouderde rij "voegt niets toe" geschrapt | test met 0.6.19 (één run); vraag van Ruben om te herstellen wat nodig is |
 | 2026-12-27 | 0.6.19: voorbeelden en examenvragen enkel op vraag; verhelderende uitleg uit de bron mag weer, met melding | keuze van Ruben |
