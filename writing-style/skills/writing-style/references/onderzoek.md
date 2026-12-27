@@ -44,6 +44,8 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Tabel voor vergelijkingen | [Brick e.a. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7137953/), N = 2305: d = 0,39 tegenover tekst | A; medische context |
 | Uitgewerkt voorbeeld bij nieuwe stof, later afbouwen | [Barbieri e.a. (2023, ERIC EJ1364058)](https://doi.org/10.1007/s10648-023-09745-1): g = 0,48 in 55 studies; [Kalyuga (2007)](https://doi.org/10.1007/s10648-007-9054-3) *expertise reversal* | A / O; wiskunde |
 | Optionele vette kern, `Voordelen:`/`Nadelen:`, `met:`, max. 6 items, tijdlijn, oefeningformaat | geen bron | P |
+| Modelantwoord apart achteraan bij de examenvragen (sectie 3) | [Yang e.a. (2021)](https://gwern.net/doc/psychology/spaced-repetition/2021-yang.pdf), 222 studies in klassen: toetsen met corrigerende feedback g = 0,537 tegenover 0,374 zonder | R (de passages over feedback); quizzen in de les, geen samenvattingen. Adesope e.a. (2017) vonden geen verschil (0,63 tegenover 0,60, geciteerd in Yang) |
+| Labels op de figuur kort, overzichtelijk en niet herhaald in de tekst (sectie 7) | redenering: dubbele tekst en volle figuren vragen extra aandacht; zelfde regel als de merktekens in `uni-exercises` | P; het *split-attention*-hoofdstuk uit de audit is niet nagekeken |
 
 ## Tekst van LLM's (sectie 6 en 9)
 | Regel | Bron en resultaat | Status en grenzen |
@@ -104,6 +106,8 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.15: `stijlcheck.py` telt prozawoorden en herstelt zes parsefouten (Typst-regelnummers en -koppen, `tabularx`, regels die met `\` beginnen, afgebroken woordgroepen, ontbrekende tics) | fouten nagespeeld met een test; woordgrens twee keer overschreden (T). Niet overgenomen: verse lezer van een ander model (geen waargenomen fout, enkel Panickssery op oude modellen) |
+| 2026-12-27 | 0.6.14: modelantwoorden apart achteraan (verse lezer krijgt ze niet), figuurlabels kort en niet herhaald | audit door Gemini (extern rapport); Ruben liet de keuze aan Claude. Yang (2021) voor de feedback. Niet overgenomen: `media-tools.md` in `uni-exercises` en een andere niveauverlaging in `studiecoach` |
 | 2026-12-27 | 0.6.11: richtwaarde 12 tot 20 woorden geschrapt, vette kern optioneel, Ashby-recept naar `references/ashby.md` | Ruben liet de keuze aan Claude na de audit door Gemini Neon. Geen studie voor de twee geschrapte verplichtingen |
 | 2026-12-27 | 0.6.10: woordgrens op 70 % met tweede ronde, rekenstappen behouden, symbool op één plek, voorbeeld mag weg onder een grens, 3 rijen in `ai-tics.md` | vraag van Ruben: makkelijker en korter; audit door Gemini Neon tegen andere schrijfskills |
 | 2026-12-27 | 0.6.9: verse lezer bij volledige samenvattingen, feiten in beide richtingen controleren | vraag van Ruben na vergelijking met andere schrijfskills (P) |

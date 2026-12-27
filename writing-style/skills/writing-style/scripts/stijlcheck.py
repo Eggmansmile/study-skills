@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Meldt stijlproblemen in studietekst (.md, .typ, .tex, .txt). Wijzigt niets, exit altijd 0.
+"""Meldt stijlproblemen in studietekst (.md, .typ, .tex, .txt). en telt de prozawoorden. Wijzigt niets, exit altijd 0.
 
 Gebruik: stijlcheck.py <bestand> [...]   ('-' = stdin)
 Een melding is een hint, geen fout: de regels en hun bewijs staan in SKILL.md en references/onderzoek.md.
@@ -7,8 +7,8 @@ Een melding is een hint, geen fout: de regels en hun bewijs staan in SKILL.md en
 import re
 import sys
 
-BANNED = r"indien|alvorens|derhalve|teneinde|tevens|men kan stellen|met betrekking tot|door middel van|waarbij|kanttekening|utilize|in order to|furthermore"
-TICS = r"cruciaal|cruciale|robuuste?|naadloos|naadloze|baanbrekende?|een breed scala|kortom|al met al|enerzijds|anderzijds|niet alleen\b[^.]{0,80}\bmaar ook|het is belangrijk om|in dit (?:deel|hoofdstuk) bekijken we"
+BANNED = r"indien|alvorens|derhalve|teneinde|tevens|men kan stellen|met betrekking tot|door middel van|waarbij|kanttekening|fungeert als|beschikt over|utilize|in order to|leverage|furthermore"
+TICS = r"cruciaal|cruciale|essenti(?:eel|ële)|robuuste?|naadloos|naadloze|baanbrekende?|een breed scala|kortom|al met al|enerzijds|anderzijds|niet alleen\b[^.]{0,80}\bmaar ook|het is belangrijk om|in dit (?:deel|hoofdstuk) bekijken we|zou mogelijk kunnen|niet om te zeggen dat"
 ADDITIVE = r"^(?:Daarnaast|Bovendien|Verder|Tevens|Additionally|Moreover|Furthermore)\b"
 ANNOUNCE = (r"\b(?:dit|het volgende|elk) (?:hoofdstuk|deel|onderdeel) (?:toont|beantwoordt|bespreekt|behandelt|legt|gaat over|beschrijft)|\bdeze samenvatting (?:volgt|toont|bespreekt|behandelt)"
             r"|\bje weet nu\b|\bnu je\b[^.]{0,40}\b(?:kent|weet)\b|\bop het einde zie je\b|\bkom(?:t|en)\b[^.]{0,20}\b(?:later|overal|volgende)\b[^.]{0,30}\bterug\b|\b(?:hieronder|hierna) (?:bekijken|bespreken|zien) we"
@@ -45,49 +45,69 @@ def clean(t, ext):
     t = re.sub(r"(?m)^\s*```[\s\S]*?^\s*```", blank, t)
     t = re.sub(r"<!--[\s\S]*?-->|/\*[\s\S]*?\*/", blank, t)
     t = re.sub(r"\$\$[\s\S]*?\$\$", blank, t)
+    if ext == "md":
+        t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
+        t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
     if ext == "tex":
         t = re.sub(r"(?<!\\)%.*", "", t)
-        t = re.sub(r"\\begin\{(equation|align|tikzpicture|tabular|circuitikz|lstlisting)[\s\S]*?\\end\{\1\*?\}\*?", blank, t)
+        t = re.sub(r"(?<!\\)\\\[[\s\S]*?\\\]", blank, t)
+        t = re.sub(r"\\begin\{(equation|align|alignat|gather|multline|tikzpicture|tabularx?|circuitikz|lstlisting)(\*?)\}[\s\S]*?\\end\{\1\2\}", blank, t)
+        t = re.sub(r"\\(?:textbf|textit|emph|text|texttt|underline)\{([^{}]*)\}", r"\1", t)
+        t = re.sub(r"\\(?:auto|c|eq)?ref\{[^{}]*\}", "figuur x", t)
+        t = re.sub(r"\\SI\{([^{}]*)\}\{[^{}]*\}", r"\1", t)
     if ext == "typ":
         t = drop_calls(re.sub(r"(?m)(?<!:)//.*$", "", t))
-        t = re.sub(r"\$\s[^$]*\s\$", lambda m: "\n\n" + "\n" * max(0, m.group().count("\n") - 2), t)
-    t = re.sub(r"\$[^$\n]*\$", "X", t)
-    return re.sub(r"`[^`\n]*`", "X", t)
+        # per paar $: met witruimte binnen beide is het een vrijstaande formule
+        t = re.sub(r"\$([^$]*)\$", lambda m: blank(m) if re.fullmatch(r"\s[\s\S]*\s", m[1]) else "x", t)
+    t = re.sub(r"\$[^$\n]*\$", "x", t)
+    return re.sub(r"`[^`\n]*`", "x", t)
 
 
 def check(name, raw):
     ext = name.rsplit(".", 1)[-1].lower()
-    out, bullets, prose, para = [], 0, 0, []
+    out, bullets, prose, words, para = [], 0, 0, 0, []
     add = lambda n, soort, s: out.append((n, soort, s.strip()[:90]))
 
     def flush():
+        nonlocal words
         if not para:
             return
+        starts, offset = [], 0
+        for ln, s in para:
+            starts.append((offset, ln))
+            offset += len(s) + 1
         text = " ".join(s for _, s in para)
+        line_of = lambda pos: max((off, ln) for off, ln in starts if off <= pos)[1]
+        near = lambda m: text[max(0, m.start() - 20):m.end() + 40]
+        for m in re.finditer(rf"(?i)\b(?:{BANNED})\b", text):
+            add(line_of(m.start()), f"woord '{m.group().lower()}'", near(m))
+        for m in re.finditer(rf"(?i)\b(?:{TICS})", text):
+            add(line_of(m.start()), f"AI-tic '{m.group().lower()[:30]}'", near(m))
+        for m in re.finditer(rf"(?i){ANNOUNCE}", text):
+            add(line_of(m.start()), f"aankondiging '{m.group().lower()[:30]}': schrap of geef het feit", near(m))
+        pos = 0
         for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý*_])", text):
+            pos = text.index(s, pos)
             n = len(re.findall(r"\w[\w'’-]*", s))
+            words += n
             if n > MAX_WORDS:
-                add(para[0][0], f"lange zin ({n} woorden, hint)", s)
+                add(line_of(pos), f"lange zin ({n} woorden, hint)", s)
             if re.search(ADDITIVE, s):
-                add(para[0][0], "additief bindwoord: kan een echt verband?", s)
+                add(line_of(pos), "additief bindwoord: kan een echt verband?", s)
+            pos += len(s)
         para.clear()
 
+    # in Markdown openen (, [ en { gewoon een zin, in .typ en .tex meestal code
+    skip = r"[#|]" if ext in ("md", "txt") else r"[#\\|&(){}\[\]]"
     for i, line in enumerate(clean(raw, ext).split("\n"), 1):
         s = line.strip()
-        code = not s or re.match(r"[#\\|&(){}\[\]]", s) or (ext == "typ" and re.match(r"[\w-]+\s*[:(]", s) and s.endswith((",", "(", ")")))
+        code = (not s or bool(re.match(skip, s)) or (ext == "typ" and bool(re.match(r"=+\s", s)))
+                or (ext == "typ" and bool(re.match(r"[\w-]+\s*[:(]", s)) and s.endswith((",", "(", ")"))))
         item = re.match(r"(?:[-+*•]|\d+\.|\\item)\s+", s)
         if "—" in s:
             add(i, "em-dash", s)
         if len(re.findall(r"→|\\rightarrow|->|⇒", s)) >= 2 and not s.startswith("|"):
             add(i, "pijlenketen", s)
-        if not (code and not item):
-            for m in re.finditer(rf"(?i)\b(?:{BANNED})\b", s):
-                add(i, f"woord '{m.group().lower()}'", s)
-            for m in re.finditer(rf"(?i)\b(?:{TICS})", s):
-                add(i, f"AI-tic '{m.group().lower()[:30]}'", s)
-        if not (code and not item):
-            for m in re.finditer(rf"(?i){ANNOUNCE}", s):
-                add(i, f"aankondiging '{m.group().lower()[:30]}': schrap of geef het feit", s)
         if item or code:
             flush()
             if item:
@@ -98,12 +118,11 @@ def check(name, raw):
             prose += 1
             para.append((i, s))
     flush()
-    print(f"== {name}: {len(out)} meldingen")
+    print(f"== {name}: {words} woorden, {len(out)} meldingen")
     for n, soort, s in sorted(out):
         print(f"  {n}: {soort} | {s}")
     if bullets >= 8 and bullets / (bullets + prose) > BULLET_SHARE:
         print(f"  !: {bullets} lijstitems tegenover {prose} regels proza. Verklaart een item een ander, maak er dan proza van.")
-
 
 for f in sys.argv[1:] or ["-"]:
     check("stdin.md" if f == "-" else f, sys.stdin.read() if f == "-" else open(f, encoding="utf-8", errors="replace").read())
