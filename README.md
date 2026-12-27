@@ -2,6 +2,12 @@
 
 Claude Code skills for engineering students. The skills are written in Dutch and are still tied to one student's courses, paths and `CLAUDE.md`.
 
+## Why I made this
+
+I used both Simple English and Humanizer to get more readable text out of AI, but I found it was not really what I wanted. So I compiled ideas from different skill repos and my own experience with writing into one skill. I then checked it against articles and research, to get a more general and more conclusive writing style. In my opinion it has been giving me very clear and concise output.
+
+## Skills
+
 | Skill | What it does |
 |---|---|
 | `writing-style` | Writes and condenses Dutch or English study text |
@@ -13,6 +19,40 @@ Claude Code skills for engineering students. The skills are written in Dutch and
 /plugin install writing-style@study-skills
 /plugin install uni-exercises@study-skills
 ```
+
+## Before and after
+
+A question from a fluid machinery course, answered by Claude Sonnet, once without and once with `writing-style`. Both answers are unedited, from a single run.
+
+**Question:** *Why does cavitation occur in a centrifugal pump, and what does NPSH tell you? Answer in at most 180 words.*
+
+**Without the skill**
+
+> Cavitation happens when the local absolute pressure in the pump falls to the liquid's vapour pressure. The lowest pressure is usually at the impeller eye, just inside the blade leading edges. It drops there because of suction-side lift and friction losses, plus the acceleration of liquid into the blades. The liquid boils locally, forming vapour bubbles. As the impeller carries them into higher-pressure regions, they collapse violently, producing microjets and shock waves that cause noise, vibration, blade pitting and loss of head.
+>
+> NPSH (net positive suction head) measures the suction margin above vapour pressure, expressed as head of liquid.
+>
+> - **NPSH available** is a property of your system: absolute total head at the pump suction minus vapour pressure head. It falls with higher suction lift, hotter liquid, lower supply pressure and greater pipe losses.
+> - **NPSH required** is a property of the pump, found by testing and generally rising with flow. It is conventionally defined at a 3% head drop (NPSH3).
+>
+> Keep NPSHa comfortably above NPSHr. Because cavitation is already occurring at NPSH3, merely equalling it is not enough to prevent noise or damage.
+
+**With `writing-style`**
+
+> **Cavitation** happens when the local pressure in the liquid drops below its vapour pressure $p_v$, so the liquid boils at operating temperature. In a centrifugal pump the lowest pressure occurs at the impeller inlet (the eye and the blade leading edges). The pressure falls on the way there because of suction lift, friction losses in the suction pipe and acceleration of the flow. Vapour bubbles form and are carried into higher-pressure regions, where they collapse violently. The collapses erode the impeller and cause noise, vibration and a loss of head.
+>
+> **Net Positive Suction Head (NPSH)** is the margin between the total suction pressure and the vapour pressure, expressed as metres of liquid:
+>
+> $$NPSH = \frac{p_s}{\rho g} + \frac{v_s^2}{2g} - \frac{p_v}{\rho g}$$
+>
+> with: $p_s$ the absolute suction pressure, $v_s$ the suction velocity, $\rho$ the liquid density and $g$ the gravitational acceleration.
+>
+> - **NPSHa (available)** follows from your installation.
+> - **NPSHr (required)** is given by the manufacturer and rises with flow rate. It is conventionally measured where head has already dropped 3%.
+>
+> You need NPSHa > NPSHr with a safety margin. Raising the suction tank, shortening the suction pipe or cooling the liquid increases NPSHa.
+
+The skill added the formula, defined every symbol and said what you can change to raise NPSHa. The difference is modest, and the second answer went over the 180-word limit.
 
 ## Research (onderzoek)
 
