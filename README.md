@@ -41,7 +41,7 @@ Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gem
 - **Where the skill loses:** on a "why" question (05) it lost both runs. Its answers were about 500 words against about 290.
 - **Writing:** the margin is small, and in an earlier run on 0.6.22 it was 3 against 3.
 
-**Condensing slides** (4 excerpts × 2 runs, `writing-style` 0.6.25): the judge preferred the skill 6 times and the answer without it 2 times, mostly because the skill kept more facts in full sentences. It condensed much less: about 80 % of the source length on average, against about 50 % without the skill, while half was asked. [Scores](test/results-slides-2026-12-27.md).
+**Condensing slides** (4 excerpts × 2 runs, `writing-style` 0.6.26): the judge preferred the skill 6 times and the answer without it 2 times. Half the length was asked: with the skill the answers were about 60 % of the source on average (50 to 79 %), without it about 52 %. Version 0.6.25 scored about 80 %, so the rule was tightened and the test rerun on the same excerpts. [Scores](test/results-slides-2026-12-27.md).
 
 **Limits:** this measures Gemini, not Claude. The judge is the same model as the writer, its criteria come from the skills, and two runs per prompt is a small sample. It does not test whether a skill loads by itself or whether students learn more. Prompt 10 uses a private course note and is not published, so the script runs the other eight.
 
