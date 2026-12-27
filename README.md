@@ -97,3 +97,7 @@ Stars on 2026-12-27.
 Borrowed: comparing facts before and after a rewrite comes from `blader/humanizer` and `Dodaios/ste80-humanizer`.
 
 **Not shown:** that these skills are better. No study tested them, and they have not been benchmarked against the repos above. The comparison rests on the opening parts of the writing skills' `SKILL.md` files and only on the descriptions of the tutoring repos.
+
+## License
+
+[MIT](LICENSE): free to use, change and share, as long as the license notice stays in.
