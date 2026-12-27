@@ -126,6 +126,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.27: vet voor het begrip van elke alinea en voor de grenswaarde die twee gevallen onderscheidt | Ruben zag in de test dat de versie met skill slechter vet zette (T). Signaling: [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf), d = 0,70, multimedia |
 | 2026-12-27 | 0.6.26: bij inkorten eerst het doel in woorden uitrekenen, niets toevoegen, geen notitie over lengte of behoud onder de tekst | test op slideteksten (T): met skill ongeveer 80 % van de bron bij "de helft", zonder skill ongeveer 50 %, vaak met ongevraagde notitie. Vraag van Ruben |
 | 2026-12-27 | 0.6.25: 70 % enkel bij een maximum, een richtlengte is het doel zelf; woordtelling niet in het antwoord | test skill tegen geen skill, 06.1 en 07.1 (T); extern rapport, goedgekeurd door Ruben |
 | 2026-12-27 | 0.6.24: keuzevoorwaarde bij twee formules, één functionele analogie mag, bindwoorden en tussenstappen blijven bij een woordgrens | extern rapport, goedgekeurd door Ruben. Formules: [Alfieri e.a. (2013)](https://doi.org/10.1080/00461520.2013.775712) over gevallen vergelijken (afleiding). Analogie: lost de tegenspraak met `ai-tics.md` op. Bindwoorden: Kleijn e.a. (2019), Clark e.a. (2026). Regels zelf niet getest |

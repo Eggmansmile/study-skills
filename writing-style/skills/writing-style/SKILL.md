@@ -55,7 +55,8 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 - Formules staan vrij, worden niet in woorden herhaald en krijgen `met:` (nooit `waarbij:`) voor nieuwe symbolen.
 - Staan er meerdere formules voor dezelfde grootheid, zet er dan in één bijzin bij wanneer je welke kiest, volgens de bron.
 - Tekst, formule en figuur staan bij elkaar, en de tekst zegt welk deel van de figuur je bespreekt ("In figuur 4 meten de twee blauwe draden …").
-- Koppen noemen de inhoud of de vraag (*Waarom de flux daalt*, niet *Details*). Eén idee per alinea, vet alleen voor kernbegrippen.
+- Koppen noemen de inhoud of de vraag (*Waarom de flux daalt*, niet *Details*). Eén idee per alinea.
+- **Vet** toont wat hij opzoekt, ook na het inkorten: het begrip waar elke alinea over gaat, op de plek waar je het uitlegt, en de voorwaarde of grenswaarde die twee gevallen onderscheidt (**below 100 A** tegenover **from 100 A**). Zet nooit een hele zin vet en houd het bij een paar per alinea.
 
 ## 6. Vermijd
 Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *enerzijds… anderzijds…*, clichés (*cruciaal, robuust, kortom*), deelwoordstaarten ("…, zorgend voor"), em-dashes en aankondigingen. Een los AI-woord is geen reden om te herschrijven, een opeenstapeling wel. Em-dashes en aankondigingen gaan altijd weg. Lees bij langere teksten de lijst met vervangingen: `references/ai-tics.md`.
