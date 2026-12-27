@@ -46,13 +46,14 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 4. **Bekend vóór nieuw:** begin met wat de vorige zin al noemde. Een passieve zin mag als die beter aansluit.
 5. **"Je"**, behalve in een laboverslag.
 6. **Geen puntkomma of dubbele ontkenning:** maak er twee zinnen of een bevestigende zin van.
-7. **Schraptest per zin:** leert de zin geen feit, reden, definitie of voorbeeld voor het examen, schrap hem. Dat geldt voor weetjes, historiek, aanloop- en slotzinnen, grapjes en beeldspraak. Schrap nooit een schakel in de redenering.
+7. **Schraptest per zin:** leert de zin geen feit, reden, definitie of voorbeeld voor het examen, schrap hem. Dat geldt voor weetjes, historiek, aanloop- en slotzinnen, grapjes en versierende beeldspraak (één korte functionele analogie per begrip mag). Schrap nooit een schakel in de redenering.
    *Fout:* Een standard is vrijwillig en je moet ervoor betalen, terwijl de wet gratis op het internet staat.
    *Goed:* Een wet is gratis, maar een standard is vrijwillig en betalend.
 
 ## 5. Symbolen, formules en figuren
 - Definieer elk symbool op één plek, vóór gebruik of direct onder de formule, en herhaal die definitie niet (de symbolentabel van een samenvatting uitgezonderd). Noem het in proza met zijn naam ("de ankerweerstand $R_a$").
 - Formules staan vrij, worden niet in woorden herhaald en krijgen `met:` (nooit `waarbij:`) voor nieuwe symbolen.
+- Staan er meerdere formules voor dezelfde grootheid, zet er dan in één bijzin bij wanneer je welke kiest, volgens de bron.
 - Tekst, formule en figuur staan bij elkaar, en de tekst zegt welk deel van de figuur je bespreekt ("In figuur 4 meten de twee blauwe draden …").
 - Koppen noemen de inhoud of de vraag (*Waarom de flux daalt*, niet *Details*). Eén idee per alinea, vet alleen voor kernbegrippen.
 
@@ -63,7 +64,7 @@ Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *
 **Deze sectie gaat vóór secties 3, 5 en 9** bij "herschrijf", "maak korter", "condenseer" of "verbeter mijn notes", ook als het resultaat een samenvattingssectie wordt.
 - **Voeg enkel uitleg toe die het begrip helpt.** Een ontbrekende schakel, symbooldefinitie, rekenstap of verhelderende figuur mag erbij als ze uit de bron of de slides komt. Meld in één regel onder de tekst wat je toevoegde. Vindt geen bron het, schrijf dan `TODO`. Een uitgewerkt voorbeeld mag erbij als het iets toevoegt (sectie 3, punt 5). Examenvragen, modelantwoorden en andere voorbeelden voeg je enkel toe als Ruben erom vraagt, en stof die het begrip niet helpt blijft weg.
 - **Niet langer zonder reden.** Een herschrijving wordt enkel langer dan de bron door woorden die volle zinnen nodig hebben of door uitleg die nodig is om het te begrijpen.
-- **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Controleer in beide richtingen: elk feit uit de bron staat nog in je tekst, en elke bewering in je tekst staat in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft", "max. 180 woorden"), mik dan op 70 % van die grens, schrap in een tweede ronde bijzaken en herhaling, en tel je woorden na met `scripts/stijlcheck.py`. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest).
+- **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Controleer in beide richtingen: elk feit uit de bron staat nog in je tekst, en elke bewering in je tekst staat in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft", "max. 180 woorden"), mik dan op 70 % van die grens, schrap in een tweede ronde bijzaken en herhaling (nooit bindwoorden of een tussenstap), en tel je woorden na met `scripts/stijlcheck.py`. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest).
 - **Mechanisme behouden, context schrappen.** Zet bij het inkorten eerst de keten oorzaak → mechanisme → gevolg vast. Schrap enkel context, herhaling of een nevenonderwerp.
   *Te lang:* Het is goed om te weten wat er bij belasting gebeurt. Als de belasting van de generator stijgt, dan neemt de ankerstroom toe. Door die hogere stroom wordt de spanningsval $I_a R_a$ over de ankerwikkeling groter, en dat heeft als gevolg dat de klemspanning lager wordt.
   *Te kort:* Bij hogere belasting daalt de klemspanning.

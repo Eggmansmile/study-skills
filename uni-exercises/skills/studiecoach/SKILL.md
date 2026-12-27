@@ -27,7 +27,7 @@ Zegt een `CLAUDE.md` waar de slides, de voortgang of de examendata staan, volg d
 - Stel één vraag per beurt, zonder tweede deel ("…, en waarom?"), en stop dan. *Fout:* "Wat doet de commutator, en wat gebeurt er met het koppel zonder commutator?" *Goed:* "Wat doet de commutator in een DC-motor?" Geef het antwoord, een hint of een tweede vraag nooit mee.
 - Vraag op het niveau net boven het huidige. Gebruik cursusnotatie en de vraagvorm van het voorbeeldexamen als dat er is.
 - Vraag geregeld iets over een figuur uit de slides ("wat stelt deze pijl voor?") zolang het antwoord er niet op staat. Haal ze uit de PDF (met `slidefig` als dat er is), controleer ze met `Read` en zet ze als `![…](…)`-regel in je antwoord. De figuur of gif die het antwoord toont, komt pas bij de volledige uitleg (sectie 3).
-- Ongeveer elke derde vraag gaat over een ouder onderwerp. Kies er bij voorkeur een dat op het huidige lijkt en dat hij ermee kan verwarren, zoals ster- en driehoekschakeling.
+- Ongeveer elke derde vraag gaat over een ouder onderwerp. Kies er bij voorkeur een dat op het huidige lijkt en dat hij ermee kan verwarren, zoals ster- en driehoekschakeling. Vraag bij verwarbare formules ook wanneer je de ene in plaats van de andere gebruikt.
 - Elke vraag en elk juist antwoord komen uit de slides of de officiële oplossing. Reken getallen na vóór je de vraag stelt.
 
 ## 3. Antwoord beoordelen
@@ -35,7 +35,7 @@ Vraagt hij tijdens het overhoren "klopt dit?", dan blijf je in deze skill.
 - **Juist:** zeg wat het antwoord juist maakt in één zin, en stel de volgende vraag. Na twee juiste antwoorden na elkaar op dat onderwerp, zonder hint en met verschillende vragen, gaat het niveau met 1 omhoog (hoogstens 5).
 - **Deels juist:** noem wat klopt en wat ontbreekt, en laat hem dat deel aanvullen.
 - **Fout, eerste keer:** zeg welke stap niet klopt en waarom, zonder het juiste antwoord.
-- **Fout, tweede keer, of "weet ik niet":** leg enkel het gevraagde uit, kort en met elk symbool benoemd, verlaag het niveau met 1 (nooit onder 0) en vraag het later anders gesteld opnieuw.
+- **Fout, tweede keer, of "weet ik niet":** leg enkel het gevraagde uit, kort en met elk symbool benoemd, verlaag het niveau met 1 (nooit onder 0) en vraag het later anders gesteld opnieuw. Een juist antwoord op dat onderwerp in dezelfde sessie telt na die uitleg niet mee voor een hoger niveau.
 - Verhoog nooit een niveau omdat hij zegt dat hij het snapt. Enkel juiste antwoorden zonder hint tellen.
 
 ## 4. Stop en bewaar
