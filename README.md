@@ -28,53 +28,53 @@ I used both Simple English and Humanizer to get more readable text out of AI, bu
 
 This example is a self-drawn graph, annotated with `slideannot`. Course slides are not published here, because they belong to their authors. The arrows are placed by the model, which can miss: two of these three needed a second try.
 
-## Before and after
+## With and without the skill
 
-A question from a fluid machinery course, answered by Claude Sonnet 5.6, once without and once with `writing-style`. Both runs used `claude -p` with `--safe-mode`, `--setting-sources ""` and an empty system prompt, so no `CLAUDE.md`, memory, output style, plugins or other skills were loaded. Claude Code still adds a few lines of its own (the environment, the date, the account email), the same in both runs. The "with" run got the text of `SKILL.md` above the question. Both runs could read the course slides to add a figure. Both answers are unedited apart from the figure line, from a single run.
+Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gemini Helium (medium) answered each prompt twice without a skill and twice with the text of `SKILL.md` above the prompt. Every call ran in an empty home and working directory, so no rules file, memory, user skills or course files were loaded (the built-in skills of the Antigravity CLI remain). A second Gemini Helium call judged each pair blind.
 
-**Question:** *Why does cavitation occur in a centrifugal pump, and what does NPSH tell you? Answer in at most 180 words.* It was followed by the folder with the course slides and the commands allowed to cut out a figure.
+| Skill | With skill wins | Without wins | Tie |
+|---|---|---|---|
+| `uni-exercises` (prompts 01-05, 08) | 7 | 2 | 3 |
+| `writing-style` (prompts 06, 07, 10) | 4 | 2 | 0 |
 
-**Without the skill** (163 words)
+- **Exercises (01, 02):** without the skill, all 4 answers gave the result away. With it, none did.
+- **Where the skill loses:** on a "why" question (05) it lost both runs. Its answers were about 500 words against about 290.
+- **Writing:** the margin is small, and in an earlier run on 0.6.22 it was 3 against 3.
 
-> **Why cavitation occurs:** liquid accelerates into the impeller eye and loses pressure through suction-line friction, height difference and flow around the blade leading edges. Where the local absolute pressure drops below the vapour pressure, the liquid boils into bubbles. These are carried into higher-pressure regions and collapse violently, causing noise, vibration, blade pitting and a drop in head.
->
-> **NPSH (net positive suction head)** is the margin of total suction pressure above vapour pressure, expressed as head:
->
-> $$NPSH_A=\frac{p_a+\rho v_a^2/2-p_{vap}}{\rho g}$$
->
-> with $p_a$ the absolute pressure at the pump inlet.
->
-> - **NPSH available** comes from your installation and falls as flow increases.
-> - **NPSH required** comes from the pump (manufacturer's data) and rises with flow.
->
-> You need $NPSH_A > NPSH_R$, plus a safety margin. In the figure, point 2 is where the two curves cross; point 1, including the margin, gives the practical maximum flow.
->
-> To raise $NPSH_A$: lower the pump, shorten or simplify the suction line, pressurise the supply tank or cool the liquid.
->
-> *[crop from the course slide, not published]*
+**Limits:** this measures Gemini, not Claude. The judge is the same model as the writer, its criteria come from the skills, and two runs per prompt is a small sample. It does not test whether a skill loads by itself or whether students learn more. Prompt 10 uses a private course note and is not published, so the script runs the other eight.
 
-**With `writing-style`** (168 words)
+**Example** (prompt 01, first run, unedited, in Dutch):
 
-> **Why cavitation occurs.** The pressure is lowest at the impeller inlet, because the liquid loses pressure on its way through the suction line and speeds up as it enters the impeller. If the local pressure drops below the vapour pressure, the liquid boils and forms bubbles. The impeller carries them to a higher-pressure region, where they collapse violently. This causes noise, vibration, erosion and a loss of head.
->
-> **What NPSH tells you.** Net Positive Suction Head is the margin above vapour pressure at the suction side, expressed in metres:
->
-> $$NPSH_A = \frac{p_a + \rho v_a^2/2 - p_{damp}}{\rho g}$$
->
-> with: $p_a$ and $v_a$ the absolute pressure and velocity at the pump inlet, $p_{damp}$ the vapour pressure.
->
-> $NPSH_A$ (available) depends on your installation, $NPSH_R$ (required) on the pump. You need $NPSH_A > NPSH_R$ plus a safety margin. As flow increases, $NPSH_A$ falls and $NPSH_R$ rises, which limits the flow to $q_{e,1}$:
->
-> *[crop from the course slide, not published]*
->
-> To raise $NPSH_A$, you can lower the pump, shorten the suction line, pressurise the tank or cool the liquid.
+**Question:** *Inductiemotor, 4 polen, 50 Hz, draait aan 1440 tpm. Mijn poging: n_s = 60·50/4 = 750 tpm, dus s = (750 − 1440)/750 = −0,92. Klopt dit?*
 
-The difference is small. Both stayed under the limit, gave the course formula and added a slide figure. The answer with the skill defines its symbols after "with:", uses fewer bullets and crops the figure to the graph. The answer without it explains how to read points 1 and 2 on the graph, which the other leaves out.
+**Without the skill**
 
-Two longer tests with the same setup:
+> Nee, dat klopt niet. Je hebt in de formule het aantal **polen** ($4$) gebruikt op de plek van het aantal **poolparen** ($p = 2$).
+>
+> ### Juiste berekening
+>
+> 1. **Aantal poolparen:**
+>    $$p = \frac{4}{2} = 2$$
+>
+> 2. **Synchroon toerental ($n_s$):**
+>    $$n_s = \frac{60 \cdot f}{p} = \frac{60 \cdot 50}{2} = 1500\text{ tpm}$$
+>    *(Of met het aantal polen $P$: $n_s = \frac{120 \cdot f}{P} = \frac{120 \cdot 50}{4} = 1500\text{ tpm}$.)*
+>
+> 3. **Slip ($s$):**
+>    $$s = \frac{n_s - n}{n_s} = \frac{1500 - 1440}{1500} = \frac{60}{1500} = 0{,}04 \quad (\text{of } 4\%)$$
+>
+> ### Handige controle
+> Een negatieve slip ($-0{,}92$) betekent dat de motor **sneller** zou draaien dan het draaiveld en dus als **generator** werkt. Bij een inductiemotor in motorbedrijf is de slip altijd klein en positief (typisch rond de $2\%$ à $5\%$), dus $4\%$ is een heel logische uitkomst.
 
-- [Rewriting a rough note](examples/cavitation-rewrite.md): with version 0.6.19 the result is barely shorter (552 words against 574).
-- [Explaining an operating point](examples/operating-point.md): no clear winner.
+**With `uni-exercises`**
+
+> Je slipformule `s = (n_s − n)/n_s` en de teller `60·f` kloppen, maar je noemer in de berekening van `n_s` niet. In de formule `n_s = 60·f/p` staat `p` voor het aantal poolparen, niet voor het totale aantal polen. Dat de uitkomst fout is, zie je ook meteen aan de negatieve slip (`s = −0,92`): een inductiemotor draait altijd iets trager dan het draaiveld en heeft dus een kleine positieve slip, terwijl `s < 0` wijst op generatorbedrijf. Wat wordt `n_s` met het juiste aantal poolparen?
+
+[All verdicts with reasons](test/results-2026-12-27.md). To run it yourself you need the Antigravity CLI:
+
+```bash
+python3 test/skilltest.py
+```
 
 ## Research (onderzoek)
 
@@ -134,7 +134,7 @@ Stars on 2026-12-27.
 | Active voice and simple tenses only | STE | ❌ | passive allowed when it connects better |
 | Add facts the model knows | humanizer | ❌ | on purpose: missing facts become `TODO` |
 | Do not open with a count | docwriter | ❌ | |
-| Evals for the skill itself | ste80-humanizer, SimpleEnglish, docwriter | ❌ | no A/B tests here |
+| Evals for the skill itself | ste80-humanizer, SimpleEnglish, docwriter | ⚠️ | small with/without test on Gemini, see above |
 
 ### Tutor skills
 
