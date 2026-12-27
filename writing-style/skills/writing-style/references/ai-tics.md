@@ -1,0 +1,29 @@
+# Woorden en constructies om te vermijden
+
+Stijlafspraak, geen bewezen leerwinst (zie `onderzoek.md`). `scripts/stijlcheck.py` leest dezelfde soorten na.
+
+| Vermijd | Schrijf |
+|---|---|
+| indien, alvorens, derhalve, teneinde, tevens, met betrekking tot, door middel van | als, voor, dus, om, (schrap), over, met |
+| waarbij, men kan stellen, kanttekening | nieuwe zin of *waardoor*, (schrap), opmerking |
+| utilize, in order to, leverage, furthermore | use, to, use, (niets) |
+| een controle uitvoeren, het verlagen van de spanning zorgt voor | controleren, als je de spanning verlaagt, dan |
+| Het is belangrijk om op te merken dat…, In dit deel bekijken we… | (schrap, begin met het feit) |
+| niet alleen X, maar ook Y | X en Y |
+| enerzijds… anderzijds…, kortom, al met al | *maar*, of het besluit zelf |
+| cruciaal, essentieel, robuust, naadloos, baanbrekend, een breed scala | het concrete kenmerk |
+| …, zorgend voor een hogere stroom | …, waardoor de stroom stijgt |
+| het model suggereert, de tekst betoogt | volgens het model |
+| energieomzettingsefficiëntieverbetering (gestapelde naamwoorden) | het rendement van de omzetting stijgt |
+| em-dash (`—`), puntkomma of haakjes om een redenering samen te persen | punt, komma of bindwoord |
+| eerst X, daarna Y (aankondiging van de opbouw) | (schrap; één zin met de vragen van een hoofdstuk mag blijven) |
+| Dit hoofdstuk toont…, Je weet nu…, Op het einde zie je…, … komen later terug | (schrap, begin met het feit) |
+| Dat verschil bepaalt wat je eraan doet., X is je wapen tegen Y, de grote vijand | (schrap) of het feit zelf: zo vermijd je Y, de belangrijkste oorzaak |
+| weggelaten *die, dat, omdat* | laat de kleine woorden staan |
+
+Wissel zinslengte af, zodat de tekst niet robotachtig klinkt. Hoogstens één alledaagse analogie per begrip.
+
+## Voorbeeld (Filosofie)
+*Fout:* "Vanuit een ethisch perspectief is het belangrijk om op te merken dat het intelligent design-argument niet alleen op religie steunt, maar ook een cruciale rol speelt. Enerzijds stelt het een hiërarchie voorop; anderzijds toont evolutie vloeiende grenzen."
+
+*Goed:* "Volgens het *intelligent design-argument* heeft alles een vaste plaats in een hiërarchie. Genezen brengt je terug naar die plaats, maar verbeteren tilt je erboven, en dat is moreel fout. *Tegenargument:* evolutie toont dat mens en dier in elkaar overlopen, dus zijn er geen scherp gescheiden plaatsen en vervalt de hiërarchie."

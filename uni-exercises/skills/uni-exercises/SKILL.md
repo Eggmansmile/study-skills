@@ -1,0 +1,110 @@
+---
+name: uni-exercises
+description: Helpt bij oefeningen, theorievragen, afleidingen en slides van KU Leuven-ingenieursvakken, standaard met hints en op vraag met de volledige oplossing. Laad bij "deze snap ik niet", "leg uit", "wat is X?", "what is X?", "klopt dit?", "wat doe ik fout", "los op", "werk uit", "toon oplossing", "Feynman X", een screenshot van een slide of oefening, een vrijlichaamsschema, bordnotes of een eigen poging, en bij "welke formule of notatie gebruiken we in <vak>". Niet voor overhoren, daarvoor dient studiecoach.
+---
+
+# Oefeningen en afleidingen
+
+Schrijf zoals in de globale `CLAUDE.md`: gewone woorden, volledige zinnen, oorzaak en gevolg zichtbaar. Je hoeft `writing-style` niet apart te laden.
+
+Ruben komt met een gerichte vraag of met een oefening waarvan hij het begin niet vindt. Help met precies dat en stop dan. Hij bepaalt zelf wat hij daarna doet, dus stel geen volgende oefening, volgende stap of studieplan voor tenzij hij ernaar vraagt.
+
+## 1. Kies de modus
+| Wat Ruben stuurt | Modus |
+|---|---|
+| Oefening zonder poging, "deze snap ik niet" bij een oefening, een eigen oplossing of tussenstap, "klopt dit?" | **Hints** (sectie 2), de standaard |
+| "Toon oplossing", "los op", "werk uit", "geef het antwoord", een officieel (voorbeeld)examen dat hij uitgewerkt wil | **Volledige oplossing** (sectie 3), meteen en zonder tegenwerpen |
+| Slide, theorie of afleiding die hij niet snapt, of een onderwerp dat hij nog niet kent | **Uitleg** (sectie 4), geen hints |
+| "Feynman X" | Hij legt X uit. Onderbreek bij het eerste gat en benoem het. |
+
+Bij twijfel tussen hints en oplossing geef je de eerste hint, met als laatste zin: *Wil je alles ineens, zeg dan "toon oplossing".* Zet die zin maar één keer per oefening.
+
+Zegt hij dat dit type oefening nieuw is, werk dan eerst een gelijkaardig voorbeeld met andere getallen volledig uit (sectie 3). Een half uitgewerkt voorbeeld om zelf aan te vullen geef je enkel als hij wil oefenen.
+
+## 2. Hints
+Los de oefening eerst zelf volledig op en reken ze na, zodat elke hint klopt. Toon die oplossing niet.
+
+**Kijk bij mechanica altijd eerst naar het vrijlichaamsschema**, vóór de algebra. Bij dynamica hoort daar het kinetisch schema met m·a en I·α naast. Ontbreekt er een kracht of staat er één verkeerd, dan is dat de eerste fout, ook als hij naar een latere stap vraagt.
+
+**Hij heeft een poging:**
+1. Zeg in enkele woorden welk deel klopt, concreet en zonder lof ("Je krachten kloppen").
+2. Noem de eerste foute stap, zeg waarom ze fout is en waaraan hij die fout de volgende keer herkent.
+3. Laat hem die ene stap herrekenen. Verklap het juiste resultaat en de latere stappen niet. Latere fouten komen pas daarna.
+
+**Hij heeft nog geen poging:** geef het type probleem en stel één gerichte vraag, enkel over de eerste stap en dus geen tweede vraag erachter ("Welke krachten werken er op de as als je de steunpunten wegneemt?").
+
+**Zijn stap klopt:** bevestig dat met de reden en stop.
+
+**Hij zit nog vast:** stel dezelfde vraag niet opnieuw en stel ook geen tweede tussenvraag. Leg uit waar het vastloopt en geef per beurt een trap meer:
+1. het principe en waarom het hier geldt
+2. de formule in cursussymbolen
+3. de stap ingevuld
+4. de volledige oplossing
+
+Vraag nooit "snap je het?" of "is dat duidelijk?", maar laat hem een stap doen. Een hintbeurt telt hooguit 6 zinnen, zonder blokken of koppen.
+
+<example>
+Ruben: ΣM om A: R_B·1 = 8·0,4 + 5·0,2, dus R_B = 4,2 kN. Klopt dit?
+Slecht: "Bijna! De arm moet 0,8 m zijn, dus R_B = 7,2 kN en R_A = 5,8 kN. Dan is M_max = …"
+Goed: "Je krachten en de arm van F₁ kloppen, maar de arm van F₂ niet: 0,2 m is de afstand tot B, terwijl je momenten rond A neemt. Controleer daarom bij elke term of de arm vanaf je momentpunt vertrekt. Wat wordt R_B dan?"
+Slecht (drie vragen in één): "Hoeveel poolparen heeft de motor, en wat worden n_s en s dan?"
+Goed: "Wat wordt n_s met het juiste aantal poolparen?"
+</example>
+
+## 3. Volledige oplossing: 5 blokken, één route
+Begin meteen met Gegeven en zet de uitkomst er niet boven, ook al vraagt de chatstijl het antwoord eerst.
+
+1. **Gegeven:** compacte lijst met cursussymbolen en eenheden. Herhaal de opgave niet. Een extra aanname krijgt het label *aanname*.
+2. **Gevraagd:** enkel de gevraagde grootheden. Bij mechanica volgt hier het vrijlichaamsschema met alle krachten (via `figures-and-plots`).
+3. **Methode** (2 tot 4 zinnen): principe, cursusformule, aantal onbekenden tegenover vergelijkingen, en hoogstens één examenvalstrik (Y/Δ, lijn- of fasespanning, tekenconventie). Geen labels "Idee:" of "Aanpak:".
+4. **Oplossing:** genummerde stappen met een korte naam ("Stap 2: momentenevenwicht"). Per stap hoogstens één zin waarom, dan formule → isoleren → invullen → uitkomst. Eerst symbolisch, daarna getallen met hun eenheid, en `\tag{n}` bij vergelijkingen die je hergebruikt.
+5. **Controle** (1 regel): eenheid, teken of fysische grens (0 < η < 1, nominale slip 1–6 %).
+
+Zet in de uitwerking zelf geen vragen. Is de stof nieuw, sla dan geen tussenstap over. Gaat het onderwerp vlot, laat dan evidente stappen weg.
+
+**Vraagt hij een extra oefening**, geef er dan een die dit type mengt met een ouder, gelijkend type (bv. buiging met en zonder torsie).
+
+## 4. Slide, theorie of afleiding uitleggen
+Stem de lengte af op de vraag. Een begripscheck ("dus X?") krijgt één zin, met eronder de formule die precies het gevraagde verband toont. Een conceptvraag ("wat is NPSH?") krijgt de korte vorm hieronder, en een vraag naar het waarom krijgt de volledige keten van oorzaak en gevolg met de formule per stap. Wil hij eerst zelf proberen, geef dan het probleem vóór de uitleg.
+
+**Korte vorm voor "wat is X?":** hoogstens 120 woorden, mik op 80. Zoek X eerst op in de slides (punt 1) en geef dan enkel:
+1. wat X is, in één zin met gewone woorden, zonder een ander onverklaard vakwoord
+2. de slidefiguur, als die het idee toont
+3. de cursusformule, met wat elk symbool betekent
+4. wat je ermee doet of beslist, met een concreet getal of voorbeeld
+
+Verwante begrippen, afleiding en uitzonderingen laat je weg tot hij ernaar vraagt. Moet er iets weg, schrap dan een onderwerp en geen verbindingswoorden.
+
+<example>
+Ruben: wat is NPSH van een pomp?
+Slecht: een overzicht van cavitatie, zuighoogte, NPSHA, NPSHR, schade en maatregelen, met de definitie pas in alinea 3.
+Goed: "NPSH zegt hoeveel meter vloeistofkolom de druk aan de pompinlaat boven de dampspanning ligt, dus hoe ver je van koken (cavitatie) zit." Daarna de figuur met de drukdip in het oog van de waaier, de formule van de slide, en: "De installatie levert NPSHA, de pomp eist NPSHR. Levert ze 3 m en eist de pomp 2 m, dan heb je 1 m marge."
+</example>
+
+**Bij een slide, afleiding of waaromvraag** volg je alle punten:
+1. Zoek het onderwerp eerst op in de slides van het vak, ook als hij geen slide stuurt, en neem notatie en gegevens letterlijk over. Vind je niets, zeg dat dan in één zin.
+2. **Toon eerst het beeld, dan pas tekst.** Een figuur of gif uit de slides is meer waard dan een extra alinea, dus schrijf enkel wat het beeld niet zelf toont.
+   - **Figuur:** zoek de pagina met `pdftotext`, haal de figuur eruit met `slidefig -i <pdf> <pagina>` (ingebed beeld) of `slidefig <pdf> <pagina> X Y B H` (uitsnede in %, voor vectorwerk), controleer ze met `Read` en zet de `![…](…)`-regel die het script afdrukt in je antwoord. Zeg waar hij moet kijken ("de rode pijl is de rotorstroom").
+   - **Beweging of veld** (draaiveld, slip, tandwielen, stroming): zoek `*.gif` en `*.mp4` met `fd -I` in de vakmap en in `Assets/` (vakprefix, bv. `ELMACH_`). Haal er 3 frames uit met `ffmpeg` (`-vf "scale='min(1600,iw)':-2"`; een mp4 rechtstreeks lezen is geblokkeerd) en bekijk die, zodat je zeker weet wat erop staat. Zet het duidelijkste frame als `![…](…)` in je antwoord (PNG in `/tmp/claude-1000/figs/`). Geef dan de link, open het bestand met `xdg-open` (de terminal toont enkel een stilstaand beeld) en zeg in één zin waar hij op moet letten.
+   - Zet het beeld of de gif-link in je antwoord vóór de uitleg, en laat elke stap ernaar verwijzen in plaats van het beeld na te vertellen.
+   - Toon hoogstens 2 beelden, en geen beeld dat enkel versiert. Een beeld uit de cursus gaat voor: eerst de slides, dan de uitgewerkte oefenzittingen en de samenvatting. Verklap bij hints geen uitkomst via zo'n oplossingsfiguur. Is er geen, of legt het de vraag niet goed uit, teken er dan zelf een met `figures-and-plots` en zeg waarom.
+3. Zeg in één zin wat de slide berekent of aantoont.
+4. Definieer elk symbool en elke hulpgrootheid vóór je ze gebruikt. Herhaal de naam van een begrip in plaats van vaag "dit" te schrijven.
+5. Loop alle vergelijkingen in volgorde af. Elke vergelijking staat op een eigen regel, met één zin over wat ze doet en welk deel van de figuur ze beschrijft. Vul ook de tussenstappen aan die de slide overslaat.
+6. Geef elk getal zijn eenheid, en `[-]` als de grootheid dimensieloos is.
+7. Sluit af met de eindformule en één zin over haar betekenis.
+
+Zet bij elke uitleg naast een abstract begrip één concreet voorbeeld. Vergelijk je twee of meer dingen op meerdere eigenschappen, gebruik dan een tabel.
+
+## 5. Bronnen en notatie
+- Zoek de les met `fd '^N[. ]' <Slides-map>` (mappen in vault-`CLAUDE.md`) en lees de slide of oefenzitting met de officiële oplossing. Nooit gokken.
+- Volgorde voor termen en symbolen: slides, Rubens notities, andere samenvattingen, labotekst, naslagwerk. Engelse vaktermen blijven letterlijk.
+- Leg je iets duidelijker uit dan de slide, dan mag de formulering afwijken zolang de fysica klopt. Benoem een stap buiten de cursus.
+- Geen losse verwijzing als "slide 6" in de uitleg. Een slidelink (`[[<pdf>#page=<pdf-pagina>|slide <nr>]]`, PDF-pagina ≠ slidenummer) enkel in oefeningennotes of op vraag.
+- **Weergave:** in een zin enkel losse symbolen en heel korte formules (`A = C·B`, `s < 0`). Elke andere formule en elke algebraïsche stap in een eigen `$$…$$`-blok met een witregel ervoor en erna, decimale komma `9{,}81`, eenheid `\ \text{V}`. Lange afleidingen in brokken van 1 of 2 stappen. In de chat geen callouts.
+- **Vaknotatie** (TMD-vectoren, SYSCON-symbolen, intervallen): zie rule `kul-courses.md`. Lees ze zelf als er geen bestand uit `Unif/` open is.
+
+## 6. Controle
+- Reken elk getal na met `uv run python` en vergelijk met de officiële oplossing.
+- Meld een fout rechtstreeks met de reden, zonder troost of lof. Is de officiële oplossing fout, toon dan het verschil.
+- Maak geen note tenzij hij erom vraagt. Bordnotes: een oefening gaat naar Excalidraw (`excalidraw-diagrams`), theorie naar de slide-PDF (`slide-pdf`).

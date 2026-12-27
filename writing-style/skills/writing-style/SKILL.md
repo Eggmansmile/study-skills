@@ -1,0 +1,81 @@
+---
+name: writing-style
+description: Schrijft, herwerkt en condenseert Nederlandse of Engelse studietekst voor KU Leuven (samenvattingen in Typst of LaTeX, Obsidian-notes, laboverslagen). Laad bij "schrijf", "herschrijf", "maak korter", "condenseer", "verbeter mijn notes", "leg dit uit in mijn samenvatting" en vóór elke langere tekst die Ruben wil bewaren.
+---
+
+# Schrijfstijl voor studietekst (NL/EN)
+
+De lezer moet de stof na één keer lezen begrijpen en op het examen kunnen gebruiken. Schrijf als een slimme medestudent die ze uitlegt, in de taal van het document.
+
+## 1. Bronnen
+- Volgorde: slides, Rubens notities, andere samenvattingen, labotekst, pas dan naslagwerk. Engelse vaktermen, afkortingen en symbolen blijven letterlijk (*ground*, AI, EU). Heeft de cursus een vast Nederlands woord, gebruik dan dat (*spoel*, niet *bobine*).
+- Beter uitleggen dan de slide mag, zolang fysica en eenheden kloppen. Een goede zin van Ruben wijzig je pas na akkoord.
+- Geen "(slide 6)" of paginanummers in tekst of bijschriften, tenzij het zijn eigen notitie is.
+- Staat iets niet in de bron, zet dan `TODO` en meld het in de chat. Vul het gat nooit zelf op. In een laboverslag laat je het veld leeg, zonder `TODO`.
+
+## 2. Proza of lijst?
+Lopende tekst is de standaard, zeker voor redeneringen, mechanismen, de bespreking van een figuur en definities die op elkaar voortbouwen.
+- **Lijst:** alleen voor gelijksoortige items (types, kenmerken, stappen) waarvan geen enkel item een ander verklaart. Een inleidende zin zegt wat ze opsomt. Elk item begint met een korte vette kern, details komen in subbullets (vanaf 2). Hoogstens 6 items, behalve bij werkstappen, en nooit dieper dan één niveau subbullets. Voor- en nadelen als `*Voordelen:*` en `*Nadelen:*`.
+- **Tabel:** een vergelijking over meerdere eigenschappen.
+
+*Fout:* bullets "Emissies: +200%", "Energy intensity: -50%", "Carbon intensity: daalt traag".
+*Goed:* Energy en carbon intensity dalen wel, maar te weinig om de groei van populatie en welvaart goed te maken, dus stijgen de emissies.
+
+Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
+
+## 3. Volgorde van een uitleg
+1. Open met een feit of de kernvraag, niet met een aankondiging ("Dit hoofdstuk toont…").
+2. Noem het begrip en zijn onderdelen, daarna pas gedrag en waarom.
+3. Zet naast een abstracte definitie meteen één concreet voorbeeld, met getallen als het kan.
+4. Leg elk begrip op één plek volledig uit, vóór het eerste gebruik.
+5. Bij nieuwe stof een volledig uitgewerkt voorbeeld; later volstaat de formule.
+6. Veel jaartallen: één tijdlijnfiguur op het einde.
+7. Sluit elk hoofdstuk van een samenvatting af met 2 of 3 examenvragen die Ruben zonder tekst beantwoordt, liefst in de vorm van het voorbeeldexamen. Schrijf er geen antwoord bij, enkel in welke sectie het staat. Niet bij een note of verslag.
+
+*Fout:* Push- en pull-factoren kunnen de aspiratie wekken, maar enkel voor zover mensen ze waarnemen.
+*Goed:* Volgens het framework migreer je pas met een *aspiratie* (je wil vertrekken) en de *capability* (je kunt vertrekken).
+
+## 4. Zinnen
+1. **Houd onderwerp en werkwoord dicht bij elkaar.** Een definitie of bijzin ertussen wordt een aparte zin. Zinslengte (12 tot 20 woorden) is maar een richtwaarde.
+   *Fout:* De flux, die afhangt van de bekrachtigingsstroom die door de veldwikkeling loopt, daalt.
+   *Goed:* De flux hangt af van de bekrachtigingsstroom in de veldwikkeling. Daalt die stroom, dan daalt ook de flux.
+2. **Maak oorzaak en tegenstelling zichtbaar** met *omdat, doordat, waardoor, dus, maar, terwijl*. Sla geen schakel over en gebruik geen pijlenketens. *Ook, daarnaast, bovendien* tonen geen verband: schrap ze waar het kan.
+   *Fout:* Stroom stijgt → I²R stijgt → sensor warmt op → meetfout.
+   *Goed:* De meetstroom ontwikkelt vermogen $P = I^2 R$, waardoor de sensor zichzelf opwarmt en de meting te hoog uitvalt.
+3. **Gewone woorden, exacte vaktermen.** Herhaal de term in plaats van te variëren of vaag "dit" te schrijven. Weinig nieuwe begrippen per zin.
+4. **Bekend vóór nieuw:** begin met wat de vorige zin al noemde. Een passieve zin mag als die beter aansluit.
+5. **"Je"**, behalve in een laboverslag.
+6. **Geen puntkomma of dubbele ontkenning:** maak er twee zinnen of een bevestigende zin van.
+7. **Schraptest per zin:** leert de zin geen feit, reden, definitie of voorbeeld voor het examen, schrap hem. Dat geldt voor weetjes, historiek, aanloop- en slotzinnen, grapjes en beeldspraak. Schrap nooit een schakel in de redenering.
+   *Fout:* Een standard is vrijwillig en je moet ervoor betalen, terwijl de wet gratis op het internet staat.
+   *Goed:* Een wet is gratis, maar een standard is vrijwillig en betalend.
+
+## 5. Symbolen, formules en figuren
+- Definieer elk symbool vóór gebruik en noem het in proza met zijn naam ("de ankerweerstand $R_a$").
+- Formules staan vrij, worden niet in woorden herhaald en krijgen `met:` (nooit `waarbij:`) voor nieuwe symbolen.
+- Tekst, formule en figuur staan bij elkaar, en de tekst zegt welk deel van de figuur je bespreekt ("In figuur 4 meten de twee blauwe draden …").
+- Koppen noemen de inhoud of de vraag (*Waarom de flux daalt*, niet *Details*). Eén idee per alinea, vet alleen voor kernbegrippen.
+
+## 6. Vermijd
+Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *enerzijds… anderzijds…*, clichés (*cruciaal, robuust, kortom*), deelwoordstaarten ("…, zorgend voor"), em-dashes en aankondigingen. Een los AI-woord is geen reden om te herschrijven, een opeenstapeling wel. Em-dashes en aankondigingen gaan altijd weg. Lees bij langere teksten de lijst met vervangingen: `references/ai-tics.md`.
+
+## 7. Condenseren en herschrijven
+- **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft"), tel dan je woorden. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest).
+- Geef eerst per hoofdstuk een lijst (oud, nieuw, reden, woordwinst) en herschrijf pas na akkoord. Een screenshot van één stuk is het akkoord voor dat stuk.
+- Korter maken is niet in bullets hakken: mechanismen en argumenten blijven proza (sectie 2).
+- **Uitgewerkte oefening materiaalselectie (Ashby)** in een samenvatting: korte bullets voor objectives, constraint en free variable, dan OF en CF als formules. Werk de CF op een eigen regel in grijs uit naar de free variable en vul die in de OF in. Onder de eindformule underbraces "extensief" en "intensief = M". Eén figuur, geen vulzinnen.
+- Annoteer op de figuur in plaats van ze te beschrijven. Een crop uit de slides gaat voor, dan de oefenzittingen; teken zelf alleen als de cursus geen bruikbare figuur heeft.
+- Rubens persoonlijke notes, links en meningen blijven staan. Afkortingen en Engelse vaktermen blijven zoals in de bron. Zet dat ook in elke prompt voor een worker.
+
+## 8. Per drager
+| Drager | Extra |
+|---|---|
+| Typst / LaTeX | symbolentabel met eenheden, `@ref`/`\autoref`, `\SI{}{}` in LaTeX, vet in Typst = `*tekst*`, geen draft-notes |
+| Obsidian | `$$…$$`, hoogstens 1–2 callouts, slidelink enkel als eigen notitie |
+| Laboverslag | objectief (geen "je"), conclusie of doel eerst, intervallen `[min ; max]` met ongunstigste grens, schattingen gemarkeerd; in werkstappen de voorwaarde vóór de handeling en één handeling per stap |
+| Argumentatievak (Filosofie) | proza of `#argument((P1, P2), C)`: *Stelling*, *Argument*, *Waarom tegen*; tabel vanaf 3 posities |
+
+## 9. Controle
+1. Bedenk per deel een examenvraag en kijk of de tekst alleen genoeg is om ze te beantwoorden. Zo niet, voeg de ontbrekende definitie, schakel of het voorbeeld toe. Vlot lezen bewijst niet dat de tekst begrepen wordt.
+2. Doe de schraptest, vooral op de eerste en laatste zin van elke alinea. Ook bij tekst van een worker.
+3. Draai bij langere tekst `python3 <skill-map>/scripts/stijlcheck.py <bestand>`. Het herkent alleen vaste woorden, dus jij beslist per melding.

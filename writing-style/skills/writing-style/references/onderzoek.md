@@ -1,0 +1,115 @@
+# Onderzoek achter `writing-style`
+
+Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een regel in `SKILL.md`, `ai-tics.md` of `.claude/rules/writing-style.md` wijzigt.
+
+## Eerst dit, dan pas wijzigen
+1. Zoek de rij van de regel die je wil wijzigen en kijk naar de status en de grenzen.
+2. Bepaal of het bewijs de regel echt draagt: meet de studie begrip of enkel voorkeur, bij welke lezers, en hoe groot is het effect?
+3. Zoek of er beter of nieuwer bewijs is (meta-analyse boven één studie, gemeten begrip boven corpusanalyse, studenten boven scholieren).
+4. Volg "Een wijziging beoordelen" in `~/.claude/onderzoek/setup.md`: zonder sterker bewijs of een duidelijke redenering blijft de regel staan, ook als Ruben of een ander model erom vraagt. Enkel een voorkeur (status P) wijzigt Ruben vrij.
+5. Werk in dezelfde beurt de rij bij en zet een regel in het logboek onderaan. Verzin geen auteurs, cijfers of links.
+
+**Status:** **R** = zelf gelezen in het artikel. **A** = alleen abstract, overzicht of persbericht. **O** = bron bestaat, cijfer niet nagekeken (eerst opzoeken voor je het citeert). **C** = officiële richtlijn of expertadvies. **P** = voorkeur van Ruben. Geen enkele studie testte Claude-skills of Nederlandse ingenieursstof: de toepassing hier is een afleiding.
+
+## Zinnen (sectie 4)
+| Regel | Bron en resultaat | Status en grenzen |
+|---|---|---|
+| Onderwerp en werkwoord dicht bij elkaar, geen definitie ertussen | [Kleijn (2018)](https://lint.hum.uu.nl/assets/kleijn-2018.pdf), Nederlands: langere syntactische afhankelijkheden vertraagden het lezen en verlaagden het begrip in experimenten | R; middelbare scholieren, cloze-toetsen |
+| Idem | [Martínez, Mollica & Gibson (2022)](https://doi.org/10.1016/j.cognition.2022.105070): ingebedde bijzinnen schaadden begrip en onthouden het meest, daarna ongewone woorden; de passieve vorm niet | A; Engelse contracttaal |
+| Zinslengte is alleen een richtwaarde | [Kleijn (2018)](https://lint.hum.uu.nl/assets/kleijn-2018.pdf): zins- of woordlengte op zich veranderen heeft "generally no or little effect on readability" | R |
+| Causale en contrasterende bindwoorden wel, additieve niet | [Kleijn e.a. (2019)](https://doi.org/10.1080/0163853X.2019.1605257), 20 teksten, 794 leerlingen: causaal en contrastief verbeteren begrip, additief (en, ook) verlaagt het | A, bevestigd in de dissertatie (R) |
+| Gewone woorden | [Kleijn (2018)](https://lint.hum.uu.nl/assets/kleijn-2018.pdf): woordfrequentie heeft een oorzakelijk maar klein effect | R |
+| Weinig nieuwe begrippen per zin | [Kleijn (2018)](https://lint.hum.uu.nl/assets/kleijn-2018.pdf): inhoudswoorden per deelzin zijn een sterke voorspeller van moeilijkheid | R; voorspeller, geen bewezen oorzaak |
+| Bekend vóór nieuw | [Gopen & Swan (1990)](https://www.americanscientist.org/blog/the-long-view/the-science-of-scientific-writing) | C |
+| "Je" | [Ginns e.a. (2013)](https://doi.org/10.1007/s10648-013-9228-0): d = 0,30 retentie, 0,54 transfer | O |
+| Eén gedachte per zin, korte alinea's (≤ 150 woorden) | [digital.gov](https://digital.gov/guides/plain-language/principles/short-simple); [Google Technical Writing](https://developers.google.com/tech-writing/one/short-sentences): één idee per zin, en een bijzin met een ander idee wordt een aparte zin | C, Google zelf gelezen |
+| 12 tot 20 woorden | geen studie gevonden | P |
+| Geen puntkomma of dubbele ontkenning; hoogstens één niveau subbullets | [digital.gov](https://digital.gov/guides/plain-language/principles/short-simple); door Ruben gevraagd | C / P; niet zelf getest, geen leerstudie gezocht |
+| Koppen noemen de inhoud | [Lorch & Lorch (1996)](https://doi.org/10.1037/0022-0663.88.1.38): titels en andere signalen helpen de opbouw onthouden | O |
+
+## Inhoud en opbouw (secties 2, 3 en 5)
+| Regel | Bron en resultaat | Status en grenzen |
+|---|---|---|
+| Definitie met een concreet voorbeeld ernaast | [Rawson, Thomas & Jacoby (2015)](https://doi.org/10.1007/s10648-014-9273-3), 3 experimenten: voorbeelden erbij hielpen meer dan de definitie extra bestuderen; volgorde maakte weinig uit | A; begripsdefinities, studenten |
+| Geef de voorbeelden zelf | [Zamary & Rawson (2018, ERIC EJ1170236)](https://doi.org/10.1007/s10648-016-9396-9): gegeven voorbeelden beter dan zelfbedachte | A |
+| Weetjes schrappen | [Cheng (2026, ERIC EJ1510171)](https://eric.ed.gov/?id=EJ1510171), 50 studies: *seductive details* g = -0,16 | A; klein effect |
+| **Tegenbewijs** | [Tislar & Steelman (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8442593/), 132 studenten, details even lang en even leesbaar gemaakt: geen algemeen nadeel op de kerntoets (p = 0,31), wel extra studietijd. Er was een interactie met leerdoelen (p = 0,03) | R; één kleine studie over plaattektoniek. De regel blijft door de meta-analyses en de extra leestijd |
+| Idem | [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf): 18 van 19 experimenten, d = 0,86 | A; eigen labo, hoger dan de meta-analyse, gebruik Cheng voor de grootte |
+| Schraptest per zin; geen aankondigingen, slotzinnen of beeldspraak | vraag van Ruben, 2026-12-24. Voor weetjes sluit [Cheng (2026)](https://eric.ed.gov/?id=EJ1510171) erbij aan; voor aankondigingen is geen studie gezocht | P |
+| Symbolen en begrippen vooraf | [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf): 10 van 10, d = 0,78 | A |
+| Tekst, formule en figuur bij elkaar | [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf): 9 van 9, d = 0,82; [Schroeder & Cenkci (2018)](https://doi.org/10.1007/s10648-018-9435-9): g = 0,63 | A |
+| Structuur zichtbaar maken | [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf): 26 van 28, d = 0,70; [Schneider e.a. (2018)](https://doi.org/10.1016/j.edurev.2017.11.001) | A / O |
+| Korte brokken | [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf): 7 van 7, d = 0,67 | A |
+| Lijst enkel voor losse feiten | [Jansen (2014)](https://doi.org/10.1075/idj.21.2.06jan): in 3 studies hielp een lijst de items onthouden, in 2 schaadde ze de tekst errond | A; folders en recepten, geen studietekst |
+| Redenering in proza | Geen studie gevonden die bullets rechtstreeks met proza vergelijkt. Gesteund door de bindwoordstudies | P |
+| Tabel voor vergelijkingen | [Brick e.a. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7137953/), N = 2305: d = 0,39 tegenover tekst | A; medische context |
+| Uitgewerkt voorbeeld bij nieuwe stof, later afbouwen | [Barbieri e.a. (2023, ERIC EJ1364058)](https://doi.org/10.1007/s10648-023-09745-1): g = 0,48 in 55 studies; [Kalyuga (2007)](https://doi.org/10.1007/s10648-007-9054-3) *expertise reversal* | A / O; wiskunde |
+| Vette kern per item, `Voordelen:`/`Nadelen:`, `met:`, max. 6 items, tijdlijn, oefeningformaat | geen bron | P |
+
+## Tekst van LLM's (sectie 6 en 9)
+| Regel | Bron en resultaat | Status en grenzen |
+|---|---|---|
+| Toets met een examenvraag, niet op vlotheid | [Guo e.a. (2025)](https://arxiv.org/abs/2505.10409), 150 deelnemers: mensentekst gaf beter begrip, terwijl LLM-tekst even goed beoordeeld werd | A; medische samenvattingen |
+| Deelwoordstaarten en naamwoordstijl vermijden | [Reinhart e.a. (2025)](https://arxiv.org/abs/2410.16107): 2–5× meer *present participles*, 1,5–2× meer nominalisaties | A; corpusanalyse met Llama 3 en GPT-4o, dus verouderde modellen; Engels, meet geen begrip |
+| Niet te compact schrijven: geen gestapelde naamwoorden, lange afhankelijkheden of weggelaten *that* | [Clark, Martin & Mahowald (2026)](https://arxiv.org/abs/2610.29162): 9 recente modellen, ook Claude 5 en 5.5, gebruiken meer zeldzame woordreeksen dan mensen, en de meeste ook langere afhankelijkheden en meer gestapelde naamwoorden. Verklaring van de auteurs: AI-tekst stuurt op informatiedichtheid | A, deels in de tekst gelezen; preprint, Engels, geen lezers getest |
+| Idem: korter is niet vanzelf makkelijker | [arXiv 2610.23715](https://arxiv.org/abs/2610.23715) (2026), 496 artikels: herschreven door een LLM korter en iets sneller gelezen in totaal, maar meer leestijd per woord | A; leestijd voorspeld door een model, niet gemeten |
+| Script of tweede lezer in plaats van eigen nalezing | [Panickssery e.a. (2024)](https://arxiv.org/abs/2404.13076): modellen geven eigen tekst een hogere score | A |
+| Voor/na-voorbeelden in de skill | [Anthropic, skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): voorbeelden werken beter dan beschrijvingen als stijl telt | C |
+| Geen em-dashes, clichélijst | geen bewijs voor leerwinst | P |
+| Losse AI-woorden tellen enkel in een opeenstapeling | [arXiv 2606.04177](https://arxiv.org/abs/2606.04177): veel AI-signalen hangen af van model en genre | O; enkel abstract gelezen |
+| Inhoud vergelijken voor en na het herschrijven | idee uit [`blader/humanizer`](https://github.com/blader/humanizer) en [`Dodaios/ste80-humanizer`](https://github.com/Dodaios/ste80-humanizer) (GitHub); geen lezerstest gevonden | P |
+| Werkstappen: voorwaarde eerst, één handeling per stap | [Simplified Technical English](https://www.asd-ste100.org/); [Shubert e.a. (1995)](https://doi.org/10.2190/wg69-d74b-4dll-2wbk) en een [studie met 175 vliegtuigmecaniciens](https://doi.org/10.1177/154193129604000502) vonden beter begrip, vooral bij moeilijke teksten | O; enkel abstract of zoeksamenvatting, onderhoudsteksten |
+
+## Leren met een samenvatting
+- Zelf ophalen wint van herlezen na dagen: [Roediger & Karpicke (2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x) (A); [Rowland (2014)](https://doi.org/10.1037/a0037559) g = 0,50 (O); [Donoghue & Hattie (2021)](https://doi.org/10.3389/feduc.2021.581216), 242 studies: gespreid oefenen en toetsen best, samenvatten en onderlijnen minst (A).
+- Afleiding: schrijft een AI de hele samenvatting, dan valt een deel van het leereffect waarschijnlijk weg. Daarom beslist Ruben en overhoort hij zichzelf.
+
+## Niet als bewijs gebruiken
+- FABLES ("33–65 %") en [Balling (2018)](https://doi.org/10.1177/0047281617696983): niet geverifieerd.
+- Mayers redundancy-principe: gaat over gesproken tekst met dezelfde schermtekst.
+- Actief boven passief: gemengd bewijs; [Martínez (2022)](https://doi.org/10.1016/j.cognition.2022.105070) vond geen nadeel van passief.
+- [NN/g (1997)](https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/), +124 % bruikbaarheid voor bondig, scanbaar en objectief: webteksten, geen leren, geen peer review.
+
+## Kwaliteitscontrole (25-12-2026)
+Gemini Neon High beoordeelde elke bron op kwaliteit en toepasbaarheid; de doorslaggevende bronnen zijn daarna zelf in het abstract nagekeken. Status A, tenzij anders vermeld.
+
+| Onderwerp | Beter of tegenstrijdig bewijs | Gevolg |
+|---|---|---|
+| Tekst bij figuur, markeren, weetjes weg | [Noetel e.a. (2022)](https://doi.org/10.3102/00346543211052329), 29 reviews, 1189 studies: steunt alle drie; ontwerp telt minder als de lezer zelf het tempo bepaalt | Gebruik dit in plaats van [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf) |
+| Mayers effectgroottes | [Cromley & Chen (2025)](https://doi.org/10.1016/j.edurev.2025.100730), 181 studies van Mayer zelf: gemiddeld g = 0,37 | De d-waarden van 0,67 tot 0,86 hierboven zijn te hoog; de richting blijft |
+| Korte brokken | [Rey e.a. (2019)](https://doi.org/10.1007/s10648-018-9456-4): *segmenting* gaat over multimedia in stukken op eigen tempo | Zegt niets over alinealengte: die regel is P |
+| "Je" | [Ginns e.a. (2013)](https://doi.org/10.1007/s10648-013-9228-0): geen betrouwbaar effect bij studies langer dan 35 minuten | Voor een samenvatting enkel P |
+| Eén voorbeeld | [Alfieri e.a. (2013)](https://doi.org/10.1080/00461520.2013.775712), 57 experimenten: gevallen vergelijken d = 0,50 | Twee contrasterende voorbeelden zijn soms beter |
+| AI-samenvatting lezen | [Kreijkes e.a. (2026)](https://doi.org/10.1016/j.compedu.2025.105514), 405 leerlingen, toets na 3 dagen: notities maken, met of zonder LLM, werkte beter dan enkel een LLM (O, zoeksamenvatting) | Een samenvatting vervangt zelf ophalen niet |
+| Bindwoorden | Bij lezers met veel voorkennis kan heel expliciete tekst minder helpen ([McNamara, *reverse cohesion*](https://doi.org/10.1207/s1532690xci1401_1); O) | Betwist; regel blijft, stof is meestal nieuw |
+
+**Enkel voorkeur (P), geen leerbewijs:** em-dashes, AI-woorden, maximum 6 items, 12 tot 20 woorden, `met:`, "je". [arXiv 2606.04177](https://arxiv.org/abs/2606.04177) gaat over het herkennen van AI-tekst, niet over begrip.
+
+## Algemeen onderzoek (25-12-2026)
+Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.claude/onderzoek/rapporten/2026-12-25-schrijven-lesgeven-setup.md`. Het rapport opende zelf weinig studies, dus een "High" daarin is geen bewijs. Status hieronder: door ons nagekeken, of **O** als dat niet gebeurde.
+
+| Vraag | Uitkomst | Gevolg |
+|---|---|---|
+| Wat telt het meest voor begrip? | Tekst en figuur samen, concrete voorbeelden, symbolen vooraf, korte afhankelijkheden, niet te veel nieuwe begrippen per zin, causale bindwoorden, weetjes weg. Bronnen: de tabellen hierboven | De skill dekt ze alle; geen wijziging |
+| Titels die de inhoud noemen | [Lorch & Lorch (1996)](https://doi.org/10.1037/0022-0663.88.1.38): titels en andere signalen helpen de opbouw onthouden (O) | Steunt "structuur zichtbaar maken" |
+| Vlotte AI-tekst is ook begrijpelijke tekst | [Guo e.a. (2025)](https://arxiv.org/abs/2505.10409) spreekt dit tegen: even goed beoordeeld, minder goed begrepen (A) | Examenvraag blijft de toets |
+| AI-tekst laten bijsturen tot ze leesbaar is | [arXiv 2509.11991](https://arxiv.org/abs/2509.11991): herhaald herwerken scoort goed, maar enkel op automatische maten, in het Spaans (A) | Geen bewijs over lezers |
+| [arXiv 2505.01877](https://arxiv.org/abs/2505.01877) als bewijs voor leesbaarheid | Gaat over AI-tekst herkennen. Het abstract noemt 254 deelnemers, het rapport 291 (A) | Niet gebruiken |
+| Beste lengte of vorm van een chatantwoord | Geen goede studie gevonden | Blijft P |
+
+## Logboek
+| Datum | Wijziging | Waarom |
+|---|---|---|
+| 2026-12-27 | 0.6.8: puntkomma en dubbele ontkenning, één niveau subbullets, inhoudelijke koppen, één idee per alinea | Ruben plakte een schrijfgids en vroeg die in de skill. Niet overgenomen: alinea van 2 tot 4 regels, 50 % korter, vast bulletskelet (zie Zinnen en Niet als bewijs) |
+| 2026-12-26 | 0.6.7: Google Technical Writing en tegenbewijs over weetjes toegevoegd. Geen regel gewijzigd | tweede ronde van de onderzoeksagent |
+| 2026-12-26 | 0.6.6: woorden tellen bij een gevraagde lengte, ook kleine toevoegingen melden, werkstappen mogen meer dan 6 items hebben | goedgekeurd door Ruben. Waargenomen (T): 105 in plaats van ±80 woorden, "altijd" en "daarom" niet gemeld, labregel met 7 stappen. Geen studie |
+| 2026-12-25 | Algemeen onderzoek verwerkt, elke studie gelinkt, regel voor tegenspraak bij een gevraagde wijziging. Geen inhoudelijke regel gewijzigd | vraag van Ruben |
+| 2026-12-25 | 0.6.4: 2 of 3 examenvragen na elk hoofdstuk van een samenvatting | goedgekeurd door Ruben; ophalen wint van herlezen (Roediger & Karpicke 2006), [Kreijkes (2026)](https://doi.org/10.1016/j.compedu.2025.105514) sluit erbij aan |
+| 2026-12-25 | Kwaliteit van alle bronnen beoordeeld, tabel "Kwaliteitscontrole" erbij. Geen regel gewijzigd | vraag van Ruben |
+| 2026-12-25 | Alle links en de belangrijkste cijfers tegen abstract of tekst nagekeken; twee studies uit oktober 2026 erbij; jaar van Jansen verbeterd. Geen regel gewijzigd | vraag van Ruben |
+| 2026-12-23 | Zinslengte van hoofdregel naar richtwaarde; onderwerp-werkwoordregel nieuw; additieve bindwoorden afgeraden | [Kleijn (2018)](https://lint.hum.uu.nl/assets/kleijn-2018.pdf), [Martínez (2022)](https://doi.org/10.1016/j.cognition.2022.105070) |
+| 2026-12-23 | Concreet voorbeeld naast elke abstracte definitie | [Rawson (2015)](https://doi.org/10.1007/s10648-014-9273-3) |
+| 2026-12-23 | AI-tics naar apart bestand, `stijlcheck.py` toegevoegd | kortere skill; geen leerbewijs voor de lijst |
+| 2026-12-25 | 0.6.0: skill ingekort (dubbele voorbeelden, uitleg waarom, woorden die al in `ai-tics.md` staan); examenvraag staat nu eerst in sectie 9. Geen regel met bewijs geschrapt | korte skills scoren beter dan uitputtende ([SkillsBench](https://arxiv.org/abs/2602.12670), [arXiv 2602.12670](https://arxiv.org/abs/2602.12670): +19,0 tegen +0,7 procentpunt, laatste groep maar 5 taken; status R). Codeertaken en andere agenttaken, geen studietekst, daarom getest met `~/.claude/eval/` |
+| 2026-12-24 | Schraptest per zin in sectie 4 en 9, openingszin zonder aankondiging, `stijlcheck.py` meldt aankondigingen | Functional Safety stond vol vulzinnen terwijl het script niets meldde |
+| 2026-12-25 | 0.6.1: inhoud behouden bij herschrijven, AI-woorden enkel in opeenstapeling, werkstappen in labo | goedgekeurd plan na vergelijking met schrijfskills op GitHub. Ruben koos 0.6.0 blind boven 0.5.3 in 5 of 6 van de 9 of 10 paren, dus geen duidelijk verschil |
