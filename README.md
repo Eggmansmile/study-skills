@@ -43,32 +43,50 @@ Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gem
 
 **Limits:** this measures Gemini, not Claude. The judge is the same model as the writer, its criteria come from the skills, and two runs per prompt is a small sample. It does not test whether a skill loads by itself or whether students learn more. Prompt 10 uses a private course note and is not published, so the script runs the other eight.
 
-**Example** (prompt 01, first run, unedited, in Dutch):
+**Example** (prompt 01, in Dutch, only the math markup adjusted for GitHub). This pair uses `uni-exercises` 0.3.26, which was changed after the test above so that a hint also shows the formula to use.
 
 **Question:** *Inductiemotor, 4 polen, 50 Hz, draait aan 1440 tpm. Mijn poging: n_s = 60·50/4 = 750 tpm, dus s = (750 − 1440)/750 = −0,92. Klopt dit?*
 
 **Without the skill**
 
-> Nee, dat klopt niet. Je hebt in de formule het aantal **polen** ($4$) gebruikt op de plek van het aantal **poolparen** ($p = 2$).
+> Nee, dat klopt niet. Je hebt in de noemer gedeeld door het aantal **polen** ($4$) in plaats van het aantal **poolparen** ($p = 2$).
 >
 > ### Juiste berekening
 >
 > 1. **Aantal poolparen:**
->    $$p = \frac{4}{2} = 2$$
 >
-> 2. **Synchroon toerental ($n_s$):**
->    $$n_s = \frac{60 \cdot f}{p} = \frac{60 \cdot 50}{2} = 1500\text{ tpm}$$
->    *(Of met het aantal polen $P$: $n_s = \frac{120 \cdot f}{P} = \frac{120 \cdot 50}{4} = 1500\text{ tpm}$.)*
+>    ```math
+>    p = \frac{4}{2} = 2
+>    ```
 >
-> 3. **Slip ($s$):**
->    $$s = \frac{n_s - n}{n_s} = \frac{1500 - 1440}{1500} = \frac{60}{1500} = 0{,}04 \quad (\text{of } 4\%)$$
+> 2. **Synchroon toerental:**
 >
-> ### Handige controle
-> Een negatieve slip ($-0{,}92$) betekent dat de motor **sneller** zou draaien dan het draaiveld en dus als **generator** werkt. Bij een inductiemotor in motorbedrijf is de slip altijd klein en positief (typisch rond de $2\%$ à $5\%$), dus $4\%$ is een heel logische uitkomst.
+>    ```math
+>    n_s = \frac{60 \cdot f}{p} = \frac{60 \cdot 50}{2} = 1500\text{ tpm}
+>    ```
+>
+>    (Of met het totaal aantal polen $P$: $n_s = \dfrac{120 \cdot f}{P} = \dfrac{120 \cdot 50}{4} = 1500\text{ tpm}$.)
+>
+> 3. **Slip:**
+>
+>    ```math
+>    s = \frac{n_s - n}{n_s} = \frac{1500 - 1440}{1500} = \frac{60}{1500} = 0,04 \text{ (of } 4\%\text{)}
+>    ```
+>
+> ### Snelle controle
+> Een negatieve slip ($-0,92$) zou betekenen dat de machine ver boven het synchrone toerental wordt aangedreven en als **generator** werkt. In motorbedrijf is de rotor altijd iets trager dan het draaiveld ($n < n_s$), dus de slip is positief en ligt typisch tussen enkele procenten (zoals $`4\%`$ hier).
 
 **With `uni-exercises`**
 
-> Je slipformule `s = (n_s − n)/n_s` en de teller `60·f` kloppen, maar je noemer in de berekening van `n_s` niet. In de formule `n_s = 60·f/p` staat `p` voor het aantal poolparen, niet voor het totale aantal polen. Dat de uitkomst fout is, zie je ook meteen aan de negatieve slip (`s = −0,92`): een inductiemotor draait altijd iets trager dan het draaiveld en heeft dus een kleine positieve slip, terwijl `s < 0` wijst op generatorbedrijf. Wat wordt `n_s` met het juiste aantal poolparen?
+> Je slipformule klopt, maar je berekening van $n_s$ niet. Je deelt daar door het aantal polen in plaats van door het aantal poolparen. De volgende keer herken je zo'n fout aan de negatieve slip (`s < 0`), want een inductiemotor draait altijd trager dan het draaiveld.
+>
+> ```math
+> n_s = \frac{60 f}{p}
+> ```
+>
+> met $n_s$ het synchroon toerental in tpm, $f$ de netfrequentie in Hz en $p$ het aantal poolparen.
+>
+> *Probeer dit:* bepaal eerst $p$ uit de 4 polen, en reken daarna $n_s$ en $s$ opnieuw uit.
 
 [All verdicts with reasons](test/results-2026-12-27.md). To run it yourself you need the Antigravity CLI:
 
