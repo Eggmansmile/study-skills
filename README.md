@@ -71,7 +71,10 @@ A question from a fluid machinery course, answered by Claude Sonnet 5.6, once wi
 
 The difference is small. Both stayed under the limit, gave the course formula and added a slide figure. The answer with the skill defines its symbols after "with:", uses fewer bullets and crops the figure to the graph. The answer without it explains how to read points 1 and 2 on the graph, which the other leaves out.
 
-For a longer test, see [rewriting a rough note](examples/cavitation-rewrite.md).
+Two longer tests with the same setup:
+
+- [Rewriting a rough note](examples/cavitation-rewrite.md): with the skill it adds exam questions and a complete worked example, but gets longer.
+- [Explaining an operating point](examples/operating-point.md): no clear winner.
 
 ## Research (onderzoek)
 

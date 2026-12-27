@@ -1,18 +1,18 @@
 # Longer example: rewriting a rough note
 
-The same rough note was rewritten by Claude Sonnet, once without and once with `writing-style`. Both runs used `claude -p --safe-mode`, so no `CLAUDE.md`, memory, plugins or other skills were loaded. The outputs are unedited, from a single run. The note was made up for this test. The prompt was: *Rewrite these rough notes into a section of a study summary for an engineering student. Output only the section, in Markdown.*
+The note was made up for this test. Both runs used Claude Sonnet 5.6 through `claude -p` with `--safe-mode`, `--setting-sources ""` and an empty system prompt, so no `CLAUDE.md`, memory, output style, plugins or other skills were loaded. Claude Code still adds a few lines of its own, the same in both runs. The "with" run got the text of `SKILL.md` above the prompt. Both could read the course slides. The outputs are from a single run and unedited, apart from the figure lines and heading levels. The prompt was: *Rewrite these rough notes into a section of a study summary for an engineering student. Output only the section, in Markdown.* It was followed by the folder with the course slides and the commands allowed to cut out a figure.
 
 ## What differs
 
 | | Without | With |
 |---|---|---|
-| Words | 477 | 559 (459 without the exam questions) |
-| Hot water | Table with two values | Two values plus why it matters |
-| Symbols | Table | List under the formula |
-| Exam questions | None | Three, with the section that answers each |
-| Worked example | Shows the substitution with numbers | Skips it: `10.1` appears without saying where it comes from |
+| Words | 573 | 734 |
+| Worked example | Numbers substituted, plus an extra case at 80 °C | Given, Find, Solution with units |
+| Symbols | Table, `rho` and `g` missing | Defined under each formula |
+| Exam questions | None | Three, with model answers |
+| Added beyond the note | 80 °C case, extra remedies from the slides | Second formula from the slides, exam questions |
 
-Both keep the facts of the note. The skill version links cause and effect a bit more and adds exam questions. It is not shorter, and its worked example is weaker.
+The version with the skill is easier to check and to study from, but it is clearly longer. Both added material that was not in the note without saying so.
 
 ## Input
 
@@ -31,130 +31,171 @@ Cavitation + NPSH (rough lecture notes)
 
 ## Without the skill
 
-#### Cavitation and Net Positive Suction Head (NPSH)
+#### Cavitation and NPSH
 
-##### What causes cavitation
+##### What happens
 
-In a centrifugal pump, the spinning impeller drives liquid outward, creating a region of low pressure at the impeller inlet (the **eye**). If the local absolute pressure falls below the liquid's **vapour pressure** $p_v$, the liquid boils and forms vapour bubbles, even at room temperature.
+The spinning impeller drives liquid outward, which creates a low-pressure zone at its centre (the **eye**). If the local absolute pressure there drops below the **vapour pressure** $p_v$, the liquid boils, even at room temperature.
 
-The bubbles are then carried into regions of higher pressure, where they collapse violently (**implosion**). The consequences are:
+**Cavitation** is this formation of vapour bubbles and their subsequent collapse:
 
-- pitting damage to the impeller and other surfaces
-- noise, often described as sounding like gravel in the pump
-- vibration
-- a drop in pump head
+1. Bubbles form where $p < p_v$.
+2. The flow carries them to a region of higher pressure.
+3. They implode.
 
-##### Effect of temperature
+**Symptoms:** pitting damage, a noise like pumping gravel, vibration and a drop in head.
 
-Vapour pressure rises steeply with temperature, so **hot liquids cavitate much more easily**.
+Vapour pressure rises steeply with temperature, so **hot liquids are much more prone to cavitation**:
 
-| Water temperature | Vapour pressure $p_v$ (absolute) |
+| Water temperature | $p_v$ (approx.) |
 |---|---|
-| 20 °C | ≈ 2.3 kPa |
-| 80 °C | ≈ 47 kPa |
+| 20 °C | 2.3 kPa |
+| 80 °C | 47 kPa |
 
-##### NPSH available and required
+##### NPSH (Net Positive Suction Head)
 
-**NPSH available (NPSHa)** is a property of the *system*. It is the head at the pump suction in excess of the vapour pressure head:
+NPSH is the margin between the total absolute head at the pump suction and the vapour pressure head, expressed in metres of liquid.
 
-$$\text{NPSHa} = \frac{p_\text{tank} - p_v}{\rho g} + z - h_\text{loss}$$
+**Available NPSH** is a property of the **installation**. Calculated from the supply tank:
+
+$$\text{NPSH}_a = \frac{p_\text{tank} - p_v}{\rho g} + z - h_\text{loss}$$
 
 | Symbol | Meaning |
 |---|---|
-| $p_\text{tank}$ | absolute pressure on the liquid surface in the supply tank |
-| $p_v$ | absolute vapour pressure at the liquid temperature |
-| $\rho$ | liquid density |
-| $g$ | gravitational acceleration |
-| $z$ | height of the liquid surface above the pump (**negative** if the pump is above the surface) |
-| $h_\text{loss}$ | head loss in the suction line |
+| $p_\text{tank}$ | absolute pressure on the liquid surface |
+| $z$ | height of the liquid level above the pump (**negative** if the pump is above the liquid) |
+| $h_\text{loss}$ | head loss in the suction line (m) |
 
-**NPSH required (NPSHr)** is a property of the *pump*. It is read from the manufacturer's curve and increases with flow rate $Q$.
+At the pump inlet itself (subscript $a$), the same quantity is
 
-> **Important:** NPSHr is measured at the point where the pump head has already dropped by 3%. At NPSHa = NPSHr, **cavitation is already occurring**.
+$$\text{NPSH}_a = \frac{p_a + \frac{1}{2}\rho v_a^2 - p_v}{\rho g}$$
 
-The design rule therefore includes a safety margin:
+**Required NPSH** ($\text{NPSH}_r$) is a property of the **pump**. It comes from the manufacturer's curve and increases with flow rate $Q$.
 
-$$\text{NPSHa} > \text{NPSHr} + \text{margin}$$
+> **Watch out:** $\text{NPSH}_r$ is measured at a **3 % head drop**. At $\text{NPSH}_a = \text{NPSH}_r$ the pump is therefore *already cavitating*.
 
-A margin of 0.5 m is common, but the appropriate value depends on the application.
+**Design rule:**
 
-##### Preventing cavitation
+$$\text{NPSH}_a > \text{NPSH}_r + \text{margin}$$
 
-**Raise NPSHa:**
+The margin is often 0.5 m, but depends on the application.
 
-- Lower the pump relative to the liquid surface.
-- Use a larger or shorter suction pipe with fewer bends.
-- Do not throttle on the suction side. Put the throttle valve on the **discharge** side.
-- Cool the liquid.
+##### Maximum flow rate
+
+*[figure from the course slides, not published]*
+
+*A: available NPSH. B: required NPSH plus safety margin. C: pipe characteristic. D: pump characteristic.*
+
+As $Q$ increases, $\text{NPSH}_a$ falls (more suction losses) and $\text{NPSH}_r$ rises. Intersection 2 ($q_{e,2}$) is where available equals required. Including the safety margin, the maximum allowed flow is at intersection 1 ($q_{e,1}$). The operating point (4, where C meets D) must not lie beyond this flow.
+
+##### Remedies
+
+**Increase $\text{NPSH}_a$:**
+- Lower the pump or raise the supply tank.
+- Make the suction pipe wider and shorter, with fewer bends and valves.
+- Never throttle on the suction side; **throttle on the discharge side**.
+- Cool the liquid (lowers $p_v$).
 - Pressurise the supply tank.
 
-**Lower NPSHr:**
+**Reduce $\text{NPSH}_r$:**
+- Lower the pump speed.
+- Fit an inducer, which pre-rotates the liquid and reduces inlet losses.
+- Put pumps in parallel, so each handles less flow.
 
-- Reduce the pump speed.
+A booster pump upstream also solves the problem, by raising the pressure at the main pump's inlet.
 
 ##### Worked example
 
-**Given:** an open tank ($p_\text{tank}$ = 101.3 kPa) holds water at 20 °C. The pump is 3 m above the water surface, and the suction losses are 1 m.
+**Given:** open tank ($p_\text{tank}$ = 101.3 kPa), water at 20 °C ($\rho \approx$ 998 kg/m³), pump 3 m above the water level, suction losses 1 m.
 
-**Solution:** here $z = -3$ m, and taking $\rho \approx 998$ kg/m³:
+$$\text{NPSH}_a = \frac{101\,300 - 2\,300}{998 \times 9.81} + (-3) - 1 = 10.1 - 3 - 1 = \mathbf{6.1\ m}$$
 
-$$\text{NPSHa} = \frac{(101.3 - 2.3)\times 10^3}{998 \times 9.81} - 3 - 1 \approx 10.1 - 4 = \mathbf{6.1\ m}$$
+With a 0.5 m margin, the pump may have $\text{NPSH}_r$ of at most about 5.6 m at the operating flow rate.
 
-For this installation to be acceptable with a 0.5 m margin, the pump's NPSHr at the operating flow rate must be below 5.6 m.
+**Same installation with water at 80 °C** ($\rho \approx$ 972 kg/m³, same losses):
+
+$$\text{NPSH}_a = \frac{101\,300 - 47\,000}{972 \times 9.81} - 3 - 1 \approx \mathbf{1.7\ m}$$
+
+The temperature rise alone removes about 4.4 m of available NPSH.
 
 ## With `writing-style`
 
 #### Cavitation and NPSH
 
-##### How cavitation damages a pump
+##### What causes cavitation
 
-Cavitation is the formation of vapour bubbles in a liquid whose local pressure drops below its vapour pressure $p_v$. The liquid then boils, even at room temperature. In a centrifugal pump, the spinning impeller drives the liquid outward, which creates a low pressure at the impeller inlet (the *eye*). That is where bubbles can form.
+In a centrifugal pump, the spinning impeller drives the liquid outward, which creates a low pressure at the eye (the centre of the impeller, where the liquid enters). If the local pressure drops below the vapour pressure $p_v$, the liquid boils and forms vapour bubbles, even at room temperature. This is **cavitation**.
 
-The flow then carries the bubbles to a region of higher pressure, where they implode. These implosions damage the surface (*pitting*) and cause vibration and a noise like gravel. The pump head also drops.
+The flow carries the bubbles to a region of higher pressure, where they implode. These implosions damage the surface (*pitting*) and cause vibration and a noise like gravel. The vapour also disturbs the flow through the impeller, so the pump head drops.
 
-Hot water cavitates much more easily because its vapour pressure is far higher: about 2.3 kPa at 20 °C, but about 47 kPa at 80 °C. The pressure therefore has to drop much less before the water boils.
+Hot water is more likely to cavitate because its vapour pressure is much higher: about 2.3 kPa at 20 °C, but about 47 kPa at 80 °C. The pressure at the eye therefore reaches $p_v$ much sooner.
 
-##### Available and required NPSH
+##### NPSH available and required
 
-The Net Positive Suction Head (NPSH) expresses the suction conditions as a height of liquid. The **available** value, $NPSH_a$, follows from the installation and tells you how much head the liquid has above its vapour pressure at the pump inlet:
+The **net positive suction head** (NPSH) expresses the suction conditions as a height of liquid. $NPSH_a$ (available) is the margin above the vapour pressure that your installation provides at the pump inlet:
+
+$$NPSH_a = \frac{p_a + \frac{\rho v_a^2}{2} - p_v}{\rho g}$$
+
+with:
+- $p_a$: absolute pressure at the pump inlet (Pa)
+- $v_a$: flow velocity at the pump inlet (m/s)
+- $\rho$: density of the liquid (kg/m³)
+- $g$: gravitational acceleration (m/s²)
+
+If you start from the liquid surface in the suction tank, you can write this as:
 
 $$NPSH_a = \frac{p_{tank} - p_v}{\rho g} + z - h_{loss}$$
 
 with:
-- $p_{tank}$: absolute pressure on the liquid surface in the tank
-- $\rho$: liquid density
-- $g$: gravitational acceleration
-- $z$: height of the liquid level above the pump (negative if the pump is above the tank)
-- $h_{loss}$: head loss in the suction line
+- $p_{tank}$: absolute pressure on the liquid surface (Pa)
+- $z$: height of the liquid level above the pump (m), negative if the pump is above the liquid
+- $h_{loss}$: head loss in the suction pipe (m)
 
-The **required** value, $NPSH_r$, is a property of the pump. You read it from the manufacturer's curve, and it increases with the flow rate $Q$. It is measured at the point where the head has dropped by 3%. At $NPSH_a = NPSH_r$ the pump is therefore **already cavitating**, so you need a margin:
+$NPSH_r$ (required) is what the pump needs. You read it from the manufacturer's curve, and it increases with the flow rate $Q$. It is measured at the point where the head has already dropped by 3 %. At $NPSH_a = NPSH_r$, **the pump is therefore already cavitating**. You need a safety margin, often 0.5 m, although the value depends on the application:
 
 $$NPSH_a > NPSH_r + \text{margin}$$
 
-The margin is often 0.5 m, but it depends on the case.
+*[figure from the course slides, not published]*
+
+In the graph, curve A ($NPSH_a$) falls as the flow rate $q_e$ increases, while the required NPSH rises. Their intersection (point 2, at $q_{e,2}$) is where $NPSH_a = NPSH_r$. Curve B adds the safety margin to $NPSH_r$, so the highest flow rate you should allow is $q_{e,1}$ (point 1). Curves C and D are the pipe and pump characteristics.
 
 ##### Worked example
 
-A pump stands 3 m above the water level of an open tank ($p_{tank}$ = 101.3 kPa). The water is at 20 °C and the suction losses are 1 m. Because the pump is above the tank, $z = -3$ m:
+**Given:** an open tank with $p_{tank} = 101.3$ kPa, water at 20 °C ($p_v = 2.3$ kPa, $\rho = 998$ kg/m³), a pump 3 m above the water level ($z = -3$ m), suction losses $h_{loss} = 1$ m, and $g = 9.81$ m/s².
 
-$$NPSH_a = 10.1 - 3 - 1 = 6.1 \text{ m}$$
+**Find:** $NPSH_a$.
 
-With a margin of 0.5 m, this installation is acceptable if the pump's $NPSH_r$ is below 5.6 m at the operating flow rate.
+**Solution:**
+
+$$NPSH_a = \frac{p_{tank} - p_v}{\rho g} + z - h_{loss}$$
+
+$$NPSH_a = \frac{101\,300\ \text{Pa} - 2\,300\ \text{Pa}}{998\ \text{kg/m}^3 \cdot 9.81\ \text{m/s}^2} + (-3\ \text{m}) - 1\ \text{m}$$
+
+$$NPSH_a = 10.1\ \text{m} - 3\ \text{m} - 1\ \text{m} = 6.1\ \text{m}$$
+
+With a margin of 0.5 m, this installation is acceptable for a pump with $NPSH_r$ below 5.6 m at the operating flow rate.
 
 ##### How to prevent cavitation
 
-You can raise $NPSH_a$ or lower $NPSH_r$ in the following ways:
+You can raise $NPSH_a$ or lower $NPSH_r$:
 
-- **Lower the pump**, which increases $z$.
-- **Reduce the suction losses** $h_{loss}$.
-  - Use a wider or shorter suction pipe with fewer bends.
-  - Throttle on the discharge side, never on the suction side.
-- **Cool the liquid**, which lowers $p_v$.
-- **Pressurise the tank**, which increases $p_{tank}$.
-- **Reduce the pump speed**, which lowers $NPSH_r$.
+| Measure | Why it helps |
+|---|---|
+| Place the pump lower | $z$ increases |
+| Use a wider or shorter suction pipe with fewer bends | $h_{loss}$ decreases |
+| Throttle on the discharge side, never on the suction side | a suction valve adds to $h_{loss}$ |
+| Cool the liquid | $p_v$ decreases |
+| Pressurise the tank | $p_{tank}$ increases |
+| Lower the pump speed | $NPSH_r$ decreases |
 
 ##### Exam questions
 
-1. Why do cavitation bubbles form at the eye of the impeller, and why does the damage occur when they move on? (*How cavitation damages a pump*)
-2. A pump operates at $NPSH_a = NPSH_r$. Is it free of cavitation? Explain. (*Available and required NPSH*)
-3. An open tank holds water at 20 °C. The pump stands 5 m above the water level, the suction losses are 1.5 m and $NPSH_r$ is 3.5 m. Is a margin of 0.5 m met, and what could you change if it is not? (*Worked example* and *How to prevent cavitation*)
+1. Explain how cavitation arises and why it damages a pump. (*What causes cavitation*)
+2. Why is $NPSH_a = NPSH_r$ not a safe operating point? (*NPSH available and required*)
+3. An open tank holds water at 20 °C. The pump is 5 m above the water level and the suction losses are 1.5 m. Calculate $NPSH_a$. (*Worked example*)
+
+##### Model answers
+
+1. The pressure at the eye drops below $p_v$, so the liquid boils. The bubbles move to a region of higher pressure and implode, which causes pitting, noise and vibration.
+2. $NPSH_r$ is measured at a 3 % head drop, so the pump is already cavitating at that point.
+3. $NPSH_a = 10.1\ \text{m} - 5\ \text{m} - 1.5\ \text{m} = 3.6\ \text{m}$
