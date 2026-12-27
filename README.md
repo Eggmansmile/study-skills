@@ -22,37 +22,34 @@ I used both Simple English and Humanizer to get more readable text out of AI, bu
 
 ## Before and after
 
-A question from a fluid machinery course, answered by Claude Sonnet, once without and once with `writing-style`. Both answers are unedited, from a single run.
+A question from a fluid machinery course, answered by Claude Sonnet, once without and once with `writing-style`. Both runs used `claude -p --safe-mode`, so no `CLAUDE.md`, memory, plugins or other skills were loaded. Both answers are unedited, from a single run.
 
 **Question:** *Why does cavitation occur in a centrifugal pump, and what does NPSH tell you? Answer in at most 180 words.*
 
 **Without the skill**
 
-> Cavitation happens when the local absolute pressure in the pump falls to the liquid's vapour pressure. The lowest pressure is usually at the impeller eye, just inside the blade leading edges. It drops there because of suction-side lift and friction losses, plus the acceleration of liquid into the blades. The liquid boils locally, forming vapour bubbles. As the impeller carries them into higher-pressure regions, they collapse violently, producing microjets and shock waves that cause noise, vibration, blade pitting and loss of head.
+> Cavitation happens when the local pressure in the liquid falls to its vapour pressure. In a centrifugal pump, the lowest pressure is near the impeller eye, just behind the leading edges of the vanes. Pressure drops along the way because of suction lift, pipe friction and fitting losses, and then further as the flow accelerates into the impeller. Vapour bubbles form there, are swept into higher-pressure regions and collapse violently. This causes noise, vibration, pitted surfaces and reduced head.
 >
-> NPSH (net positive suction head) measures the suction margin above vapour pressure, expressed as head of liquid.
+> NPSH (net positive suction head) measures the margin above vapour pressure, expressed as head of liquid.
 >
-> - **NPSH available** is a property of your system: absolute total head at the pump suction minus vapour pressure head. It falls with higher suction lift, hotter liquid, lower supply pressure and greater pipe losses.
-> - **NPSH required** is a property of the pump, found by testing and generally rising with flow. It is conventionally defined at a 3% head drop (NPSH3).
+> - **NPSHa (available)** is set by your system: the absolute total head at the pump suction minus vapour pressure head. It rises with tank pressure and liquid level above the pump, and falls with suction lift, friction and temperature.
+> - **NPSHr (required)** is set by the pump and supplied by the manufacturer, usually as the value at which head has already dropped by 3%. It generally rises steeply at high flow.
 >
-> Keep NPSHa comfortably above NPSHr. Because cavitation is already occurring at NPSH3, merely equalling it is not enough to prevent noise or damage.
+> You need NPSHa to exceed NPSHr with a sensible margin. Because of the 3% definition, some cavitation can occur even when the two are equal.
 
 **With `writing-style`**
 
-> **Cavitation** happens when the local pressure in the liquid drops below its vapour pressure $p_v$, so the liquid boils at operating temperature. In a centrifugal pump the lowest pressure occurs at the impeller inlet (the eye and the blade leading edges). The pressure falls on the way there because of suction lift, friction losses in the suction pipe and acceleration of the flow. Vapour bubbles form and are carried into higher-pressure regions, where they collapse violently. The collapses erode the impeller and cause noise, vibration and a loss of head.
+> **Cavitation** occurs when the local pressure in the liquid drops to its vapour pressure. In a centrifugal pump, the lowest pressure is at the *impeller eye*, just after the leading edges of the blades. The pressure falls on the way there because of suction lift, friction in the suction pipe and acceleration of the liquid into the impeller. If it reaches the vapour pressure, the liquid boils locally and forms vapour bubbles. The impeller then carries these bubbles to a higher-pressure region, where they collapse violently. The collapses erode the blades, cause noise and vibration, and reduce the pump head.
 >
-> **Net Positive Suction Head (NPSH)** is the margin between the total suction pressure and the vapour pressure, expressed as metres of liquid:
+> **NPSH** (*Net Positive Suction Head*) expresses the margin above vapour pressure at the pump inlet, as a head:
 >
-> $$NPSH = \frac{p_s}{\rho g} + \frac{v_s^2}{2g} - \frac{p_v}{\rho g}$$
+> $$\mathrm{NPSH}_A = \frac{p_s}{\rho g} + \frac{v_s^2}{2g} - \frac{p_v}{\rho g}$$
 >
-> with: $p_s$ the absolute suction pressure, $v_s$ the suction velocity, $\rho$ the liquid density and $g$ the gravitational acceleration.
+> with: absolute suction pressure $p_s$, suction velocity $v_s$, vapour pressure $p_v$, liquid density $\rho$ and gravitational acceleration $g$.
 >
-> - **NPSHa (available)** follows from your installation.
-> - **NPSHr (required)** is given by the manufacturer and rises with flow rate. It is conventionally measured where head has already dropped 3%.
->
-> You need NPSHa > NPSHr with a safety margin. Raising the suction tank, shortening the suction pipe or cooling the liquid increases NPSHa.
+> The *available* value, NPSH$_A$, depends on your installation. The *required* value, NPSH$_R$, is specified by the manufacturer and usually rises with flow rate. You need NPSH$_A$ > NPSH$_R$, preferably with a safety margin. To raise NPSH$_A$, you can lower the pump, shorten or widen the suction pipe, or cool the liquid.
 
-The skill added the formula, defined every symbol and said what you can change to raise NPSHa. The difference is modest, and the second answer went over the 180-word limit.
+The skill added the formula, defined every symbol and said how to raise NPSHa. The difference is modest. Both answers went over the 180-word limit (191 and 196 words).
 
 ## Research (onderzoek)
 
@@ -69,6 +66,7 @@ Some of the main points:
 | Full solution stays available | [Contractor & Reyes 2026](https://arxiv.org/abs/2607.08849): free AI did not hurt when used as a tutor | p = 0.068 after a week |
 | Keep subject and verb together, show cause with connectives | [Kleijn 2018](https://lint.hum.uu.nl/assets/kleijn-2018.pdf) | Secondary school readers |
 | Cut interesting but irrelevant facts | [Cheng 2026](https://eric.ed.gov/?id=EJ1510171), 50 studies, g = -0.16 | Small effect |
+| Shorter is not automatically more readable | [Clark et al. 2026](https://arxiv.org/abs/2610.29162): AI text is denser than human text. [arXiv 2610.23715](https://arxiv.org/abs/2610.23715): LLM rewrites were shorter but took more reading time per word | Preprints, no readers tested for understanding |
 | Check text with an exam question, not by how smoothly it reads | [Guo et al. 2025](https://arxiv.org/abs/2505.10409) | Medical summaries |
 
 ## Related repos
@@ -94,7 +92,7 @@ Stars on 2026-12-27.
 - **Tutoring holds back.** It gives one hint and one question, and the full solution only when asked.
 - **Rules need evidence to change.** Weak or missing evidence is marked as such.
 
-Borrowed: comparing facts before and after a rewrite comes from `blader/humanizer` and `Dodaios/ste80-humanizer`.
+Borrowed: checking facts in both directions comes from `blader/humanizer` and `Dodaios/ste80-humanizer`. Letting a fresh reader answer the exam questions comes from `AminBlg/SimpleEnglish`.
 
 **Not shown:** that these skills are better. No study tested them, and they have not been benchmarked against the repos above. The comparison rests on the opening parts of the writing skills' `SKILL.md` files and only on the descriptions of the tutoring repos.
 
