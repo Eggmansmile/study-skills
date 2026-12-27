@@ -100,6 +100,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.3.27: de formule enkel bij een foute poging, en *Probeer dit:* vraagt precies één handeling | extern rapport: 0.3.26 vroeg drie stappen ineens, tegen het eigen voorbeeld in, en gaf zonder poging de formulekeuze weg, die trap 2 is (redenering) |
 | 2026-12-27 | 0.3.26: een hint toont de formule van de foute of eerste stap in een eigen blok, met symbolen, en eindigt met *Probeer dit:* | Ruben: de hint hielp niet om verder te rekenen (P, T). Past bij Wisniewski e.a. (2020): feedback met veel informatie werkt beter. De uitkomst blijft verborgen |
 | 2026-12-27 | 0.3.25: melding over ontbrekende slides staat onderaan, niet vóór het antwoord | test skill tegen geen skill, 05.1 en 05.2 (T); extern rapport, goedgekeurd door Ruben |
 | 2026-12-27 | 0.3.24: `studiecoach` telt een juist antwoord na een uitleg in dezelfde sessie niet mee, en vraagt bij verwarbare formules wanneer welke geldt | extern rapport, goedgekeurd door Ruben. Eerste regel: redenering (het antwoord komt nog uit het werkgeheugen); [Rawson & Dunlosky (2012)](https://doi.org/10.1007/s10648-012-9203-1) raadt herleren in latere sessies aan (A). Tweede: [Samani & Pan (2021)](https://doi.org/10.1038/s41539-021-00110-x) over mengen, een afleiding. De +60 % en +13 % uit het rapport niet teruggevonden |
