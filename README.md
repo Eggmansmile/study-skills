@@ -20,6 +20,14 @@ I used both Simple English and Humanizer to get more readable text out of AI, bu
 /plugin install uni-exercises@study-skills
 ```
 
+## Figures from your slides
+
+`uni-exercises` looks up the topic in your own slide PDF, cuts out the figure with [`tools/slidefig`](tools/slidefig) and, when it has to point at parts, marks them on the figure with [`tools/slideannot`](tools/slideannot). If the slides have no useful figure, it draws one. Copy both tools to a folder on your `PATH`. They need `poppler`, ImageMagick and `uv`.
+
+![A pressure curve through a pump with three numbered arrows](assets/annotated-figure.png)
+
+This example is a self-drawn graph, annotated with `slideannot`. Course slides are not published here, because they belong to their authors. The arrows are placed by the model, which can miss: two of these three needed a second try.
+
 ## Before and after
 
 A question from a fluid machinery course, answered by Claude Sonnet, once without and once with `writing-style`. Both runs used `claude -p --safe-mode`, so no `CLAUDE.md`, memory, plugins or other skills were loaded. Both answers are unedited, from a single run.
