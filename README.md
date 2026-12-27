@@ -73,7 +73,7 @@ The difference is small. Both stayed under the limit, gave the course formula an
 
 Two longer tests with the same setup:
 
-- [Rewriting a rough note](examples/cavitation-rewrite.md): with the skill it adds exam questions and a complete worked example, but gets longer.
+- [Rewriting a rough note](examples/cavitation-rewrite.md): with the skill the result is shorter (446 words against 573), after a rule was tightened because of this test.
 - [Explaining an operating point](examples/operating-point.md): no clear winner.
 
 ## Research (onderzoek)
