@@ -159,7 +159,7 @@ These are covered by the [uni-exercises](uni-exercises) plugin, not by writing-s
 - **Tutoring holds back.** It gives one hint and one question, and the full solution only when asked.
 - **Rules need evidence to change.** Weak or missing evidence is marked as such.
 
-Borrowed: checking facts in both directions comes from `blader/humanizer` and `Dodaios/ste80-humanizer`. Letting a fresh reader answer the exam questions comes from `AminBlg/SimpleEnglish`.
+Borrowed: checking facts in both directions comes from `blader/humanizer` and `Dodaios/ste80-humanizer`. Since 0.6.23, `ai-tics.md` and `stijlcheck.py` also take English and chatbot patterns from `blader/humanizer`; its sources are listed in the [writing-style research](writing-style/skills/writing-style/references/onderzoek.md). Letting a fresh reader answer the exam questions comes from `AminBlg/SimpleEnglish`.
 
 **Not shown:** that these skills are better. No study tested them, and they have not been benchmarked against the repos above. The comparison rests on each repo's main `SKILL.md` (read on 2026-12-27), not on its reference files.
 
