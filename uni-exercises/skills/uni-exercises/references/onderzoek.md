@@ -100,6 +100,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.3.25: melding over ontbrekende slides staat onderaan, niet vóór het antwoord | test skill tegen geen skill, 05.1 en 05.2 (T); extern rapport, goedgekeurd door Ruben |
 | 2026-12-27 | 0.3.24: `studiecoach` telt een juist antwoord na een uitleg in dezelfde sessie niet mee, en vraagt bij verwarbare formules wanneer welke geldt | extern rapport, goedgekeurd door Ruben. Eerste regel: redenering (het antwoord komt nog uit het werkgeheugen); [Rawson & Dunlosky (2012)](https://doi.org/10.1007/s10648-012-9203-1) raadt herleren in latere sessies aan (A). Tweede: [Samani & Pan (2021)](https://doi.org/10.1038/s41539-021-00110-x) over mengen, een afleiding. De +60 % en +13 % uit het rapport niet teruggevonden |
 | 2026-12-27 | 0.3.23: onderzoeksrijen uit zelf geopende studies erbij, geen regel gewijzigd | vraag van Ruben. Kang (2014), Brummer (2024) en Kandemir (2026) niet te openen, dus niet toegevoegd |
 | 2026-12-27 | 0.3.22: `studiecoach` werkt voor elke student; vaste mappen, naam en `slidefig` zijn niet meer verplicht | vraag van Ruben: anderen moeten de publieke skill kunnen gebruiken (P) |

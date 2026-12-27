@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Meldt stijlproblemen in studietekst (.md, .typ, .tex, .txt). en telt de prozawoorden. Wijzigt niets, exit altijd 0.
+"""Meldt stijlproblemen in studietekst (.md, .typ, .tex, .txt) en telt de prozawoorden. Wijzigt niets, exit altijd 0.
 
 Gebruik: stijlcheck.py <bestand> [...]   ('-' = stdin)
 Een melding is een hint, geen fout: de regels en hun bewijs staan in SKILL.md en references/onderzoek.md.
