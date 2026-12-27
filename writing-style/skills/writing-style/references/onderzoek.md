@@ -43,7 +43,7 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Redenering in proza | Geen studie gevonden die bullets rechtstreeks met proza vergelijkt. Gesteund door de bindwoordstudies | P |
 | Tabel voor vergelijkingen | [Brick e.a. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7137953/), N = 2305: d = 0,39 tegenover tekst | A; medische context |
 | Uitgewerkt voorbeeld bij nieuwe stof, later afbouwen | [Barbieri e.a. (2023, ERIC EJ1364058)](https://doi.org/10.1007/s10648-023-09745-1): g = 0,48 in 55 studies; [Kalyuga (2007)](https://doi.org/10.1007/s10648-007-9054-3) *expertise reversal* | A / O; wiskunde |
-| Vette kern per item, `Voordelen:`/`Nadelen:`, `met:`, max. 6 items, tijdlijn, oefeningformaat | geen bron | P |
+| Optionele vette kern, `Voordelen:`/`Nadelen:`, `met:`, max. 6 items, tijdlijn, oefeningformaat | geen bron | P |
 
 ## Tekst van LLM's (sectie 6 en 9)
 | Regel | Bron en resultaat | Status en grenzen |
