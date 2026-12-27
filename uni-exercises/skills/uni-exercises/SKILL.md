@@ -91,7 +91,7 @@ Goed: "NPSH zegt hoeveel meter vloeistofkolom de druk aan de pompinlaat boven de
 </example>
 
 **Bij een slide, afleiding of waaromvraag** volg je alle punten:
-1. Zoek het onderwerp eerst op in de slides van het vak, ook als hij geen slide stuurt, en neem notatie en gegevens letterlijk over. Vind je niets, meld dat dan in één korte zin onderaan, nooit vóór het antwoord.
+1. Zoek het onderwerp eerst op in de slides van het vak, ook als hij geen slide stuurt, en neem notatie en gegevens letterlijk over. Lees nooit enkel de slides: zoek het ook (`rg`, Nederlands en Engels) in zijn notities en in de samenvattingen, ook van andere vakken, voor het mechanisme en het gebruik. Bij tegenspraak winnen de slides. Vind je niets, meld dat dan in één korte zin onderaan, nooit vóór het antwoord.
 2. **Toon eerst het beeld, dan pas tekst.** Een figuur of gif uit de slides is meer waard dan een extra alinea, dus schrijf enkel wat het beeld niet zelf toont.
    - **Figuur:** zoek de pagina met `pdftotext`, haal de figuur eruit met `slidefig -i <pdf> <pagina>` (ingebed beeld) of `slidefig <pdf> <pagina> X Y B H` (uitsnede in %, voor vectorwerk), controleer ze met `Read` en zet de `![…](…)`-regel die het script afdrukt in je antwoord. Zeg waar hij moet kijken ("de rode pijl is de rotorstroom").
    - **Merktekens op de figuur:** moet je naar delen van een figuur wijzen, zet de uitleg dan op de figuur met `slideannot <png> <naam> -m "x,y>px,py:label"` (nummer op x,y, pijl naar px,py, alles in %). Hoogstens 5 merktekens met labels van enkele woorden. Bekijk het resultaat met `Read` en verbeter elke pijl die niet exact wijst. De tekst eronder verwijst naar ①, ②, ③ en herhaalt de labels niet. Bij een hint verklap je op de figuur niets.

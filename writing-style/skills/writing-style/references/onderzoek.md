@@ -126,6 +126,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.31: altijd ook notities en andere samenvattingen lezen, niet enkel bij een klacht | vraag van Ruben (P) |
 | 2026-12-27 | 0.6.30: bij een uitleg verbeteren ook notities en andere samenvattingen doorzoeken, ook van andere vakken | vraag van Ruben (P); één keer in de sessie uitgeprobeerd op de fuse-uitleg (T) |
 | 2026-12-27 | 0.6.29: eerst gewone zinnen met werking en gebruik, dan korte eigenschappen in bullets; een eigenschap met een reden hoort in de zin | vraag en voorbeeld van Ruben (P); causale bindwoorden: Kleijn e.a. (2019) |
 | 2026-12-27 | 0.6.28: drie of meer losse eigenschappen in bullets, ook bij inkorten | vraag van Ruben (P); past bij de rij structuur zichtbaar maken (signaling) |
