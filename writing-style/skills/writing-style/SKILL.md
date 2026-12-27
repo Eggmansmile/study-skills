@@ -28,7 +28,7 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 2. Noem het begrip en zijn onderdelen, daarna pas gedrag en waarom.
 3. Zet naast een nieuwe abstracte definitie één kort concreet voorbeeld, met getallen als het kan. Staat er bij een herwerking geen in de bron, of is er een woordgrens, dan mag het weg.
 4. Leg elk begrip op één plek volledig uit, vóór het eerste gebruik.
-5. Bij nieuwe stof een volledig uitgewerkt voorbeeld; later volstaat de formule. Een uitgewerkt voorbeeld toont de formule, dan alle getallen met eenheden ingevuld, dan elke tussenuitkomst en de einduitkomst. Geen tussengetal valt uit de lucht, en bij een herwerking schrap je nooit een rekenstap.
+5. Bij nieuwe stof een volledig uitgewerkt voorbeeld; later volstaat de formule. Een uitgewerkt voorbeeld heeft de vaste volgorde *Gegeven* (symbolen met eenheden), *Gevraagd*, *Oplossing*. In de oplossing staat eerst de formule in symbolen, dan dezelfde formule met alle getallen en eenheden ingevuld, dan elke tussenuitkomst en de einduitkomst. Geen tussengetal valt uit de lucht, en bij een herwerking schrap je nooit een rekenstap.
 6. Veel jaartallen: één tijdlijnfiguur op het einde.
 7. Sluit elk hoofdstuk van een samenvatting af met 2 of 3 examenvragen die Ruben zonder tekst beantwoordt, liefst in de vorm van het voorbeeldexamen. Schrijf er geen antwoord bij, enkel in welke sectie het staat. Niet bij een note of verslag.
 
