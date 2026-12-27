@@ -93,6 +93,48 @@ Stars on 2026-12-27.
 | [bevibing/tutor-skills](https://github.com/bevibing/tutor-skills) | 1.5k | Turns PDFs, docs and code into Obsidian study vaults |
 | [SenmuuuuW/universal-diagnostic-tutor-skill](https://github.com/SenmuuuuW/universal-diagnostic-tutor-skill) | 310 | Diagnosis-first tutor that checks understanding |
 
+## What it covers from those repos
+
+✅ covered, ⚠️ partly or adapted, ❌ not covered
+
+| Idea | From | Here | Note |
+|---|---|---|---|
+| Keep facts, numbers, conditions, certainty | humanizer, ste80-humanizer, SimpleEnglish, asd-ste100 | ✅ | section 7 |
+| Check facts in both directions | ste80-humanizer | ✅ | section 7 |
+| Keep "because" and "so" when splitting or shortening | SimpleEnglish | ✅ | cause, mechanism, effect |
+| Fresh reader tests the text | SimpleEnglish (ultra) | ✅ | exam questions, section 9 |
+| Ground each term before using it | SimpleEnglish | ✅ | sections 3 and 5 |
+| One term per concept | asd-ste100, docwriter | ✅ | section 4 |
+| Noun stacks of 3 at most | STE | ✅ | also parts of Dutch compounds |
+| Remove AI tells (not-X-but-Y, em-dashes, AI words, openers, closers) | humanizer, ste80-humanizer | ✅ | section 6, `ai-tics.md` |
+| Lint script | ste80-humanizer, asd-ste100 | ✅ | `stijlcheck.py`, fixed words only |
+| Full draft first, then cut | docwriter | ⚠️ | only for hard material |
+| No demonstratives (this, that, these) | docwriter | ⚠️ | only no bare one at sentence start |
+| One idea per sentence | STE | ⚠️ | one new logical step, two linked facts may share |
+| Condition first, one action per step | STE | ⚠️ | lab report work steps only |
+| No forced triads | humanizer, docwriter | ⚠️ | only three synonyms in a row |
+| Match the writer's voice | humanizer | ⚠️ | keeps my notes and good sentences, no voice sample |
+| Sentence caps of 20 or 25 words | STE | ❌ | on purpose: length alone has little effect |
+| Approved dictionary, one meaning per word | STE | ❌ | English only |
+| Active voice and simple tenses only | STE | ❌ | passive allowed when it connects better |
+| Add facts the model knows | humanizer | ❌ | on purpose: missing facts become `TODO` |
+| Do not open with a count | docwriter | ❌ | |
+| Evals for the skill itself | ste80-humanizer, SimpleEnglish, docwriter | ❌ | no A/B tests here |
+
+### Tutor skills
+
+These are covered by the [uni-exercises](uni-exercises) plugin, not by writing-style.
+
+| Idea | From | Here | Note |
+|---|---|---|---|
+| Find the missing link, name a wrong premise first | universal-diagnostic-tutor | ✅ | `uni-exercises` |
+| One correct answer is not mastery | universal-diagnostic-tutor | ✅ | `studiecoach`: two in a row |
+| Progress kept across chats | universal-diagnostic-tutor, tutor-skills | ✅ | `Voortgang <course>.md` |
+| Level per concept | tutor-skills | ⚠️ | level 0 to 5 per topic |
+| Check question after every explanation | universal-diagnostic-tutor | ❌ | only in hints and quizzing |
+| Four multiple-choice questions per round | tutor-skills | ❌ | one open question per turn |
+| Turn PDFs or code into an Obsidian vault | tutor-skills | ❌ | |
+
 ## What is different here
 
 - **Goal is passing an exam without the text or the AI.** The writing repos above aim at natural or unambiguous text. This one adds worked examples, symbols before use, exam questions per chapter and a check of whether the text alone answers them.
@@ -104,7 +146,7 @@ Stars on 2026-12-27.
 
 Borrowed: checking facts in both directions comes from `blader/humanizer` and `Dodaios/ste80-humanizer`. Letting a fresh reader answer the exam questions comes from `AminBlg/SimpleEnglish`.
 
-**Not shown:** that these skills are better. No study tested them, and they have not been benchmarked against the repos above. The comparison rests on the opening parts of the writing skills' `SKILL.md` files and only on the descriptions of the tutoring repos.
+**Not shown:** that these skills are better. No study tested them, and they have not been benchmarked against the repos above. The comparison rests on each repo's main `SKILL.md` (read on 2026-12-27), not on its reference files.
 
 ## License
 
