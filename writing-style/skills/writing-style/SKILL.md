@@ -28,7 +28,7 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 2. Noem het begrip en zijn onderdelen, daarna pas gedrag en waarom.
 3. Zet naast een nieuwe abstracte definitie één kort concreet voorbeeld, met getallen als het kan. Staat er bij een herwerking geen in de bron, of is er een woordgrens, dan mag het weg.
 4. Leg elk begrip op één plek volledig uit, vóór het eerste gebruik.
-5. Bij nieuwe stof een volledig uitgewerkt voorbeeld; later volstaat de formule. Toon in een uitgewerkt voorbeeld de formule met de ingevulde getallen, en schrap bij een herwerking nooit een rekenstap.
+5. Bij nieuwe stof een volledig uitgewerkt voorbeeld; later volstaat de formule. Een uitgewerkt voorbeeld toont de formule, dan alle getallen met eenheden ingevuld, dan elke tussenuitkomst en de einduitkomst. Geen tussengetal valt uit de lucht, en bij een herwerking schrap je nooit een rekenstap.
 6. Veel jaartallen: één tijdlijnfiguur op het einde.
 7. Sluit elk hoofdstuk van een samenvatting af met 2 of 3 examenvragen die Ruben zonder tekst beantwoordt, liefst in de vorm van het voorbeeldexamen. Schrijf er geen antwoord bij, enkel in welke sectie het staat. Niet bij een note of verslag.
 
@@ -60,7 +60,7 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *enerzijds… anderzijds…*, clichés (*cruciaal, robuust, kortom*), deelwoordstaarten ("…, zorgend voor"), em-dashes en aankondigingen. Een los AI-woord is geen reden om te herschrijven, een opeenstapeling wel. Em-dashes en aankondigingen gaan altijd weg. Lees bij langere teksten de lijst met vervangingen: `references/ai-tics.md`.
 
 ## 7. Condenseren en herschrijven
-- **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Controleer in beide richtingen: elk feit uit de bron staat nog in je tekst, en elke bewering in je tekst staat in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft", "max. 180 woorden"), mik dan op 70 % van die grens, schrap in een tweede ronde bijzaken en herhaling, en tel je woorden na. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest).
+- **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Controleer in beide richtingen: elk feit uit de bron staat nog in je tekst, en elke bewering in je tekst staat in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft", "max. 180 woorden"), mik dan op 70 % van die grens, schrap in een tweede ronde bijzaken en herhaling, en tel je woorden na. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest). Ook zonder gevraagde lengte wordt een herschrijving niet langer dan de bron, tenzij er een schakel of rekenstap ontbrak.
 - Geef eerst per hoofdstuk een lijst (oud, nieuw, reden, woordwinst) en herschrijf pas na akkoord. Een screenshot van één stuk is het akkoord voor dat stuk.
 - Korter maken is niet in bullets hakken: mechanismen en argumenten blijven proza (sectie 2).
 - Uitgewerkte oefening materiaalselectie (Ashby): volg `references/ashby.md`.
@@ -76,6 +76,6 @@ Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *
 | Argumentatievak (Filosofie) | proza of `#argument((P1, P2), C)`: *Stelling*, *Argument*, *Waarom tegen*; tabel vanaf 3 posities |
 
 ## 9. Controle
-1. Bedenk per deel een examenvraag en kijk of de tekst alleen genoeg is om ze te beantwoorden. Zo niet, voeg de ontbrekende definitie, schakel of het voorbeeld toe. Vlot lezen bewijst niet dat de tekst begrepen wordt. Bij een volledige samenvatting of hoofdstuk beantwoordt een verse lezer die vragen: een worker of agent die enkel de tekst en de vragen krijgt. Herstel wat hij fout of niet kan beantwoorden.
+1. Bedenk per deel een examenvraag en kijk of de tekst alleen genoeg is om ze te beantwoorden. Zo niet, voeg de ontbrekende definitie, schakel of het voorbeeld toe. Vlot lezen bewijst niet dat de tekst begrepen wordt. Bij een volledige samenvatting of hoofdstuk beantwoordt een verse lezer die vragen: een worker of agent die enkel de tekst en de vragen krijgt, alleen uit die tekst antwoordt en bij elk antwoord de gebruikte zin citeert. Geen zin om te citeren telt als niet beantwoord. Herstel wat hij fout of niet kan beantwoorden.
 2. Doe de schraptest, vooral op de eerste en laatste zin van elke alinea. Ook bij tekst van een worker.
 3. Draai bij langere tekst `python3 <skill-map>/scripts/stijlcheck.py <bestand>`. Het herkent alleen vaste woorden, dus jij beslist per melding.
