@@ -16,7 +16,11 @@ De lezer moet de stof na één keer lezen begrijpen en op het examen kunnen gebr
 ## 2. Proza of lijst?
 Lopende tekst is de standaard, zeker voor redeneringen, mechanismen, de bespreking van een figuur en definities die op elkaar voortbouwen.
 - **Lijst:** alleen voor gelijksoortige items (types, kenmerken, stappen) waarvan geen enkel item een ander verklaart. Een inleidende zin zegt wat ze opsomt. Een vette kern vooraan mag als ze het opzoeken versnelt, details komen in subbullets (vanaf 2). Hoogstens 6 items, behalve bij werkstappen, en nooit dieper dan één niveau subbullets. Voor- en nadelen als `*Voordelen:*` en `*Nadelen:*`.
-- **Eigenschappen:** drie of meer losse eigenschappen van een onderdeel (*cheapest, reliable, single-use*) zet je in bullets, ook als de bron ze in een zin heeft en ook bij inkorten. Wat een eigenschap verklaart of eruit volgt, blijft erbij in een volle zin.
+- **Eigenschappen:** drie of meer losse eigenschappen van een onderdeel (*cheapest, reliable, single-use*) zet je in bullets, ook als de bron ze in een zin heeft en ook bij inkorten. Zet er eerst gewone zinnen voor die zeggen wat het onderdeel is, hoe het werkt en hoe je het gebruikt, en leid de bullets in (*It is:*). Een bullet is een korte eigenschap. Heeft ze een *omdat* of *dus* nodig (*single-use*, omdat het element smelt), dan hoort ze in die zinnen. Het werkingsprincipe komt uit de slides of zijn notities.
+  *Goed:* A fuse is a single-use protection, because its element melts when the current gets too high, which breaks the circuit. It is:
+  - cheap
+  - very fast, even at very large currents
+  - extremely reliable
 - **Tabel:** een vergelijking over meerdere eigenschappen.
 
 *Fout:* bullets "Emissies: +200%", "Energy intensity: -50%", "Carbon intensity: daalt traag".

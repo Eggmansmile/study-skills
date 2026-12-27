@@ -126,6 +126,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.29: eerst gewone zinnen met werking en gebruik, dan korte eigenschappen in bullets; een eigenschap met een reden hoort in de zin | vraag en voorbeeld van Ruben (P); causale bindwoorden: Kleijn e.a. (2019) |
 | 2026-12-27 | 0.6.28: drie of meer losse eigenschappen in bullets, ook bij inkorten | vraag van Ruben (P); past bij de rij structuur zichtbaar maken (signaling) |
 | 2026-12-27 | 0.6.27: vet voor het begrip van elke alinea en voor de grenswaarde die twee gevallen onderscheidt | Ruben zag in de test dat de versie met skill slechter vet zette (T). Signaling: [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf), d = 0,70, multimedia |
 | 2026-12-27 | 0.6.26: bij inkorten eerst het doel in woorden uitrekenen, niets toevoegen, geen notitie over lengte of behoud onder de tekst | test op slideteksten (T): met skill ongeveer 80 % van de bron bij "de helft", zonder skill ongeveer 50 %, vaak met ongevraagde notitie. Vraag van Ruben |
