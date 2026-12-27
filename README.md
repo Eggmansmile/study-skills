@@ -43,7 +43,7 @@ Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gem
 
 **Limits:** this measures Gemini, not Claude. The judge is the same model as the writer, its criteria come from the skills, and two runs per prompt is a small sample. It does not test whether a skill loads by itself or whether students learn more. Prompt 10 uses a private course note and is not published, so the script runs the other eight.
 
-**Example** (prompt 01, in Dutch, only the math markup adjusted for GitHub). This pair uses `uni-exercises` 0.3.26, which was changed after the test above so that a hint also shows the formula to use.
+**Example** (prompt 01, in Dutch, only the math markup adjusted for GitHub). This pair uses `uni-exercises` 0.3.27, which was changed after the test above so that a hint also shows the formula to use.
 
 **Question:** *Inductiemotor, 4 polen, 50 Hz, draait aan 1440 tpm. Mijn poging: n_s = 60·50/4 = 750 tpm, dus s = (750 − 1440)/750 = −0,92. Klopt dit?*
 
@@ -78,7 +78,7 @@ Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gem
 
 **With `uni-exercises`**
 
-> Je slipformule klopt, maar je berekening van $n_s$ niet. Je deelt daar door het aantal polen in plaats van door het aantal poolparen. De volgende keer herken je zo'n fout aan de negatieve slip (`s < 0`), want een inductiemotor draait altijd trager dan het draaiveld.
+> Je slipformule klopt, maar je berekening van het synchroon toerental klopt niet omdat je door het aantal polen deelt in plaats van het aantal poolparen. Een negatieve slip bij een inductiemotor verraadt zo'n fout, want als motor draait de rotor altijd trager dan het draaiveld.
 >
 > ```math
 > n_s = \frac{60 f}{p}
@@ -86,7 +86,7 @@ Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gem
 >
 > met $n_s$ het synchroon toerental in tpm, $f$ de netfrequentie in Hz en $p$ het aantal poolparen.
 >
-> *Probeer dit:* bepaal eerst $p$ uit de 4 polen, en reken daarna $n_s$ en $s$ opnieuw uit.
+> *Probeer dit:* bepaal $p$ uit de 4 polen.
 
 [All verdicts with reasons](test/results-2026-12-27.md). To run it yourself you need the Antigravity CLI:
 
