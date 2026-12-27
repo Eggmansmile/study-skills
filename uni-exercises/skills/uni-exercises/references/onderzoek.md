@@ -99,6 +99,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.3.22: `studiecoach` werkt voor elke student; vaste mappen, naam en `slidefig` zijn niet meer verplicht | vraag van Ruben: anderen moeten de publieke skill kunnen gebruiken (P) |
 | 2026-12-27 | 0.3.21: `studiecoach` vraagt de examendatum als er geen toekomstige bekend is | vraag van Ruben: zonder examenplanning kon een herhaling na het examen vallen (P) |
 | 2026-12-27 | 0.3.20: `studiecoach` plant 1, 3, 7 of 14 dagen volgens niveau, begrensd op de dag vóór het examen, in plaats van een percentage van de resterende dagen | de oude regel sprak zichzelf tegen op 1 dag voor het examen en gaf krimpende tussenpozen. Cepeda (2008) testte maar één tussenpoos. Küpper-Tetzel e.a. (2014): krimpend slechter bij 35 dagen, beter bij 1 en 7 (via extern rapport, niet zelf geopend). De vier getallen zijn een vuistregel (P) |
 | 2026-12-27 | 0.3.19: merktekens op slidefiguren met `slideannot` | vraag van Ruben; Schroeder & Cenkci (2018) |
