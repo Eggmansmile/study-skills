@@ -30,34 +30,46 @@ This example is a self-drawn graph, annotated with `slideannot`. Course slides a
 
 ## Before and after
 
-A question from a fluid machinery course, answered by Claude Sonnet, once without and once with `writing-style`. Both runs used `claude -p --safe-mode`, so no `CLAUDE.md`, memory, plugins or other skills were loaded. Both answers are unedited, from a single run.
+A question from a fluid machinery course, answered by Claude Sonnet 5.6, once without and once with `writing-style`. Both runs used `claude -p` with `--safe-mode`, `--setting-sources ""` and an empty system prompt, so no `CLAUDE.md`, memory, output style, plugins or other skills were loaded. Claude Code still adds a few lines of its own (the environment, the date, the account email), the same in both runs. The "with" run got the text of `SKILL.md` above the question. Both runs could read the course slides to add a figure. Both answers are unedited apart from the figure line, from a single run.
 
-**Question:** *Why does cavitation occur in a centrifugal pump, and what does NPSH tell you? Answer in at most 180 words.*
+**Question:** *Why does cavitation occur in a centrifugal pump, and what does NPSH tell you? Answer in at most 180 words.* It was followed by the folder with the course slides and the commands allowed to cut out a figure.
 
-**Without the skill**
+**Without the skill** (163 words)
 
-> Cavitation happens when the local pressure in the liquid falls to its vapour pressure. In a centrifugal pump, the lowest pressure is near the impeller eye, just behind the leading edges of the vanes. Pressure drops along the way because of suction lift, pipe friction and fitting losses, and then further as the flow accelerates into the impeller. Vapour bubbles form there, are swept into higher-pressure regions and collapse violently. This causes noise, vibration, pitted surfaces and reduced head.
+> **Why cavitation occurs:** liquid accelerates into the impeller eye and loses pressure through suction-line friction, height difference and flow around the blade leading edges. Where the local absolute pressure drops below the vapour pressure, the liquid boils into bubbles. These are carried into higher-pressure regions and collapse violently, causing noise, vibration, blade pitting and a drop in head.
 >
-> NPSH (net positive suction head) measures the margin above vapour pressure, expressed as head of liquid.
+> **NPSH (net positive suction head)** is the margin of total suction pressure above vapour pressure, expressed as head:
 >
-> - **NPSHa (available)** is set by your system: the absolute total head at the pump suction minus vapour pressure head. It rises with tank pressure and liquid level above the pump, and falls with suction lift, friction and temperature.
-> - **NPSHr (required)** is set by the pump and supplied by the manufacturer, usually as the value at which head has already dropped by 3%. It generally rises steeply at high flow.
+> $$NPSH_A=\frac{p_a+\rho v_a^2/2-p_{vap}}{\rho g}$$
 >
-> You need NPSHa to exceed NPSHr with a sensible margin. Because of the 3% definition, some cavitation can occur even when the two are equal.
+> with $p_a$ the absolute pressure at the pump inlet.
+>
+> - **NPSH available** comes from your installation and falls as flow increases.
+> - **NPSH required** comes from the pump (manufacturer's data) and rises with flow.
+>
+> You need $NPSH_A > NPSH_R$, plus a safety margin. In the figure, point 2 is where the two curves cross; point 1, including the margin, gives the practical maximum flow.
+>
+> To raise $NPSH_A$: lower the pump, shorten or simplify the suction line, pressurise the supply tank or cool the liquid.
+>
+> *[crop from the course slide, not published]*
 
-**With `writing-style`**
+**With `writing-style`** (168 words)
 
-> **Cavitation** occurs when the local pressure in the liquid drops to its vapour pressure. In a centrifugal pump, the lowest pressure is at the *impeller eye*, just after the leading edges of the blades. The pressure falls on the way there because of suction lift, friction in the suction pipe and acceleration of the liquid into the impeller. If it reaches the vapour pressure, the liquid boils locally and forms vapour bubbles. The impeller then carries these bubbles to a higher-pressure region, where they collapse violently. The collapses erode the blades, cause noise and vibration, and reduce the pump head.
+> **Why cavitation occurs.** The pressure is lowest at the impeller inlet, because the liquid loses pressure on its way through the suction line and speeds up as it enters the impeller. If the local pressure drops below the vapour pressure, the liquid boils and forms bubbles. The impeller carries them to a higher-pressure region, where they collapse violently. This causes noise, vibration, erosion and a loss of head.
 >
-> **NPSH** (*Net Positive Suction Head*) expresses the margin above vapour pressure at the pump inlet, as a head:
+> **What NPSH tells you.** Net Positive Suction Head is the margin above vapour pressure at the suction side, expressed in metres:
 >
-> $$\mathrm{NPSH}_A = \frac{p_s}{\rho g} + \frac{v_s^2}{2g} - \frac{p_v}{\rho g}$$
+> $$NPSH_A = \frac{p_a + \rho v_a^2/2 - p_{damp}}{\rho g}$$
 >
-> with: absolute suction pressure $p_s$, suction velocity $v_s$, vapour pressure $p_v$, liquid density $\rho$ and gravitational acceleration $g$.
+> with: $p_a$ and $v_a$ the absolute pressure and velocity at the pump inlet, $p_{damp}$ the vapour pressure.
 >
-> The *available* value, NPSH$_A$, depends on your installation. The *required* value, NPSH$_R$, is specified by the manufacturer and usually rises with flow rate. You need NPSH$_A$ > NPSH$_R$, preferably with a safety margin. To raise NPSH$_A$, you can lower the pump, shorten or widen the suction pipe, or cool the liquid.
+> $NPSH_A$ (available) depends on your installation, $NPSH_R$ (required) on the pump. You need $NPSH_A > NPSH_R$ plus a safety margin. As flow increases, $NPSH_A$ falls and $NPSH_R$ rises, which limits the flow to $q_{e,1}$:
+>
+> *[crop from the course slide, not published]*
+>
+> To raise $NPSH_A$, you can lower the pump, shorten the suction line, pressurise the tank or cool the liquid.
 
-The skill added the formula, defined every symbol and said how to raise NPSHa. The difference is modest. Both answers went over the 180-word limit (191 and 196 words).
+The difference is small. Both stayed under the limit, gave the course formula and added a slide figure. The answer with the skill defines its symbols after "with:", uses fewer bullets and crops the figure to the graph. The answer without it explains how to read points 1 and 2 on the graph, which the other leaves out.
 
 For a longer test, see [rewriting a rough note](examples/cavitation-rewrite.md).
 
