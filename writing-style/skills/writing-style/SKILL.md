@@ -60,7 +60,7 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *enerzijds… anderzijds…*, clichés (*cruciaal, robuust, kortom*), deelwoordstaarten ("…, zorgend voor"), em-dashes en aankondigingen. Een los AI-woord is geen reden om te herschrijven, een opeenstapeling wel. Em-dashes en aankondigingen gaan altijd weg. Lees bij langere teksten de lijst met vervangingen: `references/ai-tics.md`.
 
 ## 7. Condenseren en herschrijven
-- **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft"), tel dan je woorden. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest).
+- **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Controleer in beide richtingen: elk feit uit de bron staat nog in je tekst, en elke bewering in je tekst staat in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft"), tel dan je woorden. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest).
 - Geef eerst per hoofdstuk een lijst (oud, nieuw, reden, woordwinst) en herschrijf pas na akkoord. Een screenshot van één stuk is het akkoord voor dat stuk.
 - Korter maken is niet in bullets hakken: mechanismen en argumenten blijven proza (sectie 2).
 - **Uitgewerkte oefening materiaalselectie (Ashby)** in een samenvatting: korte bullets voor objectives, constraint en free variable, dan OF en CF als formules. Werk de CF op een eigen regel in grijs uit naar de free variable en vul die in de OF in. Onder de eindformule underbraces "extensief" en "intensief = M". Eén figuur, geen vulzinnen.
@@ -76,6 +76,6 @@ Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *
 | Argumentatievak (Filosofie) | proza of `#argument((P1, P2), C)`: *Stelling*, *Argument*, *Waarom tegen*; tabel vanaf 3 posities |
 
 ## 9. Controle
-1. Bedenk per deel een examenvraag en kijk of de tekst alleen genoeg is om ze te beantwoorden. Zo niet, voeg de ontbrekende definitie, schakel of het voorbeeld toe. Vlot lezen bewijst niet dat de tekst begrepen wordt.
+1. Bedenk per deel een examenvraag en kijk of de tekst alleen genoeg is om ze te beantwoorden. Zo niet, voeg de ontbrekende definitie, schakel of het voorbeeld toe. Vlot lezen bewijst niet dat de tekst begrepen wordt. Bij een volledige samenvatting of hoofdstuk beantwoordt een verse lezer die vragen: een worker of agent die enkel de tekst en de vragen krijgt. Herstel wat hij fout of niet kan beantwoorden.
 2. Doe de schraptest, vooral op de eerste en laatste zin van elke alinea. Ook bij tekst van een worker.
 3. Draai bij langere tekst `python3 <skill-map>/scripts/stijlcheck.py <bestand>`. Het herkent alleen vaste woorden, dus jij beslist per melding.
