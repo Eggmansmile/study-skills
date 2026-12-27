@@ -23,7 +23,6 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Bekend vóór nieuw | [Gopen & Swan (1990)](https://www.americanscientist.org/blog/the-long-view/the-science-of-scientific-writing) | C |
 | "Je" | [Ginns e.a. (2013)](https://doi.org/10.1007/s10648-013-9228-0): d = 0,30 retentie, 0,54 transfer | O |
 | Eén gedachte per zin, korte alinea's (≤ 150 woorden) | [digital.gov](https://digital.gov/guides/plain-language/principles/short-simple); [Google Technical Writing](https://developers.google.com/tech-writing/one/short-sentences): één idee per zin, en een bijzin met een ander idee wordt een aparte zin | C, Google zelf gelezen |
-| 12 tot 20 woorden | geen studie gevonden | P |
 | Geen puntkomma of dubbele ontkenning; hoogstens één niveau subbullets | [digital.gov](https://digital.gov/guides/plain-language/principles/short-simple); door Ruben gevraagd | C / P; niet zelf getest, geen leerstudie gezocht |
 | Koppen noemen de inhoud | [Lorch & Lorch (1996)](https://doi.org/10.1037/0022-0663.88.1.38): titels en andere signalen helpen de opbouw onthouden | O |
 
@@ -88,7 +87,7 @@ Gemini Neon High beoordeelde elke bron op kwaliteit en toepasbaarheid; de doorsl
 | AI-samenvatting lezen | [Kreijkes e.a. (2026)](https://doi.org/10.1016/j.compedu.2025.105514), 405 leerlingen, toets na 3 dagen: notities maken, met of zonder LLM, werkte beter dan enkel een LLM (O, zoeksamenvatting) | Een samenvatting vervangt zelf ophalen niet |
 | Bindwoorden | Bij lezers met veel voorkennis kan heel expliciete tekst minder helpen ([McNamara, *reverse cohesion*](https://doi.org/10.1207/s1532690xci1401_1); O) | Betwist; regel blijft, stof is meestal nieuw |
 
-**Enkel voorkeur (P), geen leerbewijs:** em-dashes, AI-woorden, maximum 6 items, 12 tot 20 woorden, `met:`, "je". [arXiv 2606.04177](https://arxiv.org/abs/2606.04177) gaat over het herkennen van AI-tekst, niet over begrip.
+**Enkel voorkeur (P), geen leerbewijs:** em-dashes, AI-woorden, maximum 6 items, `met:`, "je". [arXiv 2606.04177](https://arxiv.org/abs/2606.04177) gaat over het herkennen van AI-tekst, niet over begrip.
 
 ## Algemeen onderzoek (25-12-2026)
 Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.claude/onderzoek/rapporten/2026-12-25-schrijven-lesgeven-setup.md`. Het rapport opende zelf weinig studies, dus een "High" daarin is geen bewijs. Status hieronder: door ons nagekeken, of **O** als dat niet gebeurde.
@@ -105,6 +104,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.11: richtwaarde 12 tot 20 woorden geschrapt, vette kern optioneel, Ashby-recept naar `references/ashby.md` | Ruben liet de keuze aan Claude na de audit door Gemini Neon. Geen studie voor de twee geschrapte verplichtingen |
 | 2026-12-27 | 0.6.10: woordgrens op 70 % met tweede ronde, rekenstappen behouden, symbool op één plek, voorbeeld mag weg onder een grens, 3 rijen in `ai-tics.md` | vraag van Ruben: makkelijker en korter; audit door Gemini Neon tegen andere schrijfskills |
 | 2026-12-27 | 0.6.9: verse lezer bij volledige samenvattingen, feiten in beide richtingen controleren | vraag van Ruben na vergelijking met andere schrijfskills (P) |
 | 2026-12-27 | 0.6.8: puntkomma en dubbele ontkenning, één niveau subbullets, inhoudelijke koppen, één idee per alinea | Ruben plakte een schrijfgids en vroeg die in de skill. Niet overgenomen: alinea van 2 tot 4 regels, 50 % korter, vast bulletskelet (zie Zinnen en Niet als bewijs) |

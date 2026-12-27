@@ -15,7 +15,7 @@ De lezer moet de stof na één keer lezen begrijpen en op het examen kunnen gebr
 
 ## 2. Proza of lijst?
 Lopende tekst is de standaard, zeker voor redeneringen, mechanismen, de bespreking van een figuur en definities die op elkaar voortbouwen.
-- **Lijst:** alleen voor gelijksoortige items (types, kenmerken, stappen) waarvan geen enkel item een ander verklaart. Een inleidende zin zegt wat ze opsomt. Elk item begint met een korte vette kern, details komen in subbullets (vanaf 2). Hoogstens 6 items, behalve bij werkstappen, en nooit dieper dan één niveau subbullets. Voor- en nadelen als `*Voordelen:*` en `*Nadelen:*`.
+- **Lijst:** alleen voor gelijksoortige items (types, kenmerken, stappen) waarvan geen enkel item een ander verklaart. Een inleidende zin zegt wat ze opsomt. Een vette kern vooraan mag als ze het opzoeken versnelt, details komen in subbullets (vanaf 2). Hoogstens 6 items, behalve bij werkstappen, en nooit dieper dan één niveau subbullets. Voor- en nadelen als `*Voordelen:*` en `*Nadelen:*`.
 - **Tabel:** een vergelijking over meerdere eigenschappen.
 
 *Fout:* bullets "Emissies: +200%", "Energy intensity: -50%", "Carbon intensity: daalt traag".
@@ -36,7 +36,7 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 *Goed:* Volgens het framework migreer je pas met een *aspiratie* (je wil vertrekken) en de *capability* (je kunt vertrekken).
 
 ## 4. Zinnen
-1. **Houd onderwerp en werkwoord dicht bij elkaar.** Een definitie of bijzin ertussen wordt een aparte zin. Zinslengte (12 tot 20 woorden) is maar een richtwaarde.
+1. **Houd onderwerp en werkwoord dicht bij elkaar.** Een definitie of bijzin ertussen wordt een aparte zin.
    *Fout:* De flux, die afhangt van de bekrachtigingsstroom die door de veldwikkeling loopt, daalt.
    *Goed:* De flux hangt af van de bekrachtigingsstroom in de veldwikkeling. Daalt die stroom, dan daalt ook de flux.
 2. **Maak oorzaak en tegenstelling zichtbaar** met *omdat, doordat, waardoor, dus, maar, terwijl*. Sla geen schakel over en gebruik geen pijlenketens. *Ook, daarnaast, bovendien* tonen geen verband: schrap ze waar het kan.
@@ -63,7 +63,7 @@ Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *
 - **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Controleer in beide richtingen: elk feit uit de bron staat nog in je tekst, en elke bewering in je tekst staat in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft", "max. 180 woorden"), mik dan op 70 % van die grens, schrap in een tweede ronde bijzaken en herhaling, en tel je woorden na. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest).
 - Geef eerst per hoofdstuk een lijst (oud, nieuw, reden, woordwinst) en herschrijf pas na akkoord. Een screenshot van één stuk is het akkoord voor dat stuk.
 - Korter maken is niet in bullets hakken: mechanismen en argumenten blijven proza (sectie 2).
-- **Uitgewerkte oefening materiaalselectie (Ashby)** in een samenvatting: korte bullets voor objectives, constraint en free variable, dan OF en CF als formules. Werk de CF op een eigen regel in grijs uit naar de free variable en vul die in de OF in. Onder de eindformule underbraces "extensief" en "intensief = M". Eén figuur, geen vulzinnen.
+- Uitgewerkte oefening materiaalselectie (Ashby): volg `references/ashby.md`.
 - Annoteer op de figuur in plaats van ze te beschrijven. Een crop uit de slides gaat voor, dan de oefenzittingen; teken zelf alleen als de cursus geen bruikbare figuur heeft.
 - Rubens persoonlijke notes, links en meningen blijven staan. Afkortingen en Engelse vaktermen blijven zoals in de bron. Zet dat ook in elke prompt voor een worker.
 
