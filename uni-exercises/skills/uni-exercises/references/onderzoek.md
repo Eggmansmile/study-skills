@@ -53,6 +53,11 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Symbolen vooraf, tekst bij de vergelijking | [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf): *pre-training* d = 0,78, *contiguity* d = 0,82 | A; eigen labo |
 | Eerst zelf proberen mag, is niet de standaard | [Sinha & Kapur (2021)](https://doi.org/10.3102/00346543211019105): probleem eerst g = 0,36 [0,20; 0,51] voor inzicht en transfer. Tegenover begeleid probleemoplossen: -0,08, niet significant (werkversie) | A |
 
+## Vervolgvragen (sectie 4)
+| Regel | Bron en resultaat | Status en grenzen |
+|---|---|---|
+| Enkel de ontbrekende schakel, bij herhaling concreter in plaats van langer, foute aanname eerst | [`SenmuuuuW/universal-diagnostic-tutor-skill`](https://github.com/SenmuuuuW/universal-diagnostic-tutor-skill), [`cdmorozov/claude-tutors`](https://github.com/cdmorozov/claude-tutors); indirect Sharmin e.a. (2026), zie hierboven | P; geen studie over deze regels |
+
 ## Niet als bewijs gebruiken
 - [Wang & Fan (2025)](https://doi.org/10.1057/s41599-025-04787-y) over ChatGPT en leerresultaten: ingetrokken (vermeld in [arXiv 2601.18685](https://arxiv.org/abs/2601.18685)).
 - [Kestin e.a. (2025)](https://doi.org/10.1038/s41598-025-97652-6): AI-tutor sterker dan een activerende les, maar de prompt was niet leesbaar, dus onduidelijk welke regel werkte (O).
@@ -88,6 +93,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.3.18: korte route voor vervolgvragen, geen voorbeeld bij een begripscheck | vraag van Ruben: makkelijker en korter; audit door Gemini Neon |
 | 2026-12-27 | 0.3.17: concreet voorbeeld bij elk abstract begrip, tabel bij vergelijkingen (sectie 4), begrip bij naam noemen | vraag van Ruben; [Rawson (2015)](https://doi.org/10.1007/s10648-014-9273-3) en [Brick (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7137953/), zie `writing-style`, onderzoek.md |
 | 2026-12-26 | 0.3.16: geen ongevraagde vervolgoefening, volgende stap of zelfuitlegvraag meer; half uitgewerkt voorbeeld enkel op vraag | beslissing van Ruben (P): hij stelt gerichte vragen en bepaalt zelf wat hij daarna doet. Tegenbewijs: gemengd oefenen (Samani & Pan 2021), zelfuitleg (Bisra 2018) en afbouwen van hulp (MIT) helpen wel, dus op vraag blijven ze beschikbaar. Niet opnieuw voorstellen |
 | 2026-12-26 | 0.3.15: MIT-gids en Wang (2022) toegevoegd. Geen regel gewijzigd | tweede ronde van de onderzoeksagent; die vond geen bewijs dat sterk genoeg is voor een wijziging |

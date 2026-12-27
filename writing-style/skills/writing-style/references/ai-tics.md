@@ -19,6 +19,9 @@ Stijlafspraak, geen bewezen leerwinst (zie `onderzoek.md`). `scripts/stijlcheck.
 | eerst X, daarna Y (aankondiging van de opbouw) | (schrap; één zin met de vragen van een hoofdstuk mag blijven) |
 | Dit hoofdstuk toont…, Je weet nu…, Op het einde zie je…, … komen later terug | (schrap, begin met het feit) |
 | Dat verschil bepaalt wat je eraan doet., X is je wapen tegen Y, de grote vijand | (schrap) of het feit zelf: zo vermijd je Y, de belangrijkste oorzaak |
+| een openingszin die de kop herhaalt, *niet om te zeggen dat…* | (schrap) |
+| drie synoniemen op een rij, *zou mogelijk kunnen* | één woord, *kan* |
+| fungeert als, beschikt over | is, heeft |
 | weggelaten *die, dat, omdat* | laat de kleine woorden staan |
 
 Wissel zinslengte af, zodat de tekst niet robotachtig klinkt. Hoogstens één alledaagse analogie per begrip.

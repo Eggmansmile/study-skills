@@ -26,9 +26,9 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 ## 3. Volgorde van een uitleg
 1. Open met een feit of de kernvraag, niet met een aankondiging ("Dit hoofdstuk toont…").
 2. Noem het begrip en zijn onderdelen, daarna pas gedrag en waarom.
-3. Zet naast een abstracte definitie meteen één concreet voorbeeld, met getallen als het kan.
+3. Zet naast een nieuwe abstracte definitie één kort concreet voorbeeld, met getallen als het kan. Staat er bij een herwerking geen in de bron, of is er een woordgrens, dan mag het weg.
 4. Leg elk begrip op één plek volledig uit, vóór het eerste gebruik.
-5. Bij nieuwe stof een volledig uitgewerkt voorbeeld; later volstaat de formule.
+5. Bij nieuwe stof een volledig uitgewerkt voorbeeld; later volstaat de formule. Toon in een uitgewerkt voorbeeld de formule met de ingevulde getallen, en schrap bij een herwerking nooit een rekenstap.
 6. Veel jaartallen: één tijdlijnfiguur op het einde.
 7. Sluit elk hoofdstuk van een samenvatting af met 2 of 3 examenvragen die Ruben zonder tekst beantwoordt, liefst in de vorm van het voorbeeldexamen. Schrijf er geen antwoord bij, enkel in welke sectie het staat. Niet bij een note of verslag.
 
@@ -51,7 +51,7 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
    *Goed:* Een wet is gratis, maar een standard is vrijwillig en betalend.
 
 ## 5. Symbolen, formules en figuren
-- Definieer elk symbool vóór gebruik en noem het in proza met zijn naam ("de ankerweerstand $R_a$").
+- Definieer elk symbool op één plek, vóór gebruik of direct onder de formule, en herhaal die definitie niet (de symbolentabel van een samenvatting uitgezonderd). Noem het in proza met zijn naam ("de ankerweerstand $R_a$").
 - Formules staan vrij, worden niet in woorden herhaald en krijgen `met:` (nooit `waarbij:`) voor nieuwe symbolen.
 - Tekst, formule en figuur staan bij elkaar, en de tekst zegt welk deel van de figuur je bespreekt ("In figuur 4 meten de twee blauwe draden …").
 - Koppen noemen de inhoud of de vraag (*Waarom de flux daalt*, niet *Details*). Eén idee per alinea, vet alleen voor kernbegrippen.
@@ -60,7 +60,7 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *enerzijds… anderzijds…*, clichés (*cruciaal, robuust, kortom*), deelwoordstaarten ("…, zorgend voor"), em-dashes en aankondigingen. Een los AI-woord is geen reden om te herschrijven, een opeenstapeling wel. Em-dashes en aankondigingen gaan altijd weg. Lees bij langere teksten de lijst met vervangingen: `references/ai-tics.md`.
 
 ## 7. Condenseren en herschrijven
-- **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Controleer in beide richtingen: elk feit uit de bron staat nog in je tekst, en elke bewering in je tekst staat in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft"), tel dan je woorden. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest).
+- **Behoud de inhoud.** Noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen, en vergelijk ze achteraf met je tekst. Controleer in beide richtingen: elk feit uit de bron staat nog in je tekst, en elke bewering in je tekst staat in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom". Vraagt hij een lengte ("ongeveer de helft", "max. 180 woorden"), mik dan op 70 % van die grens, schrap in een tweede ronde bijzaken en herhaling, en tel je woorden na. Lukt dat niet zonder een feit te verliezen, behoud dan het feit en meld het. Weetjes mogen weg (schraptest).
 - Geef eerst per hoofdstuk een lijst (oud, nieuw, reden, woordwinst) en herschrijf pas na akkoord. Een screenshot van één stuk is het akkoord voor dat stuk.
 - Korter maken is niet in bullets hakken: mechanismen en argumenten blijven proza (sectie 2).
 - **Uitgewerkte oefening materiaalselectie (Ashby)** in een samenvatting: korte bullets voor objectives, constraint en free variable, dan OF en CF als formules. Werk de CF op een eigen regel in grijs uit naar de free variable en vul die in de OF in. Onder de eindformule underbraces "extensief" en "intensief = M". Eén figuur, geen vulzinnen.

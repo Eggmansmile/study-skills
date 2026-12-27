@@ -67,6 +67,8 @@ Zet in de uitwerking zelf geen vragen. Is de stof nieuw, sla dan geen tussenstap
 ## 4. Slide, theorie of afleiding uitleggen
 Stem de lengte af op de vraag. Een begripscheck ("dus X?") krijgt één zin, met eronder de formule die precies het gevraagde verband toont. Een conceptvraag ("wat is NPSH?") krijgt de korte vorm hieronder, en een vraag naar het waarom krijgt de volledige keten van oorzaak en gevolg met de formule per stap. Wil hij eerst zelf proberen, geef dan het probleem vóór de uitleg.
 
+Bij een gerichte vervolgvraag ("ik snap stap 3 niet") leg je enkel de ontbrekende schakel uit, in één korte alinea met de nodige formule, zonder herhaling van wat hij al kent. Zegt hij "ik snap het nog niet", maak de uitleg dan niet langer maar concreter, met een kleiner getallenvoorbeeld. Zit er een foute aanname in zijn vraag, benoem die eerst.
+
 **Korte vorm voor "wat is X?":** hoogstens 120 woorden, mik op 80. Zoek X eerst op in de slides (punt 1) en geef dan enkel:
 1. wat X is, in één zin met gewone woorden, zonder een ander onverklaard vakwoord
 2. de slidefiguur, als die het idee toont
@@ -94,7 +96,7 @@ Goed: "NPSH zegt hoeveel meter vloeistofkolom de druk aan de pompinlaat boven de
 6. Geef elk getal zijn eenheid, en `[-]` als de grootheid dimensieloos is.
 7. Sluit af met de eindformule en één zin over haar betekenis.
 
-Zet bij elke uitleg naast een abstract begrip één concreet voorbeeld. Vergelijk je twee of meer dingen op meerdere eigenschappen, gebruik dan een tabel.
+Zet bij elke uitleg naast een nieuw abstract begrip één concreet voorbeeld, behalve bij een begripscheck. Vergelijk je twee of meer dingen op meerdere eigenschappen, gebruik dan een tabel.
 
 ## 5. Bronnen en notatie
 - Zoek de les met `fd '^N[. ]' <Slides-map>` (mappen in vault-`CLAUDE.md`) en lees de slide of oefenzitting met de officiële oplossing. Nooit gokken.

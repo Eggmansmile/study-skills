@@ -56,6 +56,9 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Script of tweede lezer in plaats van eigen nalezing | [Panickssery e.a. (2024)](https://arxiv.org/abs/2404.13076): modellen geven eigen tekst een hogere score | A |
 | Verse lezer beantwoordt de examenvragen (sectie 9) | idee uit [`AminBlg/SimpleEnglish`](https://github.com/AminBlg/SimpleEnglish) (`ultra`); sluit aan bij [Panickssery e.a. (2024)](https://arxiv.org/abs/2404.13076): modellen scoren eigen tekst hoger | P; een model is geen student, niet getest |
 | Feiten in beide richtingen controleren (sectie 7) | idee uit [`Dodaios/ste80-humanizer`](https://github.com/Dodaios/ste80-humanizer) en [`blader/humanizer`](https://github.com/blader/humanizer) | P; geen studie |
+| Bij een woordgrens op 70 % mikken en een tweede ronde (sectie 7) | [Prompting Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6); modellen houden woordgrenzen slecht aan: [Yuan e.a. (2024)](https://arxiv.org/abs/2406.17744) | C / O (enkel zoekresultaat); waargenomen (T): 191 en 196 woorden bij max. 180 |
+| Rekenstappen blijven (sectie 3), symbool op één plek (sectie 5), voorbeeld mag weg onder een grens | waargenomen (T): substitutie overgeslagen in een herwerking; audit door Gemini Neon | P |
+| Extra AI-tics in `ai-tics.md` | [`blader/humanizer`](https://github.com/blader/humanizer), [`Dodaios/ste80-humanizer`](https://github.com/Dodaios/ste80-humanizer) | P; geen studie |
 | Voor/na-voorbeelden in de skill | [Anthropic, skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): voorbeelden werken beter dan beschrijvingen als stijl telt | C |
 | Geen em-dashes, clichélijst | geen bewijs voor leerwinst | P |
 | Losse AI-woorden tellen enkel in een opeenstapeling | [arXiv 2606.04177](https://arxiv.org/abs/2606.04177): veel AI-signalen hangen af van model en genre | O; enkel abstract gelezen |
@@ -102,6 +105,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-27 | 0.6.10: woordgrens op 70 % met tweede ronde, rekenstappen behouden, symbool op één plek, voorbeeld mag weg onder een grens, 3 rijen in `ai-tics.md` | vraag van Ruben: makkelijker en korter; audit door Gemini Neon tegen andere schrijfskills |
 | 2026-12-27 | 0.6.9: verse lezer bij volledige samenvattingen, feiten in beide richtingen controleren | vraag van Ruben na vergelijking met andere schrijfskills (P) |
 | 2026-12-27 | 0.6.8: puntkomma en dubbele ontkenning, één niveau subbullets, inhoudelijke koppen, één idee per alinea | Ruben plakte een schrijfgids en vroeg die in de skill. Niet overgenomen: alinea van 2 tot 4 regels, 50 % korter, vast bulletskelet (zie Zinnen en Niet als bewijs) |
 | 2026-12-26 | 0.6.7: Google Technical Writing en tegenbewijs over weetjes toegevoegd. Geen regel gewijzigd | tweede ronde van de onderzoeksagent |
