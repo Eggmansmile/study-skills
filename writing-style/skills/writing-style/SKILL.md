@@ -30,7 +30,7 @@ Lopende tekst is de standaard, zeker voor redeneringen, mechanismen, de bespreki
 Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 
 ## 3. Volgorde van een uitleg
-0. **Eerst een intern plan (bij een volledige samenvatting of groot hoofdstuk):** leg vooraf kort de secties, de richtlengte en de plaats van elk kernbegrip vast, met kruisverwijzingen waar een begrip terugkomt. Zo vermijd je dat secties als losse eilandjes dezelfde basis herhalen. Zet een overzichtstabel of beslisboom enkel vooraan een hoofdstuk als ze echt helpt om 3 of meer opties te vergelijken, niet als vaste boilerplate.
+0. **Eerst een intern plan (bij een volledige samenvatting of groot hoofdstuk):** zet vóór het schrijven in een apart bestand (`OUTLINE.md` of `PLAN.md`, niet in de PDF) per hoofdstuk de kernconcepten, het lengtebudget en waar elk begrip eenmalig wordt uitgelegd, met kruisverwijzingen waar het terugkomt. Geef dat plan bij elke schrijfsessie mee, zodat secties geen losse eilandjes worden. In de samenvatting zelf komt enkel een vergelijkingstabel of beslisboom als die echt nodig is om gelijkaardige types (3 of meer) uit elkaar te houden, nooit als vaste regel per hoofdstuk.
 1. Open met een feit of de kernvraag, niet met een aankondiging ("Dit hoofdstuk toont…").
 2. Noem het begrip en zijn onderdelen, daarna pas gedrag en waarom.
 3. Leg een nieuwe abstracte definitie uit met gewone woorden en het mechanisme erachter. Een kort voorbeeld bij een definitie voeg je enkel toe als Ruben erom vraagt (voor berekeningen: punt 5). Voorbeelden uit de bron blijven staan, tenzij er een woordgrens is.
