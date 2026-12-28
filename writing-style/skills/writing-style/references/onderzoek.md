@@ -86,6 +86,17 @@ Audit van [`blader/humanizer`](https://github.com/blader/humanizer) (commit 772d
 
 Niet overgenomen: feiten uit eigen kennis toevoegen (tegen sectie 1, bronbinding), passief vermijden ([Martínez e.a. 2022](https://doi.org/10.1016/j.cognition.2022.105070) vond geen nadeel), koppeltekens en kromme aanhalingstekens (niet relevant voor Typst/LaTeX en NL).
 
+## Lange tekst en beoordelen door LLM's (28-12-2026)
+Nagekeken via websearch op basis van een extern AI-rapport (status **A** = abstract/samenvatting via zoekresultaat, geen lezerstest voor Nederlandse studietekst).
+
+| Regel | Bron en resultaat | Status en grenzen |
+|---|---|---|
+| Intern sectieplan (`OUTLINE.md` / `PLAN.md`) vóór lange tekst (sectie 3) | [LongEval (2025, arXiv:2502.19103)](https://arxiv.org/abs/2502.19103): vergelijkt directe generatie met plan-gebaseerde generatie (eerst sectieplan, dan per deel schrijven); redundantie (RE) en informatiedichtheid (ME) verslechteren het sterkst bij langere tekst | A; lange Engelse/gestructureerde teksten, geen studietekst |
+| Lokale vlotheid ≠ globale samenhang | [Deng, Kuleshov & Rush (2022, arXiv:2210.08444)](https://arxiv.org/abs/2210.08444) (EMNLP 2022): transformers houden het onderwerp redelijk vast, maar scoren zwakker op globale coherentie en verwijzingsketens (*coreference*) over lange tekst | A; oudere modellen (2022), algemene lange tekst |
+| Opgesplitste beoordeling in plaats van één totaalscore (sectie 9) | [HoWToBench / Tree-of-Writing (2026, arXiv:2604.19071)](https://arxiv.org/abs/2604.19071) (ACL 2026): 1.302 instructies in 12 genres; een opgesplitste evaluatieboom voorkomt inconsistente weging van losse criteria en haalt Pearson r = 0,93 met mensen | A; Chinese schrijfopdrachten, meet beoordelaarsakkoord en geen leerwinst |
+| Idem (checklist + diepe controle) | DecomWriting-Judge (OpenReview): *Agentic Evaluation of Long-Form Writing with Adversarial Logic Verification*, combineert een checklist met diepe logicacontrole | O; geen directe link of peer-reviewed venue nagekeken |
+| Bias bij LLM-as-a-judge (*verbosity*, *position*, *self-enhancement*) | [Zheng e.a. (2023, arXiv:2306.05685)](https://arxiv.org/abs/2306.05685) (NeurIPS 2023): benoemt *position bias*, *verbosity bias* (langer antwoord scoort hoger) en *self-enhancement bias*; volgorde wisselen vermindert *position bias* | A; chatbeoordeling (MT-Bench/Chatbot Arena) |
+
 ## Leren met een samenvatting
 - Zelf ophalen wint van herlezen na dagen: [Roediger & Karpicke (2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x) (A); [Rowland (2014)](https://doi.org/10.1037/a0037559) g = 0,50 (O); [Donoghue & Hattie (2021)](https://doi.org/10.3389/feduc.2021.581216), 242 studies: gespreid oefenen en toetsen best, samenvatten en onderlijnen minst (A).
 - Afleiding: schrijft een AI de hele samenvatting, dan valt een deel van het leereffect waarschijnlijk weg. Daarom beslist Ruben en overhoort hij zichzelf.
@@ -126,6 +137,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-28 | Onderzoeksrijen uit het AI-rapport nagekeken en toegevoegd (LongEval 2025, Deng e.a. 2022, HoWToBench 2026, Zheng e.a. 2023, DecomWriting-Judge als O); geen regel gewijzigd | vraag van Ruben |
 | 2026-12-28 | 0.6.35: intern plan vastleggen in `OUTLINE.md` of `PLAN.md` (niet in de PDF) en bij elke schrijfsessie meegeven | vraag van Ruben (P) |
 | 2026-12-28 | 0.6.34: intern sectieplan vóór lange samenvattingen (zonder verplichte overzichtstabel) en binaire `PASS/FAIL`-checks op documentniveau (redundantie, 10s-scantest, figuur-nabijheid/PDF-check) | vraag van Ruben (P) en duidelijke redenering tegen herhaling tussen secties; niet-geverifieerde citaten uit het externe AI-rapport niet overgenomen. Bewust afgewezen: pijlketens i.p.v. proza (tegen Kleijn e.a. 2019), harde max. 2–3 regels per alinea (zie 0.6.8) en verplichte overzichtstabel per hoofdstuk (boilerplate) |
 | 2026-12-28 | 0.6.33: geen `met:`-lijst voor evidente symbolen ($t$, $R$, $V$) en geen tabel voor voor- en nadelen van één enkel item (zoals één sensor) | vraag van Ruben (P); `met:` en `Voordelen:`/`Nadelen:` zijn P zonder bron, Brick e.a. (2020) geldt enkel voor vergelijkingen |
