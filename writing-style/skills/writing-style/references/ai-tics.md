@@ -35,6 +35,6 @@ Stijlafspraak, geen bewezen leerwinst (zie `onderzoek.md`). `scripts/stijlcheck.
 Wissel zinslengte af, zodat de tekst niet robotachtig klinkt. Hoogstens één alledaagse analogie per begrip.
 
 ## Voorbeeld (Filosofie)
-*Fout:* "Vanuit een ethisch perspectief is het belangrijk om op te merken dat het intelligent design-argument niet alleen op religie steunt, maar ook een cruciale rol speelt. Enerzijds stelt het een hiërarchie voorop; anderzijds toont evolutie vloeiende grenzen."
+*Fout:* "Het is belangrijk om op te merken dat het *intelligent design-argument* niet alleen een vaste plaats voor alles veronderstelt, maar ook een hiërarchie inhoudt. Het uitvoeren van een genezing herstelt die plaats; verbeteren brengt een verandering aan, zorgend voor een moreel probleem. Enerzijds dient die hiërarchie als norm, anderzijds toont evolutie dat de grens tussen mens en dier niet vastligt — waardoor de hiërarchie vervalt."
 
-*Goed:* "Volgens het *intelligent design-argument* heeft alles een vaste plaats in een hiërarchie. Genezen brengt je terug naar die plaats, maar verbeteren tilt je erboven, en dat is moreel fout. *Tegenargument:* evolutie toont dat mens en dier in elkaar overlopen, dus zijn er geen scherp gescheiden plaatsen en vervalt de hiërarchie."
+*Goed:* "Volgens het *intelligent design-argument* heeft alles een vaste plaats in een hiërarchie. Genezen herstelt die plaats, maar verbeteren verandert haar en is daarom moreel fout. Evolutie toont dat de grens tussen mens en dier niet vastligt, waardoor die hiërarchie vervalt."

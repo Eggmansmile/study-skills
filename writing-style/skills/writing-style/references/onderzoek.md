@@ -135,6 +135,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-28 | 0.7.1: voorbeeld in `references/ai-tics.md` vervangen door een 1-op-1 herschrijving met dezelfde feiten | vraag van Ruben (P); oude *Fout* en *Goed* hadden verschillende inhoud en onnatuurlijke beeldspraak |
 | 2026-12-28 | 0.7.0: `SKILL.md` opgesplitst in kern + `references/condense.md` en `references/full-summary.md`; voorbeelden op één plek, lengtebudget-anker (60–100 woorden/slide), tweezijdige verse lezer (ook overbodige zinnen), snelle check vs. volledige audit, striktere figuurregel; `stijlcheck.py` kreeg betere zinssplitsing, bredere `met:`-check, alinea-/prozabloklengte, zwevende/gestapelde `#figure`-check en oorzaak-in-bullets-check; dubbele rijen Clark/Cekini samengevoegd | externe review van `SKILL.md` en `stijlcheck.py`, goedgekeurd; sluit aan bij [SkillsBench](https://arxiv.org/abs/2602.12670) |
 | 2026-12-28 | 0.6.37: `references/ashby.md` en verwijzing in `SKILL.md` verwijderd | vraag van Ruben (P); vakspecifiek recept voor één oefening, hoort niet in de algemene schrijfskill |
 | 2026-12-28 | 0.6.36: `stijlcheck.py` meldt triviale `met:`-symbolen (`$t$`, `$R$`, `$V$`, `$I$`) en 2-kolomstabellen voor voor- en nadelen; `SKILL.md` voegt spaarzaam gebruik van kaders (sectie 5) en volgorde wisselen / informatie-per-woord bij herschrijfvergelijking (sectie 9) toe | vraag van Ruben; sluit aan bij [Zheng e.a. (2023)](https://arxiv.org/abs/2306.05685) en over-signaling |
