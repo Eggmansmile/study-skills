@@ -137,6 +137,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-28 | 0.6.36: `stijlcheck.py` meldt triviale `met:`-symbolen (`$t$`, `$R$`, `$V$`, `$I$`) en 2-kolomstabellen voor voor- en nadelen; `SKILL.md` voegt spaarzaam gebruik van kaders (sectie 5) en volgorde wisselen / informatie-per-woord bij herschrijfvergelijking (sectie 9) toe | vraag van Ruben; sluit aan bij [Zheng e.a. (2023)](https://arxiv.org/abs/2306.05685) en over-signaling |
 | 2026-12-28 | Onderzoeksrijen uit het AI-rapport nagekeken en toegevoegd (LongEval 2025, Deng e.a. 2022, HoWToBench 2026, Zheng e.a. 2023, DecomWriting-Judge als O); geen regel gewijzigd | vraag van Ruben |
 | 2026-12-28 | 0.6.35: intern plan vastleggen in `OUTLINE.md` of `PLAN.md` (niet in de PDF) en bij elke schrijfsessie meegeven | vraag van Ruben (P) |
 | 2026-12-28 | 0.6.34: intern sectieplan vóór lange samenvattingen (zonder verplichte overzichtstabel) en binaire `PASS/FAIL`-checks op documentniveau (redundantie, 10s-scantest, figuur-nabijheid/PDF-check) | vraag van Ruben (P) en duidelijke redenering tegen herhaling tussen secties; niet-geverifieerde citaten uit het externe AI-rapport niet overgenomen. Bewust afgewezen: pijlketens i.p.v. proza (tegen Kleijn e.a. 2019), harde max. 2–3 regels per alinea (zie 0.6.8) en verplichte overzichtstabel per hoofdstuk (boilerplate) |

@@ -97,6 +97,25 @@ def check(name, raw):
             pos += len(s)
         para.clear()
 
+    # ruwe checks op boilerplate (vóór $...$ en #table vervangen worden)
+    in_met = False
+    for i, rline in enumerate(raw.split("\n"), 1):
+        rs = rline.strip()
+        if re.match(r"^met\s*:\s*$", rs, re.I):
+            in_met = True
+            continue
+        if in_met:
+            if re.match(r"^[-+*]\s+\$[tRVI]\$(?:\s*(?:---|–|-|:)|\s+|$)", rs):
+                add(i, "triviale met:-definitie: evident symbool weglaten", rs)
+            elif rs and not re.match(r"^[-+*]\s+", rs):
+                in_met = False
+        if re.search(r"table\.header\b", rs, re.I) and re.search(r"voordel", rs, re.I) and re.search(r"nadel", rs, re.I):
+            if len(re.findall(r"\[[^\]]*\]", rs)) == 2:
+                add(i, "voordelen/nadelen-tabel voor één item? gebruik bullets", rs)
+        elif rs.startswith("|") and rs.endswith("|") and re.search(r"voordel", rs, re.I) and re.search(r"nadel", rs, re.I):
+            if len([c for c in rs.strip("|").split("|") if c.strip()]) == 2:
+                add(i, "voordelen/nadelen-tabel voor één item? gebruik bullets", rs)
+
     # in Markdown openen (, [ en { gewoon een zin, in .typ en .tex meestal code
     skip = r"[#|]" if ext in ("md", "txt") else r"[#\\|&(){}\[\]]"
     for i, line in enumerate(clean(raw, ext).split("\n"), 1):
