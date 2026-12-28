@@ -14,7 +14,11 @@ ANNOUNCE = (r"\b(?:dit|het volgende|elk) (?:hoofdstuk|deel|onderdeel) (?:toont|b
             r"|\bje weet nu\b|\bnu je\b[^.]{0,40}\b(?:kent|weet)\b|\bop het einde zie je\b|\bkom(?:t|en)\b[^.]{0,20}\b(?:later|overal|volgende)\b[^.]{0,30}\bterug\b|\b(?:hieronder|hierna) (?:bekijken|bespreken|zien) we"
             r"|\bthis (?:chapter|section) (?:shows|discusses|covers|describes)|\bin this (?:chapter|section),? we\b")
 MAX_WORDS = 28       # richtwaarde, geen bewezen grens
+MAX_PARA_WORDS = 80  # richtwaarde voor scanbare alinea's
+MAX_PROSE_RUN = 200  # proza zonder formule, figuur of lijst
 BULLET_SHARE = 0.6
+ABBREV = r"(?<!\bbv)(?<!\bo\.a)(?<!\bfig)(?<!\bd\.w\.z)(?<!\be\.d)(?<!\bzgn)(?<!\bca)(?<!\bnr)(?<!\bdr)(?<!\bprof)"
+TRIVIAL_SYMS = r"[tRVIFmvTPA]"
 
 
 def drop_calls(t):
@@ -65,11 +69,11 @@ def clean(t, ext):
 
 def check(name, raw):
     ext = name.rsplit(".", 1)[-1].lower()
-    out, bullets, prose, words, para = [], 0, 0, 0, []
+    out, bullets, prose, words, prose_run, para = [], 0, 0, 0, 0, []
     add = lambda n, soort, s: out.append((n, soort, s.strip()[:90]))
 
     def flush():
-        nonlocal words
+        nonlocal words, prose_run
         if not para:
             return
         starts, offset = [], 0
@@ -85,27 +89,34 @@ def check(name, raw):
             add(line_of(m.start()), f"AI-tic '{m.group().lower()[:30]}'", near(m))
         for m in re.finditer(rf"(?i){ANNOUNCE}", text):
             add(line_of(m.start()), f"aankondiging '{m.group().lower()[:30]}': schrap of geef het feit", near(m))
-        pos = 0
-        for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý*_])", text):
+        pos, para_words = 0, 0
+        for s in re.split(rf"{ABBREV}(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9*_x])", text):
             pos = text.index(s, pos)
             n = len(re.findall(r"\w[\w'’-]*", s))
             words += n
+            para_words += n
             if n > MAX_WORDS:
                 add(line_of(pos), f"lange zin ({n} woorden, hint)", s)
             if re.search(ADDITIVE, s):
                 add(line_of(pos), "additief bindwoord: kan een echt verband?", s)
             pos += len(s)
+        if para_words > MAX_PARA_WORDS:
+            add(para[0][0], f"lange alinea ({para_words} woorden > {MAX_PARA_WORDS}, splitsen?)", text)
+        prose_run += para_words
         para.clear()
 
-    # ruwe checks op boilerplate (vóór $...$ en #table vervangen worden)
+    # ruwe checks op boilerplate en Typst-figuren (vóór $...$ en #table vervangen worden)
     in_met = False
-    for i, rline in enumerate(raw.split("\n"), 1):
+    prev_was_fig = False
+    raw_lines = raw.split("\n")
+    fig_depth = 0
+    for i, rline in enumerate(raw_lines, 1):
         rs = rline.strip()
         if re.match(r"^met\s*:\s*$", rs, re.I):
             in_met = True
             continue
         if in_met:
-            if re.match(r"^[-+*]\s+\$[tRVI]\$(?:\s*(?:---|–|-|:)|\s+|$)", rs):
+            if re.match(rf"^[-+*]\s+\$\s*{TRIVIAL_SYMS}\s*\$(?:\s*(?:---|–|-|:)|\s+|$)", rs):
                 add(i, "triviale met:-definitie: evident symbool weglaten", rs)
             elif rs and not re.match(r"^[-+*]\s+", rs):
                 in_met = False
@@ -115,6 +126,25 @@ def check(name, raw):
         elif rs.startswith("|") and rs.endswith("|") and re.search(r"voordel", rs, re.I) and re.search(r"nadel", rs, re.I):
             if len([c for c in rs.strip("|").split("|") if c.strip()]) == 2:
                 add(i, "voordelen/nadelen-tabel voor één item? gebruik bullets", rs)
+        if ext == "typ":
+            if fig_depth > 0:
+                if re.search(r"\bplacement\s*:\s*(?!none\b)", rs):
+                    add(i, "zwevende figuur (placement): zet inline bij de tekst", rs)
+                fig_depth += rs.count("(") - rs.count(")")
+                if fig_depth <= 0:
+                    fig_depth = 0
+                    prev_was_fig = True
+            elif rs.startswith("#figure("):
+                if prev_was_fig:
+                    add(i, "gestapelde figuren zonder tekst ertussen", rs)
+                if re.search(r"\bplacement\s*:\s*(?!none\b)", rs):
+                    add(i, "zwevende figuur (placement): zet inline bij de tekst", rs)
+                fig_depth = rs.count("(") - rs.count(")")
+                if fig_depth <= 0:
+                    fig_depth = 0
+                    prev_was_fig = True
+            elif rs and not rs.startswith("//"):
+                prev_was_fig = False
 
     # in Markdown openen (, [ en { gewoon een zin, in .typ en .tex meestal code
     skip = r"[#|]" if ext in ("md", "txt") else r"[#\\|&(){}\[\]]"
@@ -129,14 +159,23 @@ def check(name, raw):
             add(i, "pijlenketen", s)
         if item or code:
             flush()
+            if item or (code and re.match(r"^#(?:figure|frm|table)\b|^=+\s", raw_lines[i - 1].strip())):
+                if prose_run > MAX_PROSE_RUN:
+                    add(i - 1, f"lang prozablok ({prose_run} woorden zonder formule/figuur/lijst)", s)
+                prose_run = 0
             if item:
                 bullets += 1
-                para.append((i, s[item.end():]))
+                item_text = s[item.end():]
+                if len(item_text.split()) <= 16 and re.search(r"(?i)\b(?:omdat|waardoor|dus)\b", item_text):
+                    add(i, "oorzaak in korte bullet: hoort in proza erboven?", item_text)
+                para.append((i, item_text))
                 flush()
         else:
             prose += 1
             para.append((i, s))
     flush()
+    if prose_run > MAX_PROSE_RUN:
+        add(len(raw_lines), f"lang prozablok ({prose_run} woorden zonder formule/figuur/lijst)", "")
     print(f"== {name}: {words} woorden, {len(out)} meldingen")
     for n, soort, s in sorted(out):
         print(f"  {n}: {soort} | {s}")
