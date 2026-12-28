@@ -30,6 +30,7 @@ Lopende tekst is de standaard, zeker voor redeneringen, mechanismen, de bespreki
 Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 
 ## 3. Volgorde van een uitleg
+0. **Eerst een intern plan (bij een volledige samenvatting of groot hoofdstuk):** leg vooraf kort de secties, de richtlengte en de plaats van elk kernbegrip vast, met kruisverwijzingen waar een begrip terugkomt. Zo vermijd je dat secties als losse eilandjes dezelfde basis herhalen. Zet een overzichtstabel of beslisboom enkel vooraan een hoofdstuk als ze echt helpt om 3 of meer opties te vergelijken, niet als vaste boilerplate.
 1. Open met een feit of de kernvraag, niet met een aankondiging ("Dit hoofdstuk toont…").
 2. Noem het begrip en zijn onderdelen, daarna pas gedrag en waarom.
 3. Leg een nieuwe abstracte definitie uit met gewone woorden en het mechanisme erachter. Een kort voorbeeld bij een definitie voeg je enkel toe als Ruben erom vraagt (voor berekeningen: punt 5). Voorbeelden uit de bron blijven staan, tenzij er een woordgrens is.
@@ -96,4 +97,8 @@ Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *
 1. Bedenk per deel een examenvraag en kijk of de tekst alleen genoeg is om ze te beantwoorden. Zo niet, voeg de ontbrekende definitie of schakel toe. Deze vragen zijn enkel je controle en komen niet in de tekst. Vlot lezen bewijst niet dat de tekst begrepen wordt. Bij een volledige samenvatting of hoofdstuk beantwoordt een verse lezer die vragen: een worker of agent die enkel de tekst (zonder de modelantwoorden) en de vragen krijgt, alleen uit die tekst antwoordt en bij elk antwoord de gebruikte zin citeert. Geen zin om te citeren telt als niet beantwoord. Herstel wat hij fout of niet kan beantwoorden.
 2. Doe de schraptest, vooral op de eerste en laatste zin van elke alinea. Ook bij tekst van een worker.
 3. Doe de tussenstaptest: staat bij elk gevolg (*daalt, stijgt, blokkeert, faalt*) het directe mechanisme in dezelfde of de vorige zin? Dat geldt ook voor een trend die je uit een grafiek of formule afleest. Zo niet, dan is er te hard ingekort.
-4. Draai bij langere tekst en bij een woordgrens `python3 <skill-map>/scripts/stijlcheck.py <bestand>` (of `-` via stdin). Het script telt de prozawoorden en herkent alleen vaste woorden, dus jij beslist per melding.
+4. Controleer het document als geheel met losse `PASS/FAIL`-checks (met citaat of plaats als bewijs):
+   - **Globale redundantie:** staat elk principe of waarschuwing op één plek, met elders hooguit een korte kruisverwijzing?
+   - **10-seconden scantest:** vind je per concept of sensor snel werking, kernformule en keuzevoorwaarde zonder elk woord te lezen?
+   - **Figuur-nabijheid en visuele check:** staan tekst en figuur in hetzelfde blikveld, zonder wees-koppen, afbrekende tabellen of onleesbare labels op de gerenderde PDF?
+5. Draai bij langere tekst en bij een woordgrens `python3 <skill-map>/scripts/stijlcheck.py <bestand>` (of `-` via stdin). Het script telt de prozawoorden en herkent alleen vaste woorden, dus jij beslist per melding.
