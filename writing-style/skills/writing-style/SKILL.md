@@ -81,7 +81,6 @@ Ambtelijke woorden, naamwoordstijl, nepcontrast (*niet alleen X, maar ook Y*), *
 - **Twee passes bij moeilijke stof:** schrijf eerst de volledige redenering uit en schrap daarna pas. Pers in de tweede pass nooit twee oorzaak-gevolgstappen in één bijzin.
 - Geef eerst per hoofdstuk een lijst (oud, nieuw, reden, woordwinst) en herschrijf pas na akkoord. Een screenshot van één stuk is het akkoord voor dat stuk.
 - Korter maken is niet in bullets hakken: mechanismen en argumenten blijven proza (sectie 2).
-- Uitgewerkte oefening materiaalselectie (Ashby): volg `references/ashby.md`.
 - Annoteer kort op de figuur in plaats van ze te beschrijven, zolang ze overzichtelijk blijft, en herhaal die labels niet in de tekst. Een crop uit de slides gaat voor, dan de oefenzittingen; teken zelf alleen als de cursus geen bruikbare figuur heeft.
 - Rubens persoonlijke notes, links en meningen blijven staan. Afkortingen en Engelse vaktermen blijven zoals in de bron. Zet dat ook in elke prompt voor een worker.
 

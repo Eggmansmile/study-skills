@@ -137,6 +137,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-28 | 0.6.37: `references/ashby.md` en verwijzing in `SKILL.md` verwijderd | vraag van Ruben (P); vakspecifiek recept voor één oefening, hoort niet in de algemene schrijfskill |
 | 2026-12-28 | 0.6.36: `stijlcheck.py` meldt triviale `met:`-symbolen (`$t$`, `$R$`, `$V$`, `$I$`) en 2-kolomstabellen voor voor- en nadelen; `SKILL.md` voegt spaarzaam gebruik van kaders (sectie 5) en volgorde wisselen / informatie-per-woord bij herschrijfvergelijking (sectie 9) toe | vraag van Ruben; sluit aan bij [Zheng e.a. (2023)](https://arxiv.org/abs/2306.05685) en over-signaling |
 | 2026-12-28 | Onderzoeksrijen uit het AI-rapport nagekeken en toegevoegd (LongEval 2025, Deng e.a. 2022, HoWToBench 2026, Zheng e.a. 2023, DecomWriting-Judge als O); geen regel gewijzigd | vraag van Ruben |
 | 2026-12-28 | 0.6.35: intern plan vastleggen in `OUTLINE.md` of `PLAN.md` (niet in de PDF) en bij elke schrijfsessie meegeven | vraag van Ruben (P) |
