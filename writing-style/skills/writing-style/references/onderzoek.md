@@ -126,6 +126,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-28 | 0.6.33: geen `met:`-lijst voor evidente symbolen ($t$, $R$, $V$) en geen tabel voor voor- en nadelen van één enkel item (zoals één sensor) | vraag van Ruben (P); `met:` en `Voordelen:`/`Nadelen:` zijn P zonder bron, Brick e.a. (2020) geldt enkel voor vergelijkingen |
 | 2026-12-27 | 0.6.32: andere vakken enkel als de bronnen van het vak het niet uitleggen | vraag van Ruben (P) |
 | 2026-12-27 | 0.6.31: altijd ook notities en andere samenvattingen lezen, niet enkel bij een klacht | vraag van Ruben (P) |
 | 2026-12-27 | 0.6.30: bij een uitleg verbeteren ook notities en andere samenvattingen doorzoeken, ook van andere vakken | vraag van Ruben (P); één keer in de sessie uitgeprobeerd op de fuse-uitleg (T) |

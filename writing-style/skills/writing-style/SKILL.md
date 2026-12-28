@@ -22,7 +22,7 @@ Lopende tekst is de standaard, zeker voor redeneringen, mechanismen, de bespreki
   - cheap
   - very fast, even at very large currents
   - extremely reliable
-- **Tabel:** een vergelijking over meerdere eigenschappen.
+- **Tabel:** om meerdere opties over meerdere eigenschappen te vergelijken, niet voor de voor- en nadelen van één enkel item (zoals één sensor).
 
 *Fout:* bullets "Emissies: +200%", "Energy intensity: -50%", "Carbon intensity: daalt traag".
 *Goed:* Energy en carbon intensity dalen wel, maar te weinig om de groei van populatie en welvaart goed te maken, dus stijgen de emissies.
@@ -58,7 +58,7 @@ Vraagt Ruben bullets waar ze de redenering breken, zeg dat dan.
 
 ## 5. Symbolen, formules en figuren
 - Definieer elk symbool op één plek, vóór gebruik of direct onder de formule, en herhaal die definitie niet (de symbolentabel van een samenvatting uitgezonderd). Noem het in proza met zijn naam ("de ankerweerstand $R_a$").
-- Formules staan vrij, worden niet in woorden herhaald en krijgen `met:` (nooit `waarbij:`) voor nieuwe symbolen.
+- Formules staan vrij, worden niet in woorden herhaald en krijgen `met:` (nooit `waarbij:`) enkel voor nieuwe, niet-evidente symbolen. Evidente symbolen (zoals $t$, $R$, $V$) krijgen geen `met:`-lijst.
 - Staan er meerdere formules voor dezelfde grootheid, zet er dan in één bijzin bij wanneer je welke kiest, volgens de bron.
 - Tekst, formule en figuur staan bij elkaar, en de tekst zegt welk deel van de figuur je bespreekt ("In figuur 4 meten de twee blauwe draden …").
 - Koppen noemen de inhoud of de vraag (*Waarom de flux daalt*, niet *Details*). Eén idee per alinea.
