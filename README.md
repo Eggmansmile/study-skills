@@ -30,7 +30,7 @@ This example is a self-drawn graph, annotated with `slideannot`. Course slides a
 
 ## With and without the skill
 
-Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gemini Helium (medium) answered each prompt twice without a skill and twice with the text of `SKILL.md` above the prompt. Every call ran in an empty home and working directory, so no rules file, memory, user skills or course files were loaded (the built-in skills of the Antigravity CLI remain). A second Gemini Helium call judged each pair blind.
+The current versions (`writing-style` 0.8.0, `uni-exercises` 0.4.0) have not been tested this way yet. Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gemini Helium (medium) answered each prompt twice without a skill and twice with the text of `SKILL.md` above the prompt. Every call ran in an empty home and working directory, so no rules file, memory, user skills or course files were loaded (the built-in skills of the Antigravity CLI remain). A second Gemini Helium call judged each pair blind.
 
 | Skill | With skill wins | Without wins | Tie |
 |---|---|---|---|
@@ -134,15 +134,15 @@ Stars on 2026-12-27.
 
 | Idea | From | Here | Note |
 |---|---|---|---|
-| Keep facts, numbers, conditions, certainty | humanizer, ste80-humanizer, SimpleEnglish, asd-ste100 | ✅ | section 7 |
-| Check facts in both directions | ste80-humanizer | ✅ | section 7 |
+| Keep facts, numbers, conditions, certainty | humanizer, ste80-humanizer, SimpleEnglish, asd-ste100 | ✅ | `condense.md`, `stijlcheck.py --compare` |
+| Check facts in both directions | ste80-humanizer | ✅ | `condense.md` |
 | Keep "because" and "so" when splitting or shortening | SimpleEnglish | ✅ | cause, mechanism, effect |
-| Fresh reader tests the text | SimpleEnglish (ultra) | ✅ | exam questions, section 9 |
+| Fresh reader tests the text | SimpleEnglish (ultra) | ✅ | exam questions, `full-summary.md` section 4 |
 | Ground each term before using it | SimpleEnglish | ✅ | sections 3 and 5 |
 | One term per concept | asd-ste100, docwriter | ✅ | section 4 |
 | Noun stacks of 3 at most | STE | ✅ | also parts of Dutch compounds |
 | Remove AI tells (not-X-but-Y, em-dashes, AI words, openers, closers) | humanizer, ste80-humanizer | ✅ | section 6, `ai-tics.md` |
-| Lint script | ste80-humanizer, asd-ste100 | ✅ | `stijlcheck.py`, fixed words only |
+| Lint script | ste80-humanizer, asd-ste100 | ✅ | `stijlcheck.py`: fixed words, sentence and paragraph length, symbols, figures, lost facts |
 | Full draft first, then cut | docwriter | ⚠️ | only for hard material |
 | No demonstratives (this, that, these) | docwriter | ⚠️ | only no bare one at sentence start |
 | One idea per sentence | STE | ⚠️ | one new logical step, two linked facts may share |
