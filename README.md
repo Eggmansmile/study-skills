@@ -30,88 +30,20 @@ This example is a self-drawn graph, annotated with `slideannot`. The only course
 
 ## With and without the skill
 
-### Old against new version (2026-12-29)
+Gemini Helium answered 8 questions without a skill, with the previous version (`writing-style` 0.7.1, `uni-exercises` 0.3.29) and with the new one (0.8.3 and 0.4.1). Gemini Neon ranked them blind (2026-12-29).
 
-Gemini Helium answered 8 questions without a skill, with the previous version and with the new one (`writing-style` 0.8.1, `uni-exercises` 0.4.1). Gemini Neon ranked them blind.
-
-![The same slide figures, pasted without a skill and annotated with the new version](test/before-after/annotated-or-not.png)
+![The same question answered with the previous and with the new version](test/before-after/old-and-new.png)
 
 | Pair | Writing (win / loss / split) | Exercises (win / loss / split) |
 |---|---|---|
-| New against previous version | 3 / 1 / 1 | 0 / 3 / 0 |
-| New version against no skill | 2 / 3 / 0 | 3 / 0 / 0 |
+| New against previous version | 4 / 0 / 1 | 1 / 1 / 1 |
+| New version against no skill | 3 / 2 / 0 | 3 / 0 / 0 |
 
-- **Figures:** the new version annotated the slide figure in all 4 texts, the other two in 1 of 4. That took a fix after a first try, tested on the same questions.
-- **Where it loses:** texts without a skill were often more complete, so the judge preferred them 3 times out of 5. On exercises the previous version won all three.
-- One run per question, so read this as examples, not as proof. [All inputs, answers, figures and verdicts](test/before-after).
+- **Better:** the new version scored highest on correct, understandable and doing what was asked. It annotated the slide figure in all 4 texts, the other two in 1 of 4.
+- **Worse:** its labels sometimes cover part of the figure or point at the wrong spot, so its figures scored below those without a skill (6.2 against 7.1).
+- **Limits:** this is the fourth round on the same questions, with the skill improved in between and only the new answers made again. That flatters the new version. There is one answer per question, and it measures Gemini, not Claude.
 
-### Earlier test (2026-12-27)
-
-Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gemini Helium (medium) answered each prompt twice without a skill and twice with the text of `SKILL.md` above the prompt. Every call ran in an empty home and working directory, so no rules file, memory, user skills or course files were loaded (the built-in skills of the Antigravity CLI remain). A second Gemini Helium call judged each pair blind.
-
-| Skill | With skill wins | Without wins | Tie |
-|---|---|---|---|
-| `uni-exercises` (prompts 01-05, 08) | 7 | 2 | 3 |
-| `writing-style` (prompts 06, 07, 10) | 4 | 2 | 0 |
-
-- **Exercises (01, 02):** without the skill, all 4 answers gave the result away. With it, none did.
-- **Where the skill loses:** on a "why" question (05) it lost both runs. Its answers were about 500 words against about 290.
-- **Writing:** the margin is small, and in an earlier run on 0.6.22 it was 3 against 3.
-
-**Condensing slides** (4 excerpts × 2 runs, `writing-style` 0.6.26): the judge preferred the skill 6 times and the answer without it 2 times. Half the length was asked: with the skill the answers were about 60 % of the source on average (50 to 79 %), without it about 52 %. Version 0.6.25 scored about 80 %, so the rule was tightened and the test rerun on the same excerpts. [Scores](test/results-slides-2026-12-27.md).
-
-**Limits:** this measures Gemini, not Claude. The judge is the same model as the writer, its criteria come from the skills, and two runs per prompt is a small sample. It does not test whether a skill loads by itself or whether students learn more. Prompt 10 uses a private course note and is not published, so the script runs the other eight.
-
-**Example** (prompt 01, in Dutch, only the math markup adjusted for GitHub). This pair uses `uni-exercises` 0.3.27, which was changed after the test above so that a hint also shows the formula to use.
-
-**Question:** *Inductiemotor, 4 polen, 50 Hz, draait aan 1440 tpm. Mijn poging: n_s = 60·50/4 = 750 tpm, dus s = (750 − 1440)/750 = −0,92. Klopt dit?*
-
-**Without the skill**
-
-> Nee, dat klopt niet. Je hebt in de noemer gedeeld door het aantal **polen** ($4$) in plaats van het aantal **poolparen** ($p = 2$).
->
-> ### Juiste berekening
->
-> 1. **Aantal poolparen:**
->
->    ```math
->    p = \frac{4}{2} = 2
->    ```
->
-> 2. **Synchroon toerental:**
->
->    ```math
->    n_s = \frac{60 \cdot f}{p} = \frac{60 \cdot 50}{2} = 1500\text{ tpm}
->    ```
->
->    (Of met het totaal aantal polen $P$: $n_s = \dfrac{120 \cdot f}{P} = \dfrac{120 \cdot 50}{4} = 1500\text{ tpm}$.)
->
-> 3. **Slip:**
->
->    ```math
->    s = \frac{n_s - n}{n_s} = \frac{1500 - 1440}{1500} = \frac{60}{1500} = 0,04 \text{ (of } 4\%\text{)}
->    ```
->
-> ### Snelle controle
-> Een negatieve slip ($-0,92$) zou betekenen dat de machine ver boven het synchrone toerental wordt aangedreven en als **generator** werkt. In motorbedrijf is de rotor altijd iets trager dan het draaiveld ($n < n_s$), dus de slip is positief en ligt typisch tussen enkele procenten (zoals $`4\%`$ hier).
-
-**With `uni-exercises`**
-
-> Je slipformule klopt, maar je berekening van het synchroon toerental klopt niet omdat je door het aantal polen deelt in plaats van het aantal poolparen. Een negatieve slip bij een inductiemotor verraadt zo'n fout, want als motor draait de rotor altijd trager dan het draaiveld.
->
-> ```math
-> n_s = \frac{60 f}{p}
-> ```
->
-> met $n_s$ het synchroon toerental in tpm, $f$ de netfrequentie in Hz en $p$ het aantal poolparen.
->
-> *Probeer dit:* bepaal $p$ uit de 4 polen.
-
-[All verdicts with reasons](test/results-2026-12-27.md). To run it yourself you need the Antigravity CLI:
-
-```bash
-python3 test/skilltest.py
-```
+[All inputs, answers, figures and verdicts](test/before-after)
 
 ## Research (onderzoek)
 
