@@ -65,4 +65,6 @@ One run per case and per version, judged by Claude and not blind.
 
 The figures come from course slides and belong to their authors (the NPSH graph is from engineeringtoolbox.com). They are not covered by this repo's MIT license.
 
+Checks for later runs: [RUBRIC.md](RUBRIC.md). Skill routing: [routing.md](routing.md).
+
 **Limits:** one run per case, on Gemini and not on Claude, with the author's global instructions loaded. There is no comparison with no skill.
