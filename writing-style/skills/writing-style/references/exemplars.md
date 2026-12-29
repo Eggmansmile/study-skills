@@ -116,3 +116,21 @@ $ V_"fout" = V_"cm" / "CMRR" = (5 "V") / 10^5 = 50 "µV" $
 Vergelijk die fout met het nuttige signaal.
 $ epsilon = V_"fout" / (V_1 - V_2) = (50 "µV") / (5 "mV") = 1 "%" $
 ```
+
+## 6. Voor- en nadelen (Typst)
+**Fout:** lopende tekst met een bolletje ervoor.
+
+```typst
+- *Voordelen:* een groter werkbereik (de GEOfba200 haalt bijvoorbeeld >155 dB dynamisch bereik) en makkelijk te testen, wat essentieel is voor airbags.
+```
+
+**Goed:** één eigenschap per bullet. De reden staat in de uitleg erboven.
+
+```typst
+*Voordelen:*
+- *Groot werkbereik:* >155 dB dynamisch bereik (GEOfba200)
+- *Makkelijk te testen:* zelftest bij het opstarten, bv. airbag
+
+*Nadelen:*
+- *Prijs 1.500 tot 5.000 euro:* deflection type kost enkele honderden euro
+```

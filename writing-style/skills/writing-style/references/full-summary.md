@@ -8,7 +8,7 @@ Maak eerst een **bronnenlijst per hoofdstuk** in `PLAN.md`: loop elke rij van de
 - **Transcripts zijn verplicht**: begin niet aan een hoofdstuk voor je het transcript van die les las, tenzij *niet gevonden* in de bronnenlijst staat. Ze zijn lang. Zoek de tijdstippen van het onderwerp en lees dat stuk volledig, niet enkel de zoekhit. Lees door tot het volgende onderwerp begint, want een docent komt later vaak op hetzelfde terug met de praktijk (wat men vandaag gebruikt, wat te duur is). Neem de redenering over, niet de spreektaal.
 - **Examenvragen** sorteer je per hoofdstuk. Ze bepalen het rendement in stap 2, en elke gestelde vraag moet met de tekst te beantwoorden zijn.
 - **Andere samenvattingen** vergelijk je per begrip: legt een ervan het beter uit, gebruik dan die uitleg in eigen woorden.
-- **`Verwarring <Vak>.md`:** elk punt dat nog open staat, krijgt in het plan een betere uitleg.
+- **`Verwarring <Vak>.md`:** elk open punt krijgt in het plan een betere uitleg. Staat er iets bij *Wat hielp*, ook bij een opgelost punt, vertrek dan van die uitleg.
 - **Fixlijst:** bekijk ook de afbeeldingen, want de klacht staat vaak enkel daarop. Nummer elk punt.
 
 Een fixpunt is een voorbeeld van een fout. Staat er "figuur bij hun deel plaatsen", dan geldt dat voor elke figuur in het document.

@@ -83,7 +83,7 @@ Stem de lengte af op de vraag. Een begripscheck ("dus X?") krijgt één zin, met
 
 Bij een gerichte vervolgvraag ("ik snap stap 3 niet") leg je enkel de ontbrekende schakel uit, in één korte alinea met de nodige formule, zonder herhaling van wat hij al kent. Zegt hij "ik snap het nog niet", maak de uitleg dan niet langer maar concreter, met een kleiner getallenvoorbeeld. Zit er een foute aanname in zijn vraag, benoem die eerst.
 
-**Korte vorm voor "wat is X?":** hoogstens 120 woorden, mik op 80. Zoek X eerst op in de slides en de andere bronnen (stap 1 onder "Bij een slide") en geef dan enkel:
+**Korte vorm voor "wat is X?":** hoogstens 120 woorden, mik op 80. Zoek X enkel op in de slides, zijn notities en de samenvatting van het vak. Neem het transcript erbij als die het niet duidelijk uitleggen, en sla examenvragen over. Geef dan enkel:
 1. wat X is, in één zin met gewone woorden, zonder een ander onverklaard vakwoord
 2. de slidefiguur, als die het idee toont
 3. de cursusformule, met wat elk symbool betekent
@@ -141,5 +141,5 @@ Bleek uit de vraag dat hij een begrip van een vak niet snapte of verwarde, voeg 
 
 - **Wel loggen:** een verkeerd idee, twee verwarde begrippen, een stap die hij na uitleg nog miste, of kritiek op de uitleg in slides of samenvatting.
 - **Niet loggen:** een rekenfout, een opzoekvraag, een begripscheck die klopte of een vraag buiten een vak.
-- Bestaat er al een rij over hetzelfde punt, vul die dan aan. *Wat hielp* blijft leeg tot blijkt dat hij het snapt.
+- Bestaat er al een rij over hetzelfde punt, vul die dan aan. *Wat hielp* blijft leeg tot blijkt dat hij het snapt. Overschrijf een ingevulde *Wat hielp* nooit, maar vul ze aan.
 - `writing-style` begint een herwerking bij dit log en `studiecoach` vraagt de punten later opnieuw.
