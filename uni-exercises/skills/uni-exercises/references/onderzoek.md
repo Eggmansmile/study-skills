@@ -109,6 +109,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 | 2026-12-29 | Niet overgenomen uit de vier rapporten: *Learning State Cards*, vaste mix van vraagtypes, vraag midden in een uitwerking | meer last dan nut zonder bewijs; vragen in een uitwerking verlaagden het effect in Barbieri e.a. (2023) |
 | 2026-12-29 | 0.4.4: `SKILL.md` gesplitst in een kern plus `hints.md`, `oplossing.md`, `uitleg.md`, `beeld.md`; regels ongewijzigd | enkel de gebruikte modus laadt (kosten, geen leereffect) |
 | 2026-12-29 | 0.4.5: `studiecoach` bij een eerste fout: wat klopt, waarom in 1-2 zinnen, één herstelvraag | [Asher e.a. 2026](https://arxiv.org/abs/2611.20061) (A): zelf laten herstellen +0,24 SD tegenover uitleg, volwassenen die vergelijkingen opstellen; extern rapport, goedgekeurd door Ruben |
+| 2026-12-29 | 0.4.6: `beeld.md`: richting van elke pijl tegen formule of handregel nakijken | vraag van Ruben (P). Fout kwam terug: pijlrichtingen bij EM (`writing-style` 0.8.6) en de draaiveldfiguur in de test van 0.4.2. Effect niet getest |
 | 2026-12-27 | 0.3.29: andere vakken enkel als de bronnen van het vak het niet uitleggen | vraag van Ruben (P) |
 | 2026-12-27 | 0.3.28: niet enkel de slides lezen, ook notities en samenvattingen | vraag van Ruben (P) |
 | 2026-12-27 | 0.3.27: de formule enkel bij een foute poging, en *Probeer dit:* vraagt precies één handeling | extern rapport: 0.3.26 vroeg drie stappen ineens, tegen het eigen voorbeeld in, en gaf zonder poging de formulekeuze weg, die trap 2 is (redenering) |
