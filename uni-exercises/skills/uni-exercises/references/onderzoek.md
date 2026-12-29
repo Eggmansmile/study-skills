@@ -100,6 +100,10 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-29 | 0.4.0: automatisch verwarringslog `Verwarring <Vak>.md` in beide skills, uitzondering op "maak geen note" en "schrijf niets zonder die vraag" | akkoord van Ruben (P). Geen studie over zo'n log; het opnieuw bevragen sluit aan bij ophalen en spreiden hierboven |
+| 2026-12-29 | 0.4.0: ook transcripts, examenvragen en andere samenvattingen als bron | vraag van Ruben (P) |
+| 2026-12-29 | 0.4.0: verschil tussen verwarde begrippen benoemen; oude fout in een andere context; één zin beeld bij een onzichtbaar mechanisme | vraag van Ruben (P). Vergelijken: [Alfieri e.a. (2013)](https://doi.org/10.1080/00461520.2013.775712), d = 0,50 (A). Beeld: enkel redenering |
+| 2026-12-29 | Niet overgenomen uit de vier rapporten: *Learning State Cards*, vaste mix van vraagtypes, vraag midden in een uitwerking | meer last dan nut zonder bewijs; vragen in een uitwerking verlaagden het effect in Barbieri e.a. (2023) |
 | 2026-12-27 | 0.3.29: andere vakken enkel als de bronnen van het vak het niet uitleggen | vraag van Ruben (P) |
 | 2026-12-27 | 0.3.28: niet enkel de slides lezen, ook notities en samenvattingen | vraag van Ruben (P) |
 | 2026-12-27 | 0.3.27: de formule enkel bij een foute poging, en *Probeer dit:* vraagt precies één handeling | extern rapport: 0.3.26 vroeg drie stappen ineens, tegen het eigen voorbeeld in, en gaf zonder poging de formulekeuze weg, die trap 2 is (redenering) |

@@ -43,11 +43,25 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Redenering in proza | Geen studie gevonden die bullets rechtstreeks met proza vergelijkt. Gesteund door de bindwoordstudies | P |
 | Tabel voor vergelijkingen | [Brick e.a. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7137953/), N = 2305: d = 0,39 tegenover tekst | A; medische context |
 | Uitgewerkt voorbeeld bij nieuwe stof, later afbouwen | [Barbieri e.a. (2023, ERIC EJ1364058)](https://doi.org/10.1007/s10648-023-09745-1): g = 0,48 in 55 studies; [Kalyuga (2007)](https://doi.org/10.1007/s10648-007-9054-3) *expertise reversal* | A / O; wiskunde |
-| Optionele vette kern, `Voordelen:`/`Nadelen:`, `met:`, max. 6 items, tijdlijn, oefeningformaat | geen bron | P |
+| Optionele vette kern, `Voordelen:`/`Nadelen:`, lopende `met`-zin, max. 6 items, tijdlijn, oefeningformaat | geen bron | P |
 | Modelantwoord apart achteraan bij de examenvragen (sectie 3) | [Yang e.a. (2021)](https://gwern.net/doc/psychology/spaced-repetition/2021-yang.pdf), 222 studies in klassen: toetsen met corrigerende feedback g = 0,537 tegenover 0,374 zonder | R (de passages over feedback); quizzen in de les, geen samenvattingen. Adesope e.a. (2017) vonden geen verschil (0,63 tegenover 0,60, geciteerd in Yang) |
-| Labels op de figuur kort, overzichtelijk en niet herhaald in de tekst (sectie 7) | redenering: dubbele tekst en volle figuren vragen extra aandacht; zelfde regel als de merktekens in `uni-exercises` | P; het *split-attention*-hoofdstuk uit de audit is niet nagekeken |
+| Labels op de figuur kort, overzichtelijk en niet herhaald in de tekst (sectie 5) | redenering: dubbele tekst en volle figuren vragen extra aandacht; zelfde regel als de merktekens in `uni-exercises` | P; het *split-attention*-hoofdstuk uit de audit is niet nagekeken |
 
-## Tekst van LLM's (sectie 6 en 9)
+### Uitleg opbouwen (0.8.0)
+| Regel | Bron en resultaat | Status en grenzen |
+|---|---|---|
+| Beeld of getallenvoorbeeld vóór de formule, enkel bij een onzichtbaar mechanisme | [Fyfe e.a. (2014)](https://doi.org/10.1007/s10648-014-9249-3), overzicht over *concreteness fading* | O; abstract niet kunnen nakijken. Mislukte uitleg uit de fixlijsten is de echte reden (T) |
+| Verwarbare begrippen naast elkaar, met wanneer welk | [Alfieri e.a. (2013)](https://doi.org/10.1080/00461520.2013.775712): gevallen vergelijken d = 0,50 | A; gaat over vergelijken als leeractiviteit, niet over een contrastzin in een tekst |
+| Afleiding per stap op een eigen regel | sluit aan bij uitgewerkte voorbeelden ([Barbieri e.a., 2023](https://doi.org/10.1007/s10648-023-09745-1)) | P; opmaak zelf niet onderzocht |
+| Melding vanaf 5 symbolen en termen in één zin; herhaling en dubbele symbolen over hoofdstukken | [Kleijn (2018)](https://lint.hum.uu.nl/assets/kleijn-2018.pdf): inhoudswoorden per deelzin voorspellen moeilijkheid | grens 5 zelf gekozen op de DAQ- en EM-teksten (T); hint, geen fout |
+| Aangekondigd aantal types nummeren; klein grafiekje naast een formule; ingeklapte antwoorden | fixlijst DAQ (17.1, 17.6, 23) | P |
+| Examenschema's herhalen waar nodig | tekst en figuur bij elkaar (Mayer, hierboven) | P |
+| Figuur naast of onder de tekst volgens leesbaarheid; geheel van het toestel eerst; zeg wat een sensor meet en wat je afleidt | fixlijsten DAQ en EM, Ruben (2026-12-29) | P, T |
+| Vet hoogstens 3 per alinea | Schneider e.a. (2018) over signalering: g = 0,53 retentie, 0,33 transfer | O, enkel zoeksnippet; geen bewijs voor het getal 3 (P) |
+
+**Niet als steun gebruiken:** Schwartz e.a. (2011, [doi](https://doi.org/10.1037/a0025140)) vergelijkt zelf uitvinden met eerst vertellen bij jongeren, niet contrastblokken. Beege e.a. (2020, [PMC8354981](https://pmc.ncbi.nlm.nih.gov/articles/PMC8354981/)) testte kleursignalen, geen vet.
+
+## Tekst van LLM's (sectie 6 en 8, `condense.md` en `full-summary.md`)
 | Regel | Bron en resultaat | Status en grenzen |
 |---|---|---|
 | Toets met een examenvraag, niet op vlotheid | [Guo e.a. (2025)](https://arxiv.org/abs/2505.10409), 150 deelnemers: mensentekst gaf beter begrip, terwijl LLM-tekst even goed beoordeeld werd | A; medische samenvattingen |
@@ -55,9 +69,9 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Niet te compact schrijven: geen gestapelde naamwoorden, lange afhankelijkheden of weggelaten *that*; bij inkorten bijzaken schrappen en zinnen niet samenpersen | [Clark, Martin & Mahowald (2026)](https://arxiv.org/abs/2610.29162): 14 modellen (ook Claude 5/5.5) gebruiken meer zeldzame woordreeksen, langere afhankelijkheden en gestapelde naamwoorden doordat AI-tekst stuurt op informatiedichtheid | R (via agent) / A, preprint; Engels, geen lezers getest |
 | Idem: korter is niet vanzelf makkelijker | [Cekini e.a. (2026, arXiv:2610.23715)](https://arxiv.org/abs/2610.23715), 496 nieuwsartikels herschreven door GPT-5.6 Terra: 2,66 % korter, maar 1,57 % meer voorspelde leestijd per woord en 1,19 % minder in totaal | R (via agent) / A, preprint; leestijd voorspeld door een model, begrip niet gemeten |
 | Script of tweede lezer in plaats van eigen nalezing | [Panickssery e.a. (2024)](https://arxiv.org/abs/2404.13076): modellen geven eigen tekst een hogere score | A |
-| Verse lezer beantwoordt de examenvragen (sectie 9) | idee uit [`AminBlg/SimpleEnglish`](https://github.com/AminBlg/SimpleEnglish) (`ultra`); sluit aan bij [Panickssery e.a. (2024)](https://arxiv.org/abs/2404.13076): modellen scoren eigen tekst hoger | P; een model is geen student, niet getest |
-| Feiten in beide richtingen controleren (sectie 7) | idee uit [`Dodaios/ste80-humanizer`](https://github.com/Dodaios/ste80-humanizer) en [`blader/humanizer`](https://github.com/blader/humanizer) | P; geen studie |
-| Bij een woordgrens op 70 % mikken en een tweede ronde (sectie 7) | [Prompting Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6); modellen houden woordgrenzen slecht aan: [Yuan e.a. (2024)](https://arxiv.org/abs/2406.17744) | C / O (enkel zoekresultaat); waargenomen (T): 191 en 196 woorden bij max. 180 |
+| Verse lezer beantwoordt de examenvragen (`full-summary.md` sectie 4) | idee uit [`AminBlg/SimpleEnglish`](https://github.com/AminBlg/SimpleEnglish) (`ultra`); sluit aan bij [Panickssery e.a. (2024)](https://arxiv.org/abs/2404.13076): modellen scoren eigen tekst hoger | P; een model is geen student, niet getest |
+| Feiten in beide richtingen controleren (`condense.md`) | idee uit [`Dodaios/ste80-humanizer`](https://github.com/Dodaios/ste80-humanizer) en [`blader/humanizer`](https://github.com/blader/humanizer) | P; geen studie |
+| Bij een woordgrens op 70 % mikken en een tweede ronde (`condense.md`) | [Prompting Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6); modellen houden woordgrenzen slecht aan: [Yuan e.a. (2024)](https://arxiv.org/abs/2406.17744) | C / O (enkel zoekresultaat); waargenomen (T): 191 en 196 woorden bij max. 180 |
 | Rekenstappen blijven (sectie 3), symbool op één plek (sectie 5), voorbeeld mag weg onder een grens | waargenomen (T): substitutie overgeslagen in een herwerking; audit door Gemini Neon | P |
 | Extra AI-tics in `ai-tics.md` | [`blader/humanizer`](https://github.com/blader/humanizer), [`Dodaios/ste80-humanizer`](https://github.com/Dodaios/ste80-humanizer) | P; geen studie |
 | Voor/na-voorbeelden in de skill | [Anthropic, skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): voorbeelden werken beter dan beschrijvingen als stijl telt | C |
@@ -65,11 +79,11 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Losse AI-woorden tellen enkel in een opeenstapeling | [arXiv 2606.04177](https://arxiv.org/abs/2606.04177): veel AI-signalen hangen af van model en genre | O; enkel abstract gelezen |
 | Inhoud vergelijken voor en na het herschrijven | idee uit [`blader/humanizer`](https://github.com/blader/humanizer) en [`Dodaios/ste80-humanizer`](https://github.com/Dodaios/ste80-humanizer) (GitHub); geen lezerstest gevonden | P |
 | Werkstappen: voorwaarde eerst, één handeling per stap | [Simplified Technical English](https://www.asd-ste100.org/); [Shubert e.a. (1995)](https://doi.org/10.2190/wg69-d74b-4dll-2wbk) en een [studie met 175 vliegtuigmecaniciens](https://doi.org/10.1177/154193129604000502) vonden beter begrip, vooral bij moeilijke teksten | O; enkel abstract of zoeksamenvatting, onderhoudsteksten |
-| Mechanisme behouden, context schrappen, met drieluik als voorbeeld (sectie 7); tussenstaptest (sectie 9) | vraag van Ruben; voorbeelden sturen stijl sterker ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)); sluit aan bij [Clark e.a. (2026)](https://arxiv.org/abs/2610.29162) | P / C; regels zelf niet getest |
-| Eerst uitleggen, dan pas inkorten (sectie 7) | redenering: tegelijk uitleggen en inkorten geeft dichte tekst | P; geen studie over twee passes |
+| Mechanisme behouden, context schrappen, met drieluik als voorbeeld (`condense.md`); tussenstaptest (sectie 8) | vraag van Ruben; voorbeelden sturen stijl sterker ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)); sluit aan bij [Clark e.a. (2026)](https://arxiv.org/abs/2610.29162) | P / C; regels zelf niet getest |
+| Eerst uitleggen, dan pas inkorten (`condense.md`) | redenering: tegelijk uitleggen en inkorten geeft dichte tekst | P; geen studie over twee passes |
 | Geen los verwijswoord, max. 3 gestapelde naamwoorden, één logische stap per zin (sectie 4) | [ASD-STE100](https://www.asd-ste100.org/), enkel deze structuurregels, niet de woordenlijst; één idee per zin ook bij [Google](https://developers.google.com/tech-writing/one/short-sentences) | C; Engelse onderhoudsteksten, naar het Nederlands afgeleid |
-| Herschrijven mag uitleg uit de bron toevoegen die het begrip helpt, en meldt die (sectie 7) | voorkeur | P; Ruben, 2026-12-27 |
-| Examenvragen en korte voorbeelden enkel op vraag (secties 3 en 7) | voorkeur, tegen het bewijs voor voorbeelden (Rawson 2015) en zelftesten (Yang 2021) in als standaard | P; Ruben, 2026-12-27 |
+| Herschrijven mag uitleg uit de bron toevoegen die het begrip helpt, en meldt die (`condense.md`) | voorkeur | P; Ruben, 2026-12-27 |
+| Examenvragen en korte voorbeelden enkel op vraag (sectie 3, punt 7) | voorkeur, tegen het bewijs voor voorbeelden (Rawson 2015) en zelftesten (Yang 2021) in als standaard | P; Ruben, 2026-12-27 |
 | Uitgewerkt voorbeeld enkel waar het iets toevoegt: meerdere stappen, teken, eenheden of formulekeuze (sectie 3) | [Barbieri e.a. (2023)](https://doi.org/10.1007/s10648-023-09745-1): g = 0,48 in 55 studies | A / O (wiskunde); P; Ruben, 2026-12-27 |
 
 ## Humanizer en zijn bronnen (27-12-2026)
@@ -89,9 +103,9 @@ Nagekeken via websearch op basis van een extern AI-rapport (status **A** = abstr
 
 | Regel | Bron en resultaat | Status en grenzen |
 |---|---|---|
-| Intern sectieplan (`OUTLINE.md` / `PLAN.md`) vóór lange tekst (sectie 3) | [LongEval (2025, arXiv:2502.19103)](https://arxiv.org/abs/2502.19103): vergelijkt directe generatie met plan-gebaseerde generatie (eerst sectieplan, dan per deel schrijven); redundantie (RE) en informatiedichtheid (ME) verslechteren het sterkst bij langere tekst | A; lange Engelse/gestructureerde teksten, geen studietekst |
+| Intern sectieplan (`PLAN.md`) vóór lange tekst (`full-summary.md` sectie 2) | [LongEval (2025, arXiv:2502.19103)](https://arxiv.org/abs/2502.19103): vergelijkt directe generatie met plan-gebaseerde generatie (eerst sectieplan, dan per deel schrijven); redundantie (RE) en informatiedichtheid (ME) verslechteren het sterkst bij langere tekst | A; lange Engelse/gestructureerde teksten, geen studietekst |
 | Lokale vlotheid ≠ globale samenhang | [Deng, Kuleshov & Rush (2022, arXiv:2210.08444)](https://arxiv.org/abs/2210.08444) (EMNLP 2022): transformers houden het onderwerp redelijk vast, maar scoren zwakker op globale coherentie en verwijzingsketens (*coreference*) over lange tekst | A; oudere modellen (2022), algemene lange tekst |
-| Opgesplitste beoordeling in plaats van één totaalscore (sectie 9) | [HoWToBench / Tree-of-Writing (2026, arXiv:2604.19071)](https://arxiv.org/abs/2604.19071) (ACL 2026): 1.302 instructies in 12 genres; een opgesplitste evaluatieboom voorkomt inconsistente weging van losse criteria en haalt Pearson r = 0,93 met mensen | A; Chinese schrijfopdrachten, meet beoordelaarsakkoord en geen leerwinst |
+| Opgesplitste beoordeling in plaats van één totaalscore (`full-summary.md` sectie 5) | [HoWToBench / Tree-of-Writing (2026, arXiv:2604.19071)](https://arxiv.org/abs/2604.19071) (ACL 2026): 1.302 instructies in 12 genres; een opgesplitste evaluatieboom voorkomt inconsistente weging van losse criteria en haalt Pearson r = 0,93 met mensen | A; Chinese schrijfopdrachten, meet beoordelaarsakkoord en geen leerwinst |
 | Idem (checklist + diepe controle) | DecomWriting-Judge (OpenReview): *Agentic Evaluation of Long-Form Writing with Adversarial Logic Verification*, combineert een checklist met diepe logicacontrole | O; geen directe link of peer-reviewed venue nagekeken |
 | Bias bij LLM-as-a-judge (*verbosity*, *position*, *self-enhancement*) | [Zheng e.a. (2023, arXiv:2306.05685)](https://arxiv.org/abs/2306.05685) (NeurIPS 2023): benoemt *position bias*, *verbosity bias* (langer antwoord scoort hoger) en *self-enhancement bias*; volgorde wisselen vermindert *position bias* | A; chatbeoordeling (MT-Bench/Chatbot Arena) |
 
@@ -135,6 +149,14 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-29 | 0.8.0: figuur naast of onder de tekst volgens leesbaarheid; transcript verplicht vóór elk hoofdstuk; begrippen vóór de formule en symbolen in de `met`-zin (tegenspraak weg); koppelafleiding in `exemplars.md` gebruikt de flux per pool $B \pi r l$ | vraag van Ruben (P); nalezing door Gemini Neon, elk punt zelf nagekeken |
+| 2026-12-29 | 0.8.0: `stijlcheck.py` meldt te dichte zinnen, herhaling en symbolen met twee betekenissen over hoofdstukken heen, figuren zonder verwijzing en weggevallen eenheden | fixlijsten van Ruben (T); hints, geen fouten |
+| 2026-12-29 | 0.8.0: symbolen in één lopende `met`-zin direct onder de formule, nooit in bullets; volledig in `frm`; tekst onder `frm` in beide templates op gewone grootte en in zwart | vraag van Ruben (P): bullets nemen te veel plaats in, kleine grijze tekst verborg examenstof. Vervangt de verticale `met:`-lijst |
+| 2026-12-29 | 0.8.0: beeld vóór formule bij een onzichtbaar mechanisme, niets uit de lucht, afleiding per stap, onderscheid tussen verwarbare begrippen, examenschema's mogen herhaald, vet hoogstens 3 per alinea (sectie 3 en 5) | fixlijsten van Ruben voor DAQ en EM (P, T); zie "Uitleg opbouwen" voor bronnen |
+| 2026-12-29 | 0.8.0: alle bronnen van het vak, met transcripts, examenvragen en andere samenvattingen (sectie 1) | vraag van Ruben (P) |
+| 2026-12-29 | 0.8.0: "je mag herschrijven" is akkoord voor alles; herbouwen per hoofdstuk vanuit bronnen en feitenlijst; budget volgens examenrendement in plaats van 60–100 woorden per slide | eerdere herwerking bleef steken in kleine edits (T); vraag van Ruben (P) |
+| 2026-12-29 | 0.8.0: `exemplars.md` nieuw; `stijlcheck.py` kreeg `--compare` en `--self-test`, LaTeX-formules, afstand figuur tot verwijzing en vet per alinea | vraag van Ruben. De voorbeelden zijn door Claude geschreven en nog niet door Ruben goedgekeurd |
+| 2026-12-29 | Niet overgenomen uit de vier rapporten: pijlketens in plaats van proza, verplichte overzichtstabel, lint-hook na elke edit, 63 stijlgidsen doorzoeken | tegen Kleijn e.a. (2019) en eerdere keuzes van Ruben, of meer last dan nut |
 | 2026-12-28 | 0.7.1: voorbeeld in `references/ai-tics.md` vervangen door een 1-op-1 herschrijving met dezelfde feiten | vraag van Ruben (P); oude *Fout* en *Goed* hadden verschillende inhoud en onnatuurlijke beeldspraak |
 | 2026-12-28 | 0.7.0: `SKILL.md` opgesplitst in kern + `references/condense.md` en `references/full-summary.md`; voorbeelden op één plek, lengtebudget-anker (60–100 woorden/slide), tweezijdige verse lezer (ook overbodige zinnen), snelle check vs. volledige audit, striktere figuurregel; `stijlcheck.py` kreeg betere zinssplitsing, bredere `met:`-check, alinea-/prozabloklengte, zwevende/gestapelde `#figure`-check en oorzaak-in-bullets-check; dubbele rijen Clark/Cekini samengevoegd | externe review van `SKILL.md` en `stijlcheck.py`, goedgekeurd; sluit aan bij [SkillsBench](https://arxiv.org/abs/2602.12670) |
 | 2026-12-28 | 0.6.37: `references/ashby.md` en verwijzing in `SKILL.md` verwijderd | vraag van Ruben (P); vakspecifiek recept voor één oefening, hoort niet in de algemene schrijfskill |

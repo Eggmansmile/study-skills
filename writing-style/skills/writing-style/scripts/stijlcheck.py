@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Meldt stijlproblemen in studietekst (.md, .typ, .tex, .txt) en telt de prozawoorden. Wijzigt niets, exit altijd 0.
+"""Meldt stijlproblemen in studietekst (.md, .typ, .tex, .txt) en telt de prozawoorden. Wijzigt niets, exit altijd 0 (behalve --self-test).
 
-Gebruik: stijlcheck.py <bestand> [...]   ('-' = stdin)
+Gebruik: stijlcheck.py <bestand> [...]            ('-' = stdin; meerdere bestanden: ook herhaling ertussen)
+         stijlcheck.py --compare <oud> <nieuw>   verloren of nieuwe getallen, twijfelwoorden, voorwaarden en termen
+         stijlcheck.py --self-test
 Een melding is een hint, geen fout: de regels en hun bewijs staan in SKILL.md en references/onderzoek.md.
 """
 import re
@@ -17,8 +19,23 @@ MAX_WORDS = 28       # richtwaarde, geen bewezen grens
 MAX_PARA_WORDS = 80  # richtwaarde voor scanbare alinea's
 MAX_PROSE_RUN = 200  # proza zonder formule, figuur of lijst
 BULLET_SHARE = 0.6
-ABBREV = r"(?<!\bbv)(?<!\bo\.a)(?<!\bfig)(?<!\bd\.w\.z)(?<!\be\.d)(?<!\bzgn)(?<!\bca)(?<!\bnr)(?<!\bdr)(?<!\bprof)"
+ABBREV = r"(?i:(?<!\bbv)(?<!\bo\.a)(?<!\bfig)(?<!\bd\.w\.z)(?<!\be\.d)(?<!\bzgn)(?<!\bca)(?<!\bnr)(?<!\bdr)(?<!\bprof)(?<!\bresp)(?<!\bmax)(?<!\bmin)(?<!\bvgl))"
 TRIVIAL_SYMS = r"[tRVIFmvTPA]"
+MAX_BOLD = 3         # vetgedrukte stukken per alinea
+FIG_DISTANCE = 150   # woorden tekst tussen een figuur en haar dichtste verwijzing
+MAX_SYMBOLS = 4      # verschillende formules of vette termen in één zin
+OVERLAP = 0.6        # deel van de woordgroepen dat twee zinnen uit andere secties delen
+MATH_ENV = r"equation|align|alignat|gather|multline"
+
+
+def einde(t, i):
+    """Positie net na het haakje dat t[i] sluit, of None. Telt enkel hetzelfde soort haakje, zodat [0, 1[ in een formule niet stoort."""
+    op, dicht, depth = t[i], {"(": ")", "{": "}", "[": "]"}[t[i]], 0
+    for k in range(i, len(t)):
+        depth += (t[k] == op) - (t[k] == dicht)
+        if not depth:
+            return k + 1
+    return None
 
 
 def drop_calls(t):
@@ -62,8 +79,8 @@ def clean(t, ext):
     if ext == "typ":
         t = drop_calls(re.sub(r"(?m)(?<!:)//.*$", "", t))
         # per paar $: met witruimte binnen beide is het een vrijstaande formule
-        t = re.sub(r"\$([^$]*)\$", lambda m: blank(m) if re.fullmatch(r"\s[\s\S]*\s", m[1]) else "x", t)
-    t = re.sub(r"\$[^$\n]*\$", "x", t)
+        t = re.sub(r"(?<!\\)\$((?:\\\$|[^$])*?)(?<!\\)\$", lambda m: blank(m) if re.fullmatch(r"\s[\s\S]*\s", m[1]) else "x" + blank(m), t)
+    t = re.sub(r"(?<!\\)\$(?:\\\$|[^$\n])*?(?<!\\)\$", "x", t)
     return re.sub(r"`[^`\n]*`", "x", t)
 
 
@@ -112,13 +129,14 @@ def check(name, raw):
     fig_depth = 0
     for i, rline in enumerate(raw_lines, 1):
         rs = rline.strip()
-        if re.match(r"^met\s*:\s*$", rs, re.I):
+        if re.match(r"^(?:met|where|waarin)\s*:?\s*$", rs, re.I) and re.match(r"\s*(?:[-+*]\s|\\begin\{itemize)", next((x for x in raw_lines[i:] if x.strip()), "")):
             in_met = True
+            add(i, "symbolen in bullets: maak er één zin van (met $B$ het magnetisch veld [T], ...)", rs)
             continue
         if in_met:
-            if re.match(rf"^[-+*]\s+\$\s*{TRIVIAL_SYMS}\s*\$(?:\s*(?:---|–|-|:)|\s+|$)", rs):
+            if re.match(rf"^(?:[-+*]|\\item)\s+\$\s*{TRIVIAL_SYMS}\s*\$(?:\s*(?:---|–|-|:)|\s+|$)", rs):
                 add(i, "triviale met:-definitie: evident symbool weglaten", rs)
-            elif rs and not re.match(r"^[-+*]\s+", rs):
+            elif rs and not re.match(r"^(?:[-+*]|\\item)\s|\\begin\{itemize", rs):
                 in_met = False
         if re.search(r"table\.header\b", rs, re.I) and re.search(r"voordel", rs, re.I) and re.search(r"nadel", rs, re.I):
             if len(re.findall(r"\[[^\]]*\]", rs)) == 2:
@@ -146,10 +164,20 @@ def check(name, raw):
             elif rs and not rs.startswith("//"):
                 prev_was_fig = False
 
+    figuren(raw, ext, add)
+    vet(raw, ext, add)
+    dichtheid(raw, ext, add)
+
     # in Markdown openen (, [ en { gewoon een zin, in .typ en .tex meestal code
     skip = r"[#|]" if ext in ("md", "txt") else r"[#\\|&(){}\[\]]"
+    formule = formuleregels(raw, ext)
     for i, line in enumerate(clean(raw, ext).split("\n"), 1):
         s = line.strip()
+        if i in formule:
+            flush()
+            if prose_run > MAX_PROSE_RUN:
+                add(i, f"lang prozablok ({prose_run} woorden zonder formule/figuur/lijst)", "")
+            prose_run = 0
         code = (not s or bool(re.match(skip, s)) or (ext == "typ" and bool(re.match(r"=+\s", s)))
                 or (ext == "typ" and bool(re.match(r"[\w-]+\s*[:(]", s)) and s.endswith((",", "(", ")"))))
         item = re.match(r"(?:[-+*•]|\d+\.|\\item)\s+", s)
@@ -159,7 +187,7 @@ def check(name, raw):
             add(i, "pijlenketen", s)
         if item or code:
             flush()
-            if item or (code and re.match(r"^#(?:figure|frm|table)\b|^=+\s", raw_lines[i - 1].strip())):
+            if item or (code and re.match(r"^#(?:figure|frm|table)\b|^=+\s|^\\(?:frm|begin\{(?:figure|wrapfigure|table)|(?:sub)*section|chapter)\b", raw_lines[i - 1].strip())):
                 if prose_run > MAX_PROSE_RUN:
                     add(i - 1, f"lang prozablok ({prose_run} woorden zonder formule/figuur/lijst)", s)
                 prose_run = 0
@@ -182,5 +210,330 @@ def check(name, raw):
     if bullets >= 8 and bullets / (bullets + prose) > BULLET_SHARE:
         print(f"  !: {bullets} lijstitems tegenover {prose} regels proza. Verklaart een item een ander, maak er dan proza van.")
 
-for f in sys.argv[1:] or ["-"]:
-    check("stdin.md" if f == "-" else f, sys.stdin.read() if f == "-" else open(f, encoding="utf-8", errors="replace").read())
+
+def formuleregels(raw, ext):
+    """Regelnummers waarop een vrijstaande formule begint."""
+    pat = r"\$\$[\s\S]*?\$\$"
+    if ext == "typ":
+        pat = r"(?m)^\s*\$\s[^$]*\s\$"
+    elif ext == "tex":
+        pat = rf"(?<!\\)\\\[[\s\S]*?\\\]|\\begin\{{(?:{MATH_ENV})\*?\}}"
+    return {raw.count("\n", 0, m.end() if ext == "typ" else m.start()) + 1 for m in re.finditer(pat, raw)}
+
+
+def figuren(raw, ext, add):
+    """Figuur met label: wordt ernaar verwezen, en staat de eerste verwijzing dichtbij?"""
+    lab, ref = {"typ": (r"<(fig:[\w:.-]+)>", r"@(fig:[\w:.-]*\w)"),
+                "tex": (r"\\label\{(fig:[^}]+)\}", r"\\(?:auto|c|C)?ref\{(fig:[^}]+)\}")}.get(ext, (None, None))
+    if not lab:
+        return
+    # tel enkel woorden buiten figuurcode, want een CeTZ- of TikZ-figuur telt veel bronregels
+    if ext == "typ":
+        zones = [(m.start(), einde(raw, m.end()) or m.end()) for m in re.finditer(r"#figure(?=\()", raw)]
+    else:
+        zones = [m.span() for m in re.finditer(r"(?s)\\begin\{(figure|wrapfigure)\*?\}.*?\\end\{\1\*?\}", raw)]
+
+    def afstand(a, b):
+        a, b = sorted((a, b))
+        for x, y in reversed(zones):
+            if x < b and y > a:
+                b2 = max(x, a)
+                stuk.append(raw[min(y, b):b])
+                b = b2
+        stuk.append(raw[a:b])
+        n = len(re.findall(r"\w+", " ".join(stuk)))
+        stuk.clear()
+        return n
+
+    stuk = []
+    refs = {}
+    for m in re.finditer(ref, raw):
+        refs.setdefault(m[1], []).append(m.start())
+    for m in re.finditer(lab, raw):
+        if m[1] not in refs:
+            add(raw.count("\n", 0, m.start()) + 1, "figuur zonder verwijzing in dit bestand: legt de tekst ze uit?", m[1])
+        elif (n := min(afstand(m.start(), k) for k in refs[m[1]])) > FIG_DISTANCE:
+            add(raw.count("\n", 0, m.start()) + 1, f"figuur {n} woorden van haar dichtste verwijzing", m[1])
+
+
+def vet(raw, ext, add):
+    pat = {"typ": r"(?<![\w*\\])\*[^*\n]+\*(?![\w*])", "tex": r"\\textbf\{"}.get(ext, r"\*\*[^*\n]+\*\*")
+    raw = re.sub(r"(?m)^\s*```[\s\S]*?^\s*```", lambda m: "\n" * m.group().count("\n"), raw)
+    alinea = []
+    for i, line in enumerate(raw.split("\n") + [""], 1):
+        if line.strip() and not re.match(r"\s*(?:[-+|#%/\[]|table\.|\d+\.|\\item|\*\*?(?:Voor|Na)delen)", line):
+            alinea.append((i, line))
+            continue
+        tekst = re.sub(r"\$[^$]*\$", "", "\n".join(x for _, x in alinea))
+        n = len(re.findall(pat, tekst))
+        if n > MAX_BOLD:
+            add(alinea[0][0], f"{n} keer vet in één alinea (richtwaarde {MAX_BOLD})", alinea[0][1])
+        alinea = []
+
+
+def zonder_kader(raw):
+    """Formulekaders (frm) leeg, met behoud van regelnummers: daar hoort elk symbool wél in de legende."""
+    out, pos = [], 0
+    for m in re.finditer(r"#frm(?=\()|\\frm(?=\s*\{)", raw):
+        if m.start() < pos:
+            continue
+        typst, i = raw[m.start()] == "#", m.end()
+        for k in range(9 if typst else 3):
+            j = i if typst else i + len(re.match(r"\s*", raw[i:])[0])
+            if j >= len(raw) or raw[j] not in ("{" if not typst else "(" if not k else "[") or not (e := einde(raw, j)):
+                break
+            i = e
+        out += [raw[pos:m.start()], "\n" * raw.count("\n", m.start(), i)]
+        pos = i
+    return "".join(out) + raw[pos:]
+
+
+def dichtheid(raw, ext, add):
+    """Te veel verschillende symbolen en vette termen in één zin (een legende telt niet)."""
+    vetpat = {"typ": r"(?<![\w*\\])\*([^*\n]+)\*(?![\w*])", "tex": r"\\textbf\{([^{}]*)\}"}.get(ext, r"\*\*([^*\n]+)\*\*")
+    for i, line in enumerate(zonder_kader(raw).split("\n"), 1):
+        s = line.strip()
+        if not s or re.match(r"(?i)[-+*|#%\[(&=]\s|[#|%&\[(]|//|\\(?!textbf|emph)|(?:met|where|waarin)\b|table\.", s) or (ext == "tex" and re.search(r"(?<!\\)&", s)):
+            continue
+        for zin in re.split(rf"{ABBREV}(?<=[.!?])\s+(?=[A-ZÀ-Ý*])", s):
+            if re.search(r"(?i)(?:^|[,:]\s*)\*?(?:met|where|gegeven)\b:?\s*\*?\s*\$", zin):
+                continue
+            stukken = {re.sub(r"\s", "", x) for x in re.findall(r"(?<![\\$])\$([^$\n]+)\$(?!\$)", zin) if re.search(r"[A-Za-z]", x)}
+            stukken |= {x.lower() for x in re.findall(vetpat, re.sub(r"\$[^$]*\$", "", zin))}
+            if len(stukken) > MAX_SYMBOLS:
+                add(i, f"{len(stukken)} symbolen en termen in één zin (richtwaarde {MAX_SYMBOLS})", zin)
+
+
+def dubbel_symbool(teksten):
+    """Symbool dat buiten een formulekader twee betekenissen krijgt (over alle bestanden) of twee keer dezelfde (binnen één bestand)."""
+    gezien, uit = {}, []
+    for name, raw in teksten:
+        in_met = False
+        regels = zonder_kader(raw).split("\n")
+        for i, line in enumerate(regels, 1):
+            s = line.strip()
+            zin = re.match(r"(?i)(?:met|where|waarin)\s+\$", s)
+            if re.fullmatch(r"(?i)(?:met|where|waarin)\s*:?", s):
+                in_met = True
+                continue
+            item = re.match(r"(?:[-+*]|\\item)\s+\$", s)
+            if s and not item and not s.startswith("\\begin{itemize"):
+                in_met = False
+            if not zin and not (in_met and item):
+                continue
+            if zin:  # een zin mag over meerdere bronregels lopen
+                for verder in regels[i:]:
+                    if not verder.strip() or s.endswith("."):
+                        break
+                    s += " " + verder.strip()
+            for m in re.finditer(r"\$([^$]+)\$\s*(?:---|–|-|:|,)?\s*(?:(?:het|de|een|the|a|an)\s+)?([^$\[,.(;]+)", s):
+                sym, uitleg = re.sub(r"\s", "", m[1]), " ".join(m[2].lower().split()).removesuffix(" en").removesuffix(" and")
+                if len(sym) > 25 or not re.search(r"[A-Za-z]", sym) or not re.match(r"[a-zà-ÿ]{3}", uitleg):
+                    continue
+                if sym not in gezien:
+                    gezien[sym] = (name, i, uitleg)
+                    continue
+                f, n, eerder = gezien[sym]
+                plek = f"regel {n}" if f == name else f"{f}:{n}"
+                if not (eerder.startswith(uitleg) or uitleg.startswith(eerder)):
+                    uit.append(f"{name}:{i}: symbool {sym} '{uitleg[:30]}' heet op {plek} '{eerder[:30]}'")
+                elif f == name:
+                    uit.append(f"{name}:{i}: symbool {sym} al verklaard op {plek}")
+    if uit:
+        print(f"== symbolen: {len(uit)} meldingen")
+        for x in uit:
+            print("  " + x)
+
+
+def herhaling(teksten):
+    """Zinnen die in een andere sectie (of een ander bestand) bijna gelijk terugkomen."""
+    index, zinnen, uit = {}, [], []
+    for name, raw in teksten:
+        ext = name.rsplit(".", 1)[-1].lower()
+        kop = {"typ": r"=+\s", "tex": r"\\(?:chapter|(?:sub)*section)\b"}.get(ext, r"#{1,6}\s")
+        sectie = 0
+        koppen = {i for i, x in enumerate(raw.split("\n"), 1) if re.match(kop, x.strip())}
+        for i, line in enumerate(clean(raw, ext).split("\n"), 1):
+            sectie += i in koppen
+            s = re.sub(r"^(?:[-+*•]|\d+\.|\\item)\s+", "", line.strip())
+            if i in koppen or re.match(r"[#|\\&%]", s):
+                continue
+            for zin in re.split(rf"{ABBREV}(?<=[.!?])\s+", s):
+                w = [x for x in re.findall(r"\w+", zin.lower()) if x != "x"]
+                if len(w) < 9:
+                    continue
+                gram = {tuple(w[k:k + 3]) for k in range(len(w) - 2)}
+                tel = {}
+                for g in gram:
+                    for k in index.get(g, ()):
+                        tel[k] = tel.get(k, 0) + 1
+                hier = (name, sectie)
+                best = max(((n / min(len(gram), len(zinnen[k][2])), k) for k, n in tel.items() if zinnen[k][0] != hier), default=(0, 0))
+                if best[0] >= OVERLAP:
+                    uit.append((name, i, zinnen[best[1]], zin))
+                for g in gram:
+                    index.setdefault(g, []).append(len(zinnen))
+                zinnen.append((hier, i, gram))
+    if uit:
+        print(f"== herhaling tussen secties: {len(uit)} zinnen (hint: leg het één keer uit en verwijs)")
+        for name, i, (hier, j, _), zin in uit:
+            print(f"  {name}:{i}: lijkt op {hier[0] + ':' if hier[0] != name else 'regel '}{j} | {zin.strip()[:90]}")
+
+
+UNIT = r"(?:%|N[ ·]?m|°C|°|(?:[kMGmµunp]?(?:V|A|W|Hz|N|Pa|F|H|T|Wb|S|J|bar|s|m|g|Ω|ohm|rad|VA)|dB|bits?|tpm|rpm|mm|cm|km|kg|min|h|K)(?:[/·](?:s|m|mm|cm|min|V|A|K|°C|kg)[²³2]?|[²³])?)(?![A-Za-z])"
+TWIJFEL = r"meestal|vaak|soms|kan|kunnen|ongeveer|typisch|waarschijnlijk|mogelijk|benaderend|usually|often|sometimes|may|might|can|approximately|typically|likely"
+GRENS = r"minstens|hoogstens|minimaal|maximaal|enkel|alleen|tenzij|behalve|zolang|nooit|altijd|groter dan|kleiner dan|at least|at most|only|unless|except|never|always"
+
+
+def feiten(name, raw):
+    """Getallen met eenheid, vaste termen en tellingen van twijfel- en grenswoorden, zonder opmaakcode."""
+    ext = name.rsplit(".", 1)[-1].lower()
+    t = raw
+    if ext == "typ":
+        t = re.sub(r"(?m)(?<!:)//.*$|^#(?:import|include|set|show).*$", "", t)
+        t = drop_calls(t)
+    if ext == "tex":
+        t = re.sub(r"(?<!\\)%.*", "", t)
+        t = re.sub(r"\\begin\{(?:tikzpicture|circuitikz)\}[\s\S]*?\\end\{(?:tikzpicture|circuitikz)\}", "", t)
+        t = re.sub(r"\\(?:label|ref|autoref|cref|eqref|input|include|vspace|hspace|includegraphics)\*?(?:\[[^\]]*\])?\{[^}]*\}", "", t)
+        si = {"volt": "V", "ampere": "A", "watt": "W", "hertz": "Hz", "newton": "N", "meter": "m", "metre": "m", "second": "s", "ohm": "Ω",
+              "tesla": "T", "weber": "Wb", "percent": "%", "kilo": "k", "milli": "m", "micro": "µ", "mega": "M", "per": "/", "kilogram": "kg", "radian": "rad", "centi": "c", "nano": "n", "giga": "G", "gram": "g", "siemens": "S", "farad": "F",
+              "henry": "H", "joule": "J", "pascal": "Pa", "decibel": "dB", "celsius": "°C", "degreeCelsius": "°C", "kelvin": "K", "degree": "°", "squared": "²", "cubed": "³", "minute": "min"}
+        t = re.sub(r"\\(?:SI|qty)\{([^{}]*)\}\{([^{}]*)\}", lambda m: m[1] + " " + re.sub(r"\\([A-Za-z]+)", lambda u: si.get(u[1], u[1]), m[2]) + " ", t)
+        t = t.replace("\\%", "%")
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)|!\[\[[^\]]*\]\]", "", t)
+    t = re.sub(r"<[a-z]+:[^>\s]+>|@[a-z]+:[\w:.-]+", "", t)
+    t = re.sub(r"\"[^\"\n]*\.(?:png|jpe?g|svg|gif|pdf|typ)\"", "", t)
+    t = re.sub(r"\b(?:width|height|inset|gutter|columns|size|spacing|dx|dy|pad)\s*:\s*[\d.]+(?:%|pt|cm|mm|em|fr)?|\b[\d.]+(?:pt|em|fr)\b", "", t)
+    vast = {"typ": r"(?<![\w*\\])\*([^*\n]+)\*|(?<!\w)_([^_\n$]+)_(?!\w)", "tex": r"\\(?:textbf|textit|emph)\{([^{}]*)\}"}.get(ext, r"\*\*([^*\n]+)\*\*|(?<![\w*])[*_]([^*_\n]+)[*_](?!\w)")
+    kaal = re.sub(r"[*_$\\{}\"]|---", " ", t).lower()
+    termen = {" ".join(re.sub(r"[*_:.,]", " ", next(g for g in m.groups() if g is not None)).lower().split()) for m in re.finditer(vast, t)}
+    t = re.sub(r"(?<=\d)\{,\}(?=\d)", ",", t)
+    t = re.sub(r"(?<=\d)\s*\^\s*[({]?\s*([-−]?\d+)\s*[)}]?", r"^\1", t)
+    t = re.sub(r"[\"$~\\{}]|(?<=\\)(?:text|mathrm|si|unit)\b", " ", t).replace("−", "-")
+    # "3,5 V" en "3.5 V" zijn hetzelfde getal
+    getallen = {}
+    for m in re.finditer(rf"(?<![\w.,^])((?:(?<![^\s=(\[])-)?\d+(?:[.,]\d+)?(?:\^-?\d+)?)(?:\s*({UNIT}))?", t):
+        getallen.setdefault(m[1].replace(",", "."), set()).add(re.sub(r"[ ·]", "", m[2] or ""))
+    tel = lambda pat: {w: n for w in pat.split("|") if (n := len(re.findall(rf"\b{w}\b", kaal)))}
+    return getallen, {x for x in termen if 2 < len(x) < 40}, tel(TWIJFEL), tel(GRENS), " ".join(kaal.split())
+
+
+def compare(oud, nieuw):
+    (g1, t1, tw1, gr1, _), (g2, _, tw2, gr2, k2) = (feiten(f, lees(f)) for f in (oud, nieuw))
+    toon = lambda g, k: " / ".join(sorted(f"{k} {u}".strip() for u in g[k]))
+    rijen = [("getal verdwenen", [toon(g1, k) for k in g1 if k not in g2]),
+             ("getal nieuw (bron?)", [toon(g2, k) for k in g2 if k not in g1]),
+             ("eenheid gewijzigd", [f"{toon(g1, k)} werd {toon(g2, k)}" for k in g1 if k in g2 and g1[k] - {""} - g2[k]]),
+             ("term verdwenen", sorted(x for x in t1 if x not in k2))]
+    for naam, a, b in (("twijfelwoord", tw1, tw2), ("voorwaardewoord", gr1, gr2)):
+        rijen.append((f"minder {naam}en", [f"{w} ({n} werd {b.get(w, 0)})" for w, n in a.items() if b.get(w, 0) < n]))
+    print(f"== {oud} vergeleken met {nieuw}")
+    for soort, items in rijen:
+        if items:
+            print(f"  {soort} ({len(items)}): " + "; ".join(items))
+    if not any(i for _, i in rijen):
+        print("  geen verschil in getallen, eenheden, termen of voorwaarden")
+    print("  Hint: verklaar elk punt of zet het terug. Het script ziet geen omgekeerde betekenis of verloren redenering.")
+
+
+def lees(f):
+    return sys.stdin.read() if f == "-" else open(f, encoding="utf-8", errors="replace").read()
+
+
+def self_test():
+    import contextlib, io, os, tempfile
+
+    def loop(fn, *a):
+        b = io.StringIO()
+        with contextlib.redirect_stdout(b):
+            fn(*a)
+        return b.getvalue()
+
+    lang = "Dit is een gewone zin over de sensor. " * 9
+    gevallen = [
+        ("bullets onder met", "a.typ", "$ F = B l I $\n\nmet:\n- $B$ --- veld [T]\n", "symbolen in bullets", True),
+        ("lopende met-zin", "a.typ", "$ F = B l I $\n\nmet $B$ het magnetisch veld [T] en $l$ de lengte [m].\n", "symbolen in bullets", False),
+        ("Fig. splitst niet", "a.md", "Zie Fig. 3 voor de brug.\n", "lange zin", False),
+        ("formule breekt prozablok", "a.typ", (lang + "\n\n$ a = b $\n\n") * 4, "lang prozablok", False),
+        ("prozablok zonder formule", "a.typ", (lang + "\n\n") * 4, "lang prozablok", True),
+        ("LaTeX-formule breekt prozablok", "a.tex", (lang + "\n\\[ a = b \\]\n") * 4, "lang prozablok", False),
+        ("figuur ver weg", "a.typ", "Zie @fig:x.\n" + lang * 3 + "\n#figure(rect())<fig:x>\n", "dichtste verwijzing", True),
+        ("figuur dichtbij", "a.typ", "Zie @fig:x.\n#figure(rect(" + lang * 3 + "))<fig:x>\n", "dichtste verwijzing", False),
+        ("te veel vet", "a.typ", "De *a* en *b* en *c* en *d* zijn vet.\n", "keer vet", True),
+        ("twijfelwoord is geen fout", "a.md", "De spanning kan meestal dalen.\n", "meldingen\n  ", False),
+        ("te veel symbolen", "a.md", "Hier hangen $a$, $b$, $c$, $d$ en $e$ samen.\n", "symbolen en termen", True),
+        ("legende telt niet als dichte zin", "a.md", "met $a$ de x, $b$ de y, $c$ de z, $d$ de v en $e$ de w.\n", "symbolen en termen", False),
+        ("prozablok vóór een formule", "a.typ", (lang + "\n\n") * 4 + "$ a = b $\n", "lang prozablok", True),
+        ("vet telt over bronregels", "a.typ", "De *a* en *b*\nen *c* en *d* zijn vet.\n", "keer vet", True),
+        ("figuur zonder verwijzing", "a.typ", "Tekst.\n#figure(rect())<fig:x>\n", "zonder verwijzing", True),
+        ("ongelabelde figuur slikt geen tekst", "a.typ", "Zie @fig:x.\n#figure(rect())\n" + lang * 3 + "\n#figure(rect())<fig:x>\n", "dichtste verwijzing", True),
+        ("trivial symbool in itemize", "a.tex", "met:\n\\begin{itemize}\n\\item $t$ : de tijd\n\\end{itemize}\n", "triviale met", True),
+        ("regelnummer na meerregelige formule", "a.typ", "Zie $a +\nb$ hier.\n\nDe motor — stopt.\n", "  4: em-dash", True),
+        ("gewone zin met met", "a.md", "Bereken met $B$, $l$, $I$, $r$ en $N$ het koppel.\n", "symbolen en termen", True),
+        ("em-dash", "a.md", "De motor — die draait — stopt.\n", "em-dash", True),
+    ]
+    fout = 0
+    for naam, f, tekst, zoek, moet in gevallen:
+        ok = (zoek in loop(check, f, tekst)) == moet
+        fout += not ok
+        print(("ok   " if ok else "FOUT ") + naam)
+    z = "De wervelstromen in het metaal onttrekken energie aan de kring zodat de amplitude daalt."
+    for naam, tekst, moet in (("herhaling tussen secties", f"# A\n{z}\n# B\n{z}\n", True), ("zelfde sectie is geen herhaling", f"# A\n{z}\n{z}\n", False)):
+        ok = ("lijkt op" in loop(herhaling, [("a.md", tekst)])) == moet
+        fout += not ok
+        print(("ok   " if ok else "FOUT ") + naam)
+    b1, b2, b3 = "met $B$ het magnetisch veld [T].\n", "met $S$ het oppervlak [m].\n", "met $S$ het schijnbaar vermogen [VA].\n"
+    for naam, teksten, zoek, moet in (
+        ("symbool twee keer verklaard", [("a.typ", b1 + "\nTekst.\n\n" + b1)], "al verklaard op regel 1", True),
+        ("symbool met twee betekenissen", [("a.typ", b2 + "\n" + b3)], "heet op regel 1", True),
+        ("twee betekenissen over bestanden", [("a.typ", b2), ("b.typ", b3)], "heet op a.typ:1", True),
+        ("zelfde uitleg in ander hoofdstuk mag", [("a.typ", b1), ("b.typ", b1)], "al verklaard", False),
+        ("formulekader mag herhalen", [("a.typ", b1 + "\n#frm([x], $ [0, 1[ $)[" + b1 + "]\n")], "al verklaard", False),
+        ("LaTeX-kader met witregels", [("a.tex", b1 + "\n\\frm{x}\n{a}\n{" + b1 + "}\n")], "al verklaard", False),
+    ):
+        ok = (zoek in loop(dubbel_symbool, teksten)) == moet
+        fout += not ok
+        print(("ok   " if ok else "FOUT ") + naam)
+    paren = [
+        ("weggelaten eenheid", "typ", "Meet 5 mV.", "Meet 5.", "eenheid gewijzigd (1)", True),
+        ("één van twee eenheden fout", "typ", "Van 5 V en 5 mV.", "Van 5 V en 5 V.", "eenheid gewijzigd (1)", True),
+        ("text-eenheid", "md", "Meet $5\\ \\text{mV}$.", "Meet 5 mV.", "geen verschil", True),
+        ("samengestelde SI-eenheid", "tex", "\\SI{10}{\\newton\\meter}", "10 N·m", "geen verschil", True),
+        ("macht telt mee", "typ", "Factor $10^5$.", "Factor $10^3$.", "getal verdwenen (1): 10^5", True),
+        ("minteken telt mee", "typ", "Bij -40 °C.", "Bij 40 °C.", "getal verdwenen (1): -40", True),
+        ("verloren getal", "typ", "Meet 5 mV bij 10 V.", "Meet bij 10 V.", "getal verdwenen (1): 5 mV", True),
+        ("gewijzigde eenheid", "typ", "Meet 5 mV.", "Meet 5 V.", "eenheid gewijzigd (1)", True),
+        ("komma is punt", "tex", "Meet 2,5 V.", "Meet \\SI{2.5}{\\volt}.", "geen verschil", True),
+        ("verloren twijfel", "md", "Dit is meestal zo.", "Dit is zo.", "meestal (1 werd 0)", True),
+        ("verloren voorwaarde", "md", "Enkel bij kleine rek.", "Bij kleine rek.", "enkel (1 werd 0)", True),
+        ("figuurbreedte telt niet", "typ", '#image("a1.png", width: 75%)', '#image("a2.png", width: 60%)', "geen verschil", True),
+    ]
+    with tempfile.TemporaryDirectory() as d:
+        for naam, ext, a, b, zoek, moet in paren:
+            pa, pb = os.path.join(d, "a." + ext), os.path.join(d, "b." + ext)
+            for pad, inhoud in ((pa, a), (pb, b)):
+                with open(pad, "w", encoding="utf-8") as h:
+                    h.write(inhoud)
+            uit = loop(compare, pa, pb)
+            ok = (zoek in uit) == moet
+            fout += not ok
+            print(("ok   " if ok else "FOUT ") + naam + ("" if ok else "\n" + uit))
+    print(f"{fout} fout" if fout else "alles in orde")
+    return fout
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args[:1] == ["--self-test"]:
+        sys.exit(bool(self_test()))
+    elif args[:1] == ["--compare"]:
+        if len(args) != 3:
+            sys.exit("gebruik: stijlcheck.py --compare <oud> <nieuw>")
+        compare(*args[1:])
+    else:
+        teksten = [("stdin.md" if f == "-" else f, lees(f)) for f in args or ["-"]]
+        for naam, tekst in teksten:
+            check(naam, tekst)
+        dubbel_symbool(teksten)
+        herhaling(teksten)
