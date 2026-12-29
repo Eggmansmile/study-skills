@@ -26,11 +26,28 @@ I used both Simple English and Humanizer to get more readable text out of AI, bu
 
 ![A pressure curve through a pump with three numbered arrows](assets/annotated-figure.png)
 
-This example is a self-drawn graph, annotated with `slideannot`. Course slides are not published here, because they belong to their authors. The arrows are placed by the model, which can miss: two of these three needed a second try.
+This example is a self-drawn graph, annotated with `slideannot`. The only course slides here are the test inputs in [`test/before-after`](test/before-after). They belong to their authors. The arrows are placed by the model, which can miss: two of these three needed a second try.
 
 ## With and without the skill
 
-The current versions (`writing-style` 0.8.0, `uni-exercises` 0.4.0) have not been tested this way yet. Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gemini Helium (medium) answered each prompt twice without a skill and twice with the text of `SKILL.md` above the prompt. Every call ran in an empty home and working directory, so no rules file, memory, user skills or course files were loaded (the built-in skills of the Antigravity CLI remain). A second Gemini Helium call judged each pair blind.
+### Old against new version (2026-12-29)
+
+Gemini Helium answered 8 questions without a skill, with the previous version and with the new one (`writing-style` 0.8.1, `uni-exercises` 0.4.1). Gemini Neon ranked them blind.
+
+![The same slide figures, pasted without a skill and annotated with the new version](test/before-after/annotated-or-not.png)
+
+| Pair | Writing (win / loss / split) | Exercises (win / loss / split) |
+|---|---|---|
+| New against previous version | 3 / 1 / 1 | 0 / 3 / 0 |
+| New version against no skill | 2 / 3 / 0 | 3 / 0 / 0 |
+
+- **Figures:** the new version annotated the slide figure in all 4 texts, the other two in 1 of 4. That took a fix after a first try, tested on the same questions.
+- **Where it loses:** texts without a skill were often more complete, so the judge preferred them 3 times out of 5. On exercises the previous version won all three.
+- One run per question, so read this as examples, not as proof. [All inputs, answers, figures and verdicts](test/before-after).
+
+### Earlier test (2026-12-27)
+
+Tested on 2026-12-27 with `writing-style` 0.6.25 and `uni-exercises` 0.3.25. Gemini Helium (medium) answered each prompt twice without a skill and twice with the text of `SKILL.md` above the prompt. Every call ran in an empty home and working directory, so no rules file, memory, user skills or course files were loaded (the built-in skills of the Antigravity CLI remain). A second Gemini Helium call judged each pair blind.
 
 | Skill | With skill wins | Without wins | Tie |
 |---|---|---|---|
