@@ -5,7 +5,7 @@ Laad dit bestand bij het opstellen, grondig herwerken of nakijken van een hoofds
 ## 1. Verzamelen
 Maak eerst een **bronnenlijst per hoofdstuk** in `PLAN.md`: loop elke rij van de tabel in `SKILL.md` sectie 1 af en noteer bestand en pagina of tijdstip, of *niet gevonden*. Lees ze vóór je schrijft.
 
-- **Transcripts zijn verplicht**: begin niet aan een hoofdstuk voor je het transcript van die les las, tenzij *niet gevonden* in de bronnenlijst staat. Ze zijn lang. Zoek de tijdstippen van het onderwerp en lees dat stuk volledig, niet enkel de zoekhit. Neem de redenering over, niet de spreektaal.
+- **Transcripts zijn verplicht**: begin niet aan een hoofdstuk voor je het transcript van die les las, tenzij *niet gevonden* in de bronnenlijst staat. Ze zijn lang. Zoek de tijdstippen van het onderwerp en lees dat stuk volledig, niet enkel de zoekhit. Lees door tot het volgende onderwerp begint, want een docent komt later vaak op hetzelfde terug met de praktijk (wat men vandaag gebruikt, wat te duur is). Neem de redenering over, niet de spreektaal.
 - **Examenvragen** sorteer je per hoofdstuk. Ze bepalen het rendement in stap 2, en elke gestelde vraag moet met de tekst te beantwoorden zijn.
 - **Andere samenvattingen** vergelijk je per begrip: legt een ervan het beter uit, gebruik dan die uitleg in eigen woorden.
 - **`Verwarring <Vak>.md`:** elk punt dat nog open staat, krijgt in het plan een betere uitleg.

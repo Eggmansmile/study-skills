@@ -149,6 +149,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-29 | 0.8.4: bij meerdere methodes zeggen welke praktisch is en waarom; transcript lezen tot het volgende onderwerp | vraag van Ruben (P): bij het thermokoppel ontbrak dat een ijsbad niet praktisch is. De docent zegt het enkele minuten na de eerste uitleg. Niet getest |
 | 2026-12-29 | 0.8.3: in een samenvatting keuzeredenen, voor- en nadelen en teststappen in een lijst, werking in proza; grootheden bij de eerste vermelding met hun symbool uit de bron, ook op de figuur | vraag van Ruben (P) bij de servo-accelerometer uit de test: drie tekstblokken zonder bullet en zonder $x_o$ of $x_M$. Geen studie die bullets met proza vergelijkt, zie de rij *Redenering in proza* |
 | 2026-12-29 | 0.8.2: volledigheidstest in de snelle check (sectie 8) | akkoord van Ruben (P). In de blinde test van 0.8.1 (T) verloor de skill 3 van de 5 schrijfvragen van geen skill, vooral door weggevallen formules en verbanden. De 10 % is een vuistregel |
 | 2026-12-29 | 0.8.1: een kale slidecrop is niet af; 1 tot 5 labels die zeggen wat er op die plek gebeurt, niet hoe het deel heet | vraag van Ruben (P). In de blinde test van 0.8.0 (T) stond er maar bij 1 van de 4 figuurvragen iets op de figuur, evenveel als zonder skill. Signalering: Schneider e.a. (2018), zie de rij over vet |
