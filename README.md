@@ -11,7 +11,7 @@ I used both Simple English and Humanizer to get more readable text out of AI, bu
 | Skill | What it does |
 |---|---|
 | `writing-style` | Writes and condenses Dutch or English study text |
-| `uni-exercises` | Hints first on exercises, full solution on request, explains slides |
+| `uni-exercises` | Hints first on exercises, full solution on request, explains slides. Loads only the file of the mode you use |
 | `studiecoach` | Quizzes you one question at a time and tracks a 0-5 level per topic |
 
 ```
@@ -22,28 +22,15 @@ I used both Simple English and Humanizer to get more readable text out of AI, bu
 
 ## Figures from your slides
 
-`uni-exercises` looks up the topic in your own slide PDF, cuts out the figure with [`tools/slidefig`](tools/slidefig) and, when it has to point at parts, marks them on the figure with [`tools/slideannot`](tools/slideannot). If the slides have no useful figure, it draws one. Copy both tools to a folder on your `PATH`. They need `poppler`, ImageMagick and `uv`.
+`uni-exercises` looks up the topic in your own slide PDF and cuts out the figure with [`tools/slidefig`](tools/slidefig). When it has to point at parts, it marks them on the figure with points, circles and arrows, using whatever tool fits. [`tools/slideannot`](tools/slideannot) is one you can use. If the slides have no useful figure, it draws one. Copy the tools to a folder on your `PATH`. They need `poppler`, ImageMagick and `uv`.
 
 ![A pressure curve through a pump with three numbered arrows](assets/annotated-figure.png)
 
-This example is a self-drawn graph, annotated with `slideannot`. The only course slides here are the test inputs in [`test/before-after`](test/before-after). They belong to their authors. The arrows are placed by the model, which can miss: two of these three needed a second try.
+This example is a self-drawn graph, annotated with `slideannot`. The arrows are placed by the model, which can miss: two of these three needed a second try.
 
-## With and without the skill
+## Tests
 
-Gemini Helium answered 8 questions without a skill, with the previous version (`writing-style` 0.7.1, `uni-exercises` 0.3.29) and with the new one (0.8.3 and 0.4.1). Gemini Neon ranked them blind (2026-12-29).
-
-![The same question answered with the previous and with the new version](test/before-after/old-and-new.png)
-
-| Pair | Writing (win / loss / split) | Exercises (win / loss / split) |
-|---|---|---|
-| New against previous version | 4 / 0 / 1 | 1 / 1 / 1 |
-| New version against no skill | 3 / 2 / 0 | 3 / 0 / 0 |
-
-- **Better:** the new version scored highest on correct, understandable and doing what was asked. It annotated the slide figure in all 4 texts, the other two in 1 of 4.
-- **Worse:** its labels sometimes cover part of the figure or point at the wrong spot, so its figures scored below those without a skill (6.2 against 7.1).
-- **Limits:** this is the fourth round on the same questions, with the skill improved in between and only the new answers made again. That flatters the new version. There is one answer per question, and it measures Gemini, not Claude.
-
-[All inputs, answers, figures and verdicts](test/before-after)
+Four short [behaviour tests](test/README.md) of `uni-exercises` passed on Gemini Helium. They check that the rules are followed, not that students learn more.
 
 ## Research (onderzoek)
 
@@ -103,7 +90,7 @@ Stars on 2026-12-27.
 | Active voice and simple tenses only | STE | ❌ | passive allowed when it connects better |
 | Add facts the model knows | humanizer | ❌ | on purpose: missing facts become `TODO` |
 | Do not open with a count | docwriter | ❌ | |
-| Evals for the skill itself | ste80-humanizer, SimpleEnglish, docwriter | ⚠️ | small with/without test on Gemini, see above |
+| Evals for the skill itself | ste80-humanizer, SimpleEnglish, docwriter | ⚠️ | a few behaviour tests on Gemini, see above |
 
 ### Tutor skills
 
