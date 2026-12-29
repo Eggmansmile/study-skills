@@ -26,6 +26,43 @@ Same date and model. For the figure cases Helium got six slide pages, picked a f
 
 Answers of the first table: [hint](answers/hint.md), [no attempt](answers/start.md), [what is slip](answers/watis.md), [solution](answers/oplos.md).
 
+## Before and after
+
+The same prompts and slide pages with the previous versions (`uni-exercises` 0.4.2, `writing-style` 0.8.11) and the current ones (0.4.4, 0.8.14). **There is no clear difference.** That fits the change: the skill was split per mode and the annotation wording changed, the teaching rules did not.
+
+### NPSH
+
+| Before | After |
+|---|---|
+| <img src="answers/before/img/npsh.png" width="420"> | <img src="answers/img/npsh.png" width="420"> |
+| [answer](answers/before/npsh.md) | [answer](answers/npsh.md) |
+
+Both mark the right spots. Before has text labels on the figure, after only numbers.
+
+### Operating point
+
+| Before | After |
+|---|---|
+| <img src="answers/before/img/werkingspunt.png" width="420"> | <img src="answers/img/werkingspunt.png" width="420"> |
+| [answer](answers/before/werkingspunt.md) | [answer](answers/werkingspunt.md) |
+
+Both correct. After has larger labels.
+
+### Rotating field
+
+| Before | After |
+|---|---|
+| <img src="answers/before/img/draaiveld.png" width="420"> | <img src="answers/img/draaiveld.png" width="420"> |
+| [answer](answers/before/draaiveld.md) | [answer](answers/draaiveld.md) |
+
+Before has the cleaner layout, but its rotation arrow points the wrong way (clockwise). After points the right way, with a covered mark and small labels.
+
+### Rewrite a note
+
+[Before](answers/before/write.md) and [after](answers/write.md) both keep every fact and condition and remove the filler.
+
+One run per case and per version, judged by Claude and not blind.
+
 The figures come from course slides and belong to their authors (the NPSH graph is from engineeringtoolbox.com). They are not covered by this repo's MIT license.
 
-**Limits:** one run per case, on Gemini and not on Claude, with the author's global instructions loaded. There is no comparison with an earlier version or with no skill.
+**Limits:** one run per case, on Gemini and not on Claude, with the author's global instructions loaded. There is no comparison with no skill.
