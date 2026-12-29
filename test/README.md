@@ -11,4 +11,21 @@ Four single-turn checks of `uni-exercises` 0.4.4, run on 2026-12-29 by Gemini He
 
 All four runs opened only `SKILL.md` and the reference file of their own mode.
 
-**Limits:** one run per case, on Gemini and not on Claude, with the author's global instructions loaded. Figures and annotations, `writing-style` and `studiecoach` were not tested. There is no comparison with an earlier version or with no skill.
+## Figures, writing and coach
+
+Same date and model. For the figure cases Helium got six slide pages, picked a figure and wrote a Pillow script for the marks. It had no shell, so it never saw its own result and had no second try.
+
+| Case | Checked | Result |
+|---|---|---|
+| [NPSH](answers/npsh.md) | short answer, marks on the figure | pass |
+| [Operating point](answers/werkingspunt.md) | causal chain, marks on the figure | pass; the number example is invented and labelled as such |
+| [Rotating field](answers/draaiveld.md) | derivation, marks on the figure | answer pass, figure weak: the curved arrow covers mark 1 and the labels are small. A missing font path was fixed by hand, otherwise ω and π did not render |
+| [Rewrite a note](answers/write.md) | facts and conditions kept, filler removed | pass |
+| [Coach, no material](answers/coach-start.md) | asks for material first | pass |
+| [Coach, wrong answer](answers/coach-wrong.md) | names the error, does not give the answer | pass, but the reason is thin |
+
+Answers of the first table: [hint](answers/hint.md), [no attempt](answers/start.md), [what is slip](answers/watis.md), [solution](answers/oplos.md).
+
+The figures come from course slides and belong to their authors (the NPSH graph is from engineeringtoolbox.com). They are not covered by this repo's MIT license.
+
+**Limits:** one run per case, on Gemini and not on Claude, with the author's global instructions loaded. There is no comparison with an earlier version or with no skill.

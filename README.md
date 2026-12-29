@@ -30,7 +30,11 @@ This example is a self-drawn graph, annotated with `slideannot`. The arrows are 
 
 ## Tests
 
-Four short [behaviour tests](test/README.md) of `uni-exercises` passed on Gemini Helium. They check that the rules are followed, not that students learn more.
+Short [behaviour tests](test/README.md) of all three skills, with answers and annotated figures, were run on Gemini Helium.
+
+![Operating point of a pump, marked by the model](test/answers/img/werkingspunt.png)
+
+ They check that the rules are followed, not that students learn more.
 
 ## Research (onderzoek)
 
