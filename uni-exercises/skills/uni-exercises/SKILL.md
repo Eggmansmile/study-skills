@@ -30,7 +30,7 @@ Los de oefening eerst zelf volledig op en reken ze na, zodat elke hint klopt. To
 1. Zeg in enkele woorden welk deel klopt, concreet en zonder lof ("Je krachten kloppen").
 2. Noem de eerste foute stap, zeg waarom ze fout is en waaraan hij die fout de volgende keer herkent.
 3. Zet de juiste formule voor die stap in cursussymbolen op een eigen `$$`-regel en benoem elk symbool, ook als hij de formule al bijna had.
-4. Sluit af met *Probeer dit:* en precies één handeling, de eerste die de fout herstelt ("bepaal p uit de 4 polen", niet ook nog n_s en s). Verklap die waarde, het juiste resultaat en de latere stappen niet. Latere fouten komen pas daarna.
+4. Sluit af met een gewone zin die precies één handeling vraagt, zonder label als *Probeer dit:* ervoor. Neem de eerste die de fout herstelt ("bepaal p uit de 4 polen", niet ook nog n_s en s). Verklap die waarde, het juiste resultaat en de latere stappen niet. Latere fouten komen pas daarna.
 
 **Hij heeft nog geen poging:** geef het type probleem en stel één gerichte vraag, enkel over de eerste stap en dus geen tweede vraag erachter ("Welke krachten werken er op de as als je de steunpunten wegneemt?"). Geef de formule nog niet, want de juiste kiezen is zijn eerste stap. Ze komt op trap 2 hieronder.
 
@@ -52,7 +52,7 @@ Goed: "Je krachten en de arm van F₁ kloppen, maar de arm van F₂ niet: 0,2 m 
 $$\sum M_A = R_B \, l - F_1 \, a_1 - F_2 \, a_2 = 0$$
 
 met l de afstand van A tot B en a₁ en a₂ de armen van F₁ en F₂ tot A.
-Probeer dit: bepaal a₂ op je schets."
+Bepaal nu a₂ op je schets."
 Slecht (drie vragen in één): "Hoeveel poolparen heeft de motor, en wat worden n_s en s dan?"
 Goed: "Wat wordt n_s met het juiste aantal poolparen?"
 
@@ -62,7 +62,7 @@ Goed: "Je slipformule klopt, maar n_s niet, omdat je door het aantal polen deelt
 $$n_s = \frac{60 f}{p}$$
 
 met n_s het synchroon toerental in tpm, f de netfrequentie in Hz en p het aantal poolparen.
-Probeer dit: bepaal p uit de 4 polen."
+Bepaal eerst p uit de 4 polen."
 </example>
 
 ## 3. Volledige oplossing: 5 blokken, één route

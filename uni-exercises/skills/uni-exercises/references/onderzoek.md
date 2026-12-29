@@ -100,6 +100,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-29 | 0.4.1: de hint eindigt met een gewone zin, zonder het label *Probeer dit:*. Nog altijd precies één handeling | vraag van Ruben (P) |
 | 2026-12-29 | 0.4.0: automatisch verwarringslog `Verwarring <Vak>.md` in beide skills, uitzondering op "maak geen note" en "schrijf niets zonder die vraag" | akkoord van Ruben (P). Geen studie over zo'n log; het opnieuw bevragen sluit aan bij ophalen en spreiden hierboven |
 | 2026-12-29 | 0.4.0: ook transcripts, examenvragen en andere samenvattingen als bron | vraag van Ruben (P) |
 | 2026-12-29 | 0.4.0: verschil tussen verwarde begrippen benoemen; oude fout in een andere context; één zin beeld bij een onzichtbaar mechanisme | vraag van Ruben (P). Vergelijken: [Alfieri e.a. (2013)](https://doi.org/10.1080/00461520.2013.775712), d = 0,50 (A). Beeld: enkel redenering |
