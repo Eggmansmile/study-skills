@@ -16,7 +16,10 @@ Een *inductive proximity sensor* werkt als een schommel die telkens een klein du
 
 De spoel van de LC-kring is aan één kant open en stuurt een hoogfrequent magnetisch veld naar buiten (@fig:L6-proximity). Komt er metaal in dat veld, dan ontstaan er *wervelstromen* (_eddy currents_) in het metaal. Die stromen warmen het metaal op, en die energie komt uit de LC-kring. Daardoor *daalt de amplitude* van de trilling, tot een amplitudedetector de uitgang omschakelt.
 
-De sensor geeft enkel *aan of uit* over enkele millimeters tot centimeters, omdat het verband met de afstand sterk niet-lineair is. In kunststof ontstaan geen wervelstromen. Voor niet-metalen kies je daarom een capacitieve sensor.
+*Wanneer kies je hem?*
+- Je hebt enkel *aan of uit* nodig, want het verband met de afstand is sterk niet-lineair.
+- Het voorwerp is van metaal. In kunststof ontstaan geen wervelstromen, dus kies je daar een capacitieve sensor.
+- Het voorwerp komt tot op enkele millimeters tot centimeters.
 ```
 *Op de figuur, met pijl gezet vóór ze in de tekst komt:* "HF-veld" bij de spoel, "wervelstromen nemen energie weg" in het metaal, "amplitude daalt" bij het signaal. Zonder die labels is het voorbeeld niet af.
 

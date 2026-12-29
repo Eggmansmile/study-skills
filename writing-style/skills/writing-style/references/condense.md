@@ -29,7 +29,7 @@ Laad dit bestand bij "herschrijf", "maak korter", "condenseer" of "verbeter mijn
   - *Te kort:* Bij hogere belasting daalt de klemspanning.
   - *Goed:* Bij hogere belasting stijgt de ankerstroom, waardoor de spanningsval $I_a R_a$ groeit en de klemspanning daalt.
 - **Twee passes bij moeilijke stof:** schrijf eerst de volledige redenering uit en schrap daarna pas. Pers in de tweede pass nooit twee oorzaak-gevolgstappen in één bijzin.
-- **Korter maken is niet in bullets hakken:** mechanismen en argumenten blijven proza. Drie of meer losse eigenschappen zonder eigen *omdat*/*dus* zet je wel in bullets.
+- **Korter maken is niet in bullets hakken:** mechanismen en argumenten blijven proza. Drie of meer losse eigenschappen zonder eigen *omdat*/*dus* zet je wel in bullets, net als keuzeredenen, voor- en nadelen en teststappen (`SKILL.md`, sectie 2).
 
 ## Toevoegen en afstemmen
 - **Vraagt Ruben enkel in te korten, voeg dan niets toe.**
