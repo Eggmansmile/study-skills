@@ -17,6 +17,7 @@ ANNOUNCE = (r"\b(?:dit|het volgende|elk) (?:hoofdstuk|deel|onderdeel) (?:toont|b
             r"|\bthis (?:chapter|section) (?:shows|discusses|covers|describes)|\bin this (?:chapter|section),? we\b")
 MAX_WORDS = 28       # richtwaarde, geen bewezen grens
 MAX_PARA_WORDS = 80  # richtwaarde voor scanbare alinea's
+MAX_VN_BULLET = 15  # woorden per bullet onder Voordelen/Nadelen
 MAX_PROSE_RUN = 200  # proza zonder formule, figuur of lijst
 BULLET_SHARE = 0.6
 ABBREV = r"(?i:(?<!\bbv)(?<!\bo\.a)(?<!\bfig)(?<!\bd\.w\.z)(?<!\be\.d)(?<!\bzgn)(?<!\bca)(?<!\bnr)(?<!\bdr)(?<!\bprof)(?<!\bresp)(?<!\bmax)(?<!\bmin)(?<!\bvgl))"
@@ -171,6 +172,7 @@ def check(name, raw):
     # in Markdown openen (, [ en { gewoon een zin, in .typ en .tex meestal code
     skip = r"[#|]" if ext in ("md", "txt") else r"[#\\|&(){}\[\]]"
     formule = formuleregels(raw, ext)
+    in_vn = False
     for i, line in enumerate(clean(raw, ext).split("\n"), 1):
         s = line.strip()
         if i in formule:
@@ -181,6 +183,14 @@ def check(name, raw):
         code = (not s or bool(re.match(skip, s)) or (ext == "typ" and bool(re.match(r"=+\s", s)))
                 or (ext == "typ" and bool(re.match(r"[\w-]+\s*[:(]", s)) and s.endswith((",", "(", ")"))))
         item = re.match(r"(?:[-+*•]|\d+\.|\\item)\s+", s)
+        kaal = re.sub(r"\\textbf\{|[*_{}#=]", "", s[item.end():] if item else s).strip()
+        vn = re.match(r"(?i)(?:voordeel|voordelen|nadeel|nadelen|advantages?|disadvantages?)\s*(?::|$)", kaal)
+        if item and vn and kaal[vn.end():].strip():
+            add(i, "voor-/nadelen als lopende tekst: eigen regel, dan één eigenschap per bullet", s)
+        elif item and in_vn and len(kaal.split()) > MAX_VN_BULLET:
+            add(i, f"lange bullet bij voor-/nadelen (> {MAX_VN_BULLET} woorden): enkel de eigenschap", s)
+        elif s and not item and not s.startswith("\\begin{itemize"):
+            in_vn = bool(vn)
         if "—" in s:
             add(i, "em-dash", s)
         if len(re.findall(r"→|\\rightarrow|->|⇒", s)) >= 2 and not s.startswith("|"):
@@ -471,6 +481,10 @@ def self_test():
         ("trivial symbool in itemize", "a.tex", "met:\n\\begin{itemize}\n\\item $t$ : de tijd\n\\end{itemize}\n", "triviale met", True),
         ("regelnummer na meerregelige formule", "a.typ", "Zie $a +\nb$ hier.\n\nDe motor — stopt.\n", "  4: em-dash", True),
         ("gewone zin met met", "a.md", "Bereken met $B$, $l$, $I$, $r$ en $N$ het koppel.\n", "symbolen en termen", True),
+        ("voordelen als lopende tekst", "a.typ", "- *Voordelen:* een groter bereik en makkelijk te testen.\n", "voor-/nadelen als", True),
+        ("korte voordelen", "a.typ", "*Voordelen:*\n- *Groot bereik:* 155 dB\n\n*Nadelen:*\n- *Prijs:* 1500 euro\n", "voor-/nadelen", False),
+        ("lange bullet bij nadelen", "a.tex", "\\textbf{Nadelen:}\n\\begin{itemize}\n\\item " + "woord " * 20 + "\n\\end{itemize}\n", "lange bullet bij voor-", True),
+        ("lange bullet elders", "a.md", "Voordelen:\n- *Klein:* 2 mm\n\nDe stappen:\n- " + "woord " * 20 + "\n", "lange bullet bij voor-", False),
         ("em-dash", "a.md", "De motor — die draait — stopt.\n", "em-dash", True),
     ]
     fout = 0

@@ -43,7 +43,7 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Redenering in proza | Geen studie gevonden die bullets rechtstreeks met proza vergelijkt. Gesteund door de bindwoordstudies | P |
 | Tabel voor vergelijkingen | [Brick e.a. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7137953/), N = 2305: d = 0,39 tegenover tekst | A; medische context |
 | Uitgewerkt voorbeeld bij nieuwe stof, later afbouwen | [Barbieri e.a. (2023, ERIC EJ1364058)](https://doi.org/10.1007/s10648-023-09745-1): g = 0,48 in 55 studies; [Kalyuga (2007)](https://doi.org/10.1007/s10648-007-9054-3) *expertise reversal* | A / O; wiskunde |
-| Optionele vette kern, `Voordelen:`/`Nadelen:`, lopende `met`-zin, max. 6 items, tijdlijn, oefeningformaat | geen bron | P |
+| Vette kern vooraan, `Voordelen:`/`Nadelen:`, lopende `met`-zin, max. 6 items, tijdlijn, oefeningformaat | geen bron | P |
 | Modelantwoord apart achteraan bij de examenvragen (sectie 3) | [Yang e.a. (2021)](https://gwern.net/doc/psychology/spaced-repetition/2021-yang.pdf), 222 studies in klassen: toetsen met corrigerende feedback g = 0,537 tegenover 0,374 zonder | R (de passages over feedback); quizzen in de les, geen samenvattingen. Adesope e.a. (2017) vonden geen verschil (0,63 tegenover 0,60, geciteerd in Yang) |
 | Labels op de figuur kort, overzichtelijk en niet herhaald in de tekst (sectie 5) | redenering: dubbele tekst en volle figuren vragen extra aandacht; zelfde regel als de merktekens in `uni-exercises` | P; het *split-attention*-hoofdstuk uit de audit is niet nagekeken |
 
@@ -149,6 +149,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-29 | 0.8.5: bullet = vette eigenschap, dubbelepunt, enkele woorden; voor- en nadelen elk op een eigen regel met één eigenschap per bullet; reden in de uitleg erboven; `stijlcheck.py` meldt lopende tekst in die lijsten; elk figuurlabel nakijken op de render | vraag van Ruben (P): de voor- en nadelen van de servo-accelerometer waren lopende tekst met een bolletje ervoor. Vervangt de bullet met een volledige zin uit 0.6.29. Niet getest op leerwinst |
 | 2026-12-29 | 0.8.4: bij meerdere methodes zeggen welke praktisch is en waarom; transcript lezen tot het volgende onderwerp | vraag van Ruben (P): bij het thermokoppel ontbrak dat een ijsbad niet praktisch is. De docent zegt het enkele minuten na de eerste uitleg. Niet getest |
 | 2026-12-29 | 0.8.3: in een samenvatting keuzeredenen, voor- en nadelen en teststappen in een lijst, werking in proza; grootheden bij de eerste vermelding met hun symbool uit de bron, ook op de figuur | vraag van Ruben (P) bij de servo-accelerometer uit de test: drie tekstblokken zonder bullet en zonder $x_o$ of $x_M$. Geen studie die bullets met proza vergelijkt, zie de rij *Redenering in proza* |
 | 2026-12-29 | 0.8.2: volledigheidstest in de snelle check (sectie 8) | akkoord van Ruben (P). In de blinde test van 0.8.1 (T) verloor de skill 3 van de 5 schrijfvragen van geen skill, vooral door weggevallen formules en verbanden. De 10 % is een vuistregel |
