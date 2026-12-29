@@ -19,6 +19,8 @@ Een fixpunt is een voorbeeld van een fout. Staat er "figuur bij hun deel plaatse
 | Sectie | Actie | Concrete reden en wat er verandert |
 |---|---|---|
 
+Schrijf in *Sectie* de kop letterlijk (`Bovenkop > Kop` als de titel twee keer voorkomt) of het `<label>`, want `triagecheck.py` zoekt erop.
+
 - **KEEP** (standaard): de uitleg klopt en is te volgen. Je verandert geen woord. Geef KEEP pas nadat je slides en transcript onderwerp per onderwerp naast de tekst legde en elke rekenoefening narekende (`SKILL.md` 3.7), want wat ontbreekt, zie je niet in de tekst zelf.
 - **TRIM:** de uitleg klopt, maar bevat herhaling, bijzaken of een tweede voorbeeld. Je schrapt volledige zinnen volgens `condense.md` en voegt niets toe.
 - **PATCH:** de opbouw is goed. Noem de punten (ontbrekende stap, figuur, notatie, fout) en raak enkel die aan.
@@ -50,7 +52,7 @@ Een vergelijkingstabel komt enkel in de tekst als 3 of meer types echt door elka
 1. **Eén hoofdstuk per pass**, nooit het hele document tegelijk. Bij workers krijgt elk hoofdstuk een eigen opdracht met zijn deel van `PLAN.md`, de bronnen, de paden van de opgehaalde figuren, `references/exemplars.md` en het verbod om zelf figuren te tekenen (`references/figures.md`, sectie 1).
 2. **Maak voor elk REWRITE-stuk eerst een feitenlijst** uit de oude tekst en de slides: feiten, getallen, voorwaarden, formules, figuren.
 3. **Een REWRITE-sectie schrijf je nieuw** vanuit plan, bronnen en feitenlijst, niet met kleine edits, want dan blijft de oude structuur staan. PATCH doe je met gerichte edits en KEEP laat je staan. Overschrijf nooit een heel bestand zolang er een KEEP- of PATCH-rij in staat. Workers krijgen de triage mee.
-4. **Controleer de diff** met `git diff --word-diff` (zonder git: tegen een kopie van vooraf). Draai elke wijziging in een KEEP-sectie, en elke wijziging buiten de punten van een PATCH-sectie, terug. Lees de diff van het eerste hoofdstuk van een worker volledig voor je de rest uitbesteedt, en toets elk voorstel van een worker aan de slides. Een fixpunt of notatiecorrectie die ook daar geldt, zet je eerst als PATCH in de triage.
+4. **Controleer de diff.** Draai `uv run python <skill-map>/scripts/triagecheck.py PLAN.md <oud> <nieuw>` (bestanden of mappen; oud is een kopie of `git show` van vooraf) en herstel elke `FOUT`. Het script controleert KEEP en TRIM. PATCH controleer je zelf met `git diff --word-diff`: draai elke wijziging buiten de punten van een PATCH-sectie terug. Lees de diff van het eerste hoofdstuk van een worker volledig voor je de rest uitbesteedt, en toets elk voorstel van een worker aan de slides. Een fixpunt of notatiecorrectie die ook daar geldt, zet je eerst als PATCH in de triage.
 5. **Vergelijk na elk hoofdstuk** met `stijlcheck.py --compare --budget <oud> <nieuw>` en verklaar wat verdween. Meldt het script `BUDGET OVERSCHREDEN`, schrap dan eerst herhaling in dat hoofdstuk voor je verdergaat, of meld waarom de groei nodig is. Draai het script daarna op alle hoofdstukken samen, voor herhaling en dubbele symbolen.
 6. **Aparte controleronde met altijd beide vragen:** wat staat in de bronnen en niet in de tekst, en wat kan weg? Enkel naar gaten zoeken maakt de tekst langer.
 7. **Vergelijk de hoofdstukken onderling:** zoek begrippen en grenswaarden die in meer dan één hoofdstuk staan (de duur van een spanningsdip) en leg de getallen naast elkaar. Lossen de slides een tegenspraak niet op, meld ze dan aan Ruben.
@@ -65,7 +67,7 @@ De laatste rij is het totaal. Steeg dat, zeg het dan in de eerste zin van je ver
 Sluit af met de fixlijst: per nummer *opgelost* (met plaats) of *open* (met reden).
 
 ## 4. Verse lezer
-Bedenk per hoofdstuk 2 of 3 examenvragen, die niet in de tekst komen. Geef enkel de tekst en de vragen aan een lichter model dat de tekst niet schreef (`agy-worker -e low`, anders `haiku`):
+Bedenk per hoofdstuk 2 of 3 examenvragen, die niet in de tekst komen. Geef enkel de tekst en de vragen aan een lichter model dat de tekst niet schreef (`agy-worker -e low`, anders `sonnet`):
 1. **Verander de vraag**, zodat voorkennis niet volstaat: een ander teken, een andere waarde, een anonieme naam ("sensor X") of een voorwaarde die net niet geldt.
 2. **Hij antwoordt enkel uit de tekst en citeert de gebruikte zin.** Geen zin om te citeren telt als niet beantwoord.
 3. **Hij noemt per sectie** waar hij een *waarom* mist, en minstens één zin die weg kan.
@@ -73,7 +75,7 @@ Bedenk per hoofdstuk 2 of 3 examenvragen, die niet in de tekst komen. Geef enkel
 Herstel daarna enkel de zinnen die faalden. Een hele sectie opnieuw schrijven brengt nieuwe fouten binnen. De lezer is een model en geen student: slagen bewijst niet dat de uitleg goed is, falen wijst wel een gat aan.
 
 ## 5. PDF-poort
-Compileer en laat `visual-critic` de gerenderde pagina's nakijken. Elk punt is `PASS` of `FAIL` met paginanummer:
+Compileer en laat `visual-critic` de gerenderde pagina's nakijken. Bij een herwerking geef je enkel de gewijzigde pagina's mee: `uv run python <skill-map>/scripts/paginadiff.py <oud.pdf> <nieuw.pdf>` noemt ze (kopieer de PDF vóór je hercompileert naar `/tmp` als `<oud.pdf>`, anders wordt ze overschreven). Elk punt is `PASS` of `FAIL` met paginanummer:
 - **Nabijheid:** staat elke figuur op dezelfde of de volgende pagina als haar uitleg, en niets gestapeld op het einde?
 - **Leesbaar:** zijn figuren, labels en indices scherp en groot genoeg op 100 %, zonder overlap? Is een figuur naast de tekst te klein, zet ze dan eronder.
 - **Formules:** kloppen indices, breuken en afgeleiden in de render ($omega$ is geen w, één punt of d/dt, duidelijk wat onder de breukstreep staat)?

@@ -6,6 +6,7 @@ Gebruik: stijlcheck.py <bestand> [...]            ('-' = stdin; meerdere bestand
              woorden oud en nieuw, verloren of nieuwe getallen, twijfelwoorden, voorwaarden, termen en samengeperste zinnen.
              Twee mappen mag ook (zelfde bestandsnamen). Met --budget is de exitcode 1 als het totaal steeg.
          stijlcheck.py --self-test
+         stijlcheck.py --quiet <bestand>...   (meldingen gegroepeerd per soort)
 Een melding is een hint, geen fout: de regels en hun bewijs staan in SKILL.md en references/onderzoek.md.
 """
 import contextlib
@@ -25,11 +26,12 @@ MAX_PARA_WORDS = 80  # richtwaarde voor scanbare alinea's
 MAX_VN_BULLET = 15  # woorden per bullet onder Voordelen/Nadelen
 MAX_PROSE_RUN = 200  # proza zonder formule, figuur of lijst
 BULLET_SHARE = 0.6
-ABBREV = r"(?i:(?<!\bbv)(?<!\bo\.a)(?<!\bfig)(?<!\bd\.w\.z)(?<!\be\.d)(?<!\bzgn)(?<!\bca)(?<!\bnr)(?<!\bdr)(?<!\bprof)(?<!\bresp)(?<!\bmax)(?<!\bmin)(?<!\bvgl))"
+ABBREV = r"(?i:(?<!\bbv\.)(?<!\bo\.a\.)(?<!\bfig\.)(?<!\bd\.w\.z\.)(?<!\be\.d\.)(?<!\bzgn\.)(?<!\bca\.)(?<!\bnr\.)(?<!\bdr\.)(?<!\bprof\.)(?<!\bresp\.)(?<!\bmax\.)(?<!\bmin\.)(?<!\bvgl\.))"
 TRIVIAL_SYMS = r"[tRVIFmvTPA]"
 MAX_BOLD = 3         # vetgedrukte stukken per alinea
 FIG_DISTANCE = 150   # woorden tekst tussen een figuur en haar dichtste verwijzing
 MAX_SYMBOLS = 4      # verschillende formules of vette termen in één zin
+MAX_REGELS = 8       # regelnummers per soort bij --quiet
 OVERLAP = 0.6        # deel van de woordgroepen dat twee zinnen uit andere secties delen
 MATH_ENV = r"equation|align|alignat|gather|multline"
 
@@ -90,7 +92,7 @@ def clean(t, ext):
     return re.sub(r"`[^`\n]*`", "x", t)
 
 
-def check(name, raw):
+def check(name, raw, kort=False):
     ext = name.rsplit(".", 1)[-1].lower()
     out, bullets, prose, words, prose_run, para = [], 0, 0, 0, 0, []
     add = lambda n, soort, s: out.append((n, soort, s.strip()[:90]))
@@ -220,8 +222,16 @@ def check(name, raw):
     if prose_run > MAX_PROSE_RUN:
         add(len(raw_lines), f"lang prozablok ({prose_run} woorden zonder formule/figuur/lijst)", "")
     print(f"== {name}: {words} woorden, {len(out)} meldingen")
-    for n, soort, s in sorted(out):
-        print(f"  {n}: {soort} | {s}")
+    if kort:
+        groepen = {}
+        for n, soort, s in sorted(out):
+            groepen.setdefault(re.sub(r"^\d+ | \(.*| \d+ woorden.*", "", soort), []).append((n, s))
+        for soort, g in groepen.items():
+            regels = ", ".join(str(n) for n, _ in g[:MAX_REGELS]) + (", …" if len(g) > MAX_REGELS else "")
+            print(f"  {soort} ({len(g)}): regels {regels} | {g[0][1][:60]}")
+    else:
+        for n, soort, s in sorted(out):
+            print(f"  {n}: {soort} | {s}")
     if bullets >= 8 and bullets / (bullets + prose) > BULLET_SHARE:
         print(f"  !: {bullets} lijstitems tegenover {prose} regels proza. Verklaart een item een ander, maak er dan proza van.")
     return words
@@ -633,6 +643,10 @@ def self_test():
                 ok = compare_alles(a, b, budget=True) == moet
             fout += not ok
             print(("ok   " if ok else "FOUT ") + naam)
+    uit = loop(check, "a.md", "Dit is cruciaal.\n\nDat is cruciaal.", True)
+    ok = "cruciaal' (2): regels 1, 3" in uit
+    fout += not ok
+    print(("ok   " if ok else "FOUT ") + "--quiet groepeert per soort" + ("" if ok else "\n" + uit))
     print(f"{fout} fout" if fout else "alles in orde")
     return fout
 
@@ -647,8 +661,10 @@ if __name__ == "__main__":
             sys.exit("gebruik: stijlcheck.py --compare [--budget] <oud> <nieuw>")
         sys.exit(compare_alles(*paden, budget="--budget" in args))
     else:
+        kort = "--quiet" in args
+        args = [a for a in args if a != "--quiet"]
         teksten = [("stdin.md" if f == "-" else f, lees(f)) for f in args or ["-"]]
         for naam, tekst in teksten:
-            check(naam, tekst)
+            check(naam, tekst, kort)
         dubbel_symbool(teksten)
         herhaling(teksten)
