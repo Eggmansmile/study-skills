@@ -27,13 +27,13 @@ Per hoofdstuk één rij of blok met:
 - **Woordenbudget:** een getal per hoofdstuk, met het totaal en de oude telling ernaast (`stijlcheck.py` telt). Bij een herwerking is het nieuwe totaal niet hoger dan het oude, maar een slecht uitgelegd stuk mag langer worden ten koste van stukken met laag rendement.
 - **Waar elk begrip eenmalig staat**, en welke schema's je bewust klein herhaalt.
 - **Notatielijst:** elk symbool met zijn betekenis en eenheid over het hele vak. Heeft de cursus één letter voor twee grootheden, noteer dan waar je dat in de tekst zegt.
-- **Verwarbare paren** en **figuren** (crop, annoteren of zelf tekenen).
+- **Verwarbare paren** en **figuren**: per figuur de pdf en de pagina, en het pad van het opgehaalde beeld. Haal ze op met `pdfimages` terwijl je het plan maakt (`references/figures.md`, sectie 1). "Zelf tekenen" mag er enkel staan met de bekeken pagina's en de reden erbij.
 - **Fixpunten** die in dit hoofdstuk vallen, met hun nummer.
 
 Een vergelijkingstabel komt enkel in de tekst als 3 of meer types echt door elkaar gehaald worden, nooit als vaste regel per hoofdstuk. Vroeg Ruben al om de herwerking, ga dan na het plan meteen door.
 
 ## 3. Herbouwen, niet oplappen
-1. **Eén hoofdstuk per pass**, nooit het hele document tegelijk. Bij workers krijgt elk hoofdstuk een eigen opdracht met zijn deel van `PLAN.md`, de bronnen en `references/exemplars.md`.
+1. **Eén hoofdstuk per pass**, nooit het hele document tegelijk. Bij workers krijgt elk hoofdstuk een eigen opdracht met zijn deel van `PLAN.md`, de bronnen, de paden van de opgehaalde figuren, `references/exemplars.md` en het verbod om zelf figuren te tekenen (`references/figures.md`, sectie 1).
 2. **Maak eerst een feitenlijst** uit de oude tekst en de slides: feiten, getallen, voorwaarden, formules, figuren.
 3. **Schrijf het hoofdstuk nieuw** vanuit plan, bronnen en feitenlijst. Werk niet met kleine edits in de oude tekst, want dan blijft de oude structuur staan. Enkel alinea's die al goed zijn, neem je over.
 4. **Vergelijk** met `stijlcheck.py --compare <oud> <nieuw>` en verklaar wat verdween. Draai het script daarna op alle hoofdstukken samen, voor herhaling en dubbele symbolen.
@@ -58,6 +58,7 @@ Compileer en laat `visual-critic` de gerenderde pagina's nakijken. Elk punt is `
 - **Nabijheid:** staat elke figuur op dezelfde of de volgende pagina als haar uitleg, en niets gestapeld op het einde?
 - **Leesbaar:** zijn figuren, labels en indices scherp en groot genoeg op 100 %, zonder overlap? Is een figuur naast de tekst te klein, zet ze dan eronder.
 - **Formules:** kloppen indices, breuken en afgeleiden in de render ($omega$ is geen w, één punt of d/dt, duidelijk wat onder de breukstreep staat)?
+- **Herkomst:** komt elke figuur uit een bron, en heeft elke zelfgetekende een geldige reden in het plan?
 - **Geannoteerd:** staan de delen, grenzen en zones waar de tekst over gaat op de figuur, en verdween er geen label tegenover de oude versie?
 - **Geen tekstmuur:** heeft elke pagina een formule, figuur, lijst of duidelijke kop?
 - **Breuken:** geen wees-koppen, halflege pagina's, gesplitste tabellen of formules los van hun `met`-zin.

@@ -78,7 +78,7 @@ Lopende tekst is de standaard voor redeneringen, mechanismen en definities die o
 - **Formulekader (`frm`):** daar noemt de `met`-zin wél elk symbool, omdat dezelfde tekst in het losse formularium komt.
 - **Voorwaarden zijn geen legende.** Wanneer een formule geldt of wat je ermee kiest, staat in een gewone zin naast de formule, niet verstopt in de `met`-zin.
 - Formules staan vrij en worden niet in woorden herhaald. Noem een symbool in proza met zijn naam ("de ankerweerstand $R_a$"). Zeg bij meerdere formules voor dezelfde grootheid in één bijzin wanneer je welke kiest, volgens de bron.
-- **Figuren:** elke figuur staat bij haar eigen alinea, vóór de uitleg van de werking, en een kale crop uit een slide is niet af. Lees `references/figures.md` vóór je er een plaatst, annoteert of tekent.
+- **Figuren:** elke figuur staat bij haar eigen alinea, vóór de uitleg van de werking, en een kale crop uit een slide is niet af. Haal ze met `pdfimages` uit de slide-PDF en annoteer ze; zelf tekenen mag enkel als geen bron ze bruikbaar heeft. Lees `references/figures.md` vóór je er een plaatst, annoteert of tekent.
 - Koppen noemen inhoud of vraag (*Waarom de flux daalt*).
 - **Vet:** het kernbegrip van de alinea en de voorwaarde of grenswaarde die op het examen telt (**nominale waarde**, **continu te werken**, **below 100 A**), samen hoogstens 3 per alinea en nooit een hele zin. Kaders blijven zeldzaam, zodat ze blijven opvallen.
 

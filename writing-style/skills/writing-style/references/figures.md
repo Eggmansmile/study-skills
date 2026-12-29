@@ -3,7 +3,17 @@
 Laad dit bestand vóór je een figuur kiest, plaatst, annoteert of laat tekenen.
 
 ## 1. Kiezen
-- **Keuze van de figuur:** een scherpe crop uit de slides, zonder pen- of markeerstrepen (`slidefig`, labels met `slideannot`) gaat voor, dan de oefenzittingen. Is die onleesbaar, fout of legt ze het punt niet uit, teken ze dan zelf met `figures-and-plots`. Een verband dat je in één blik ziet (een trapje van 1 LSB, een resonantiepiek) krijgt een klein grafiekje bij de formule. Op de pagina moet elk label leesbaar zijn zonder te zoomen.
+- **Haal de figuur uit de slides, teken ze niet na.** Dat geldt ook bij herschrijven. Volgorde: de figuur die al in de tekst staat (als ze scherp en juist is), de slides, de oefenzittingen, een andere samenvatting van het vak, en pas dan zelf tekenen.
+- **Ophalen gaat met `pdfimages`**, want dat geeft het originele beeld. Zoek de pagina met `pdftotext`; het paginanummer van de pdf wijkt soms af van het slidenummer.
+  ```bash
+  pdfimages -list -f N -l N slides.pdf            # welke beelden staan op pagina N?
+  pdfimages -png -f N -l N slides.pdf <tmp>/pN    # originelen, nooit een screenshot
+  ```
+  Bekijk de beelden, kies het juiste en kopieer het met een duidelijke naam naar de figurenmap van het document. Is de achtergrond zwart of verdwenen (een `smask` in de lijst), gebruik dan `slidefig -i <pdf> N`. Staat de figuur niet in de lijst, dan is ze vectorwerk: render de pagina met `pdftoppm -r 300 -png` en snijd ze bij. Neem een versie zonder pen- of markeerstrepen.
+- **Zelf tekenen mag enkel** als geen enkele bron de figuur heeft, als ze fout is of als haar labels ook in het origineel onleesbaar zijn. Gebruik dan `figures-and-plots` en noteer per figuur welke pagina's je bekeek en waarom geen ervan volstaat. Legt een slidefiguur het punt niet volledig uit, annoteer ze dan (sectie 3) in plaats van ze te vervangen. Andere kleuren, een nettere stijl of een ander lettertype is geen reden.
+- **Klein grafiekje erbij:** een verband dat je in één blik ziet (een trapje van 1 LSB, een resonantiepiek) en dat in geen bron getekend staat, mag je bij de formule tekenen.
+- **Bij agents en workers** haalt de hoofdsessie de figuren op vóór ze de opdracht geeft, want een worker zonder shell kan `pdfimages` niet draaien en tekent ze dan zelf. Zet in de opdracht per figuur het pad en de slidepagina, plus: "Teken geen eigen figuren. Ontbreekt er een, schrijf dan `TODO figuur: <wat>, slide <N>`." De hoofdsessie vult die TODO's daarna in.
+- Op de pagina moet elk label leesbaar zijn zonder te zoomen.
 
 ## 2. Plaatsen
 - **Figuur eerst, dan tekst.** Zet elke figuur bij haar eigen alinea of bullet, nooit gestapeld onderaan een sectie. De tekst zegt wat het beeld niet zelf toont en hoe het werkt. Een figuur zonder uitleg van de werking mag er niet in.
