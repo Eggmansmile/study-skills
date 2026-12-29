@@ -149,6 +149,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-29 | 0.8.1: een kale slidecrop is niet af; 1 tot 5 labels die zeggen wat er op die plek gebeurt, niet hoe het deel heet | vraag van Ruben (P). In de blinde test van 0.8.0 (T) stond er maar bij 1 van de 4 figuurvragen iets op de figuur, evenveel als zonder skill. Signalering: Schneider e.a. (2018), zie de rij over vet |
 | 2026-12-29 | 0.8.0: figuur naast of onder de tekst volgens leesbaarheid; transcript verplicht vóór elk hoofdstuk; begrippen vóór de formule en symbolen in de `met`-zin (tegenspraak weg); koppelafleiding in `exemplars.md` gebruikt de flux per pool $B \pi r l$ | vraag van Ruben (P); nalezing door Gemini Neon, elk punt zelf nagekeken |
 | 2026-12-29 | 0.8.0: `stijlcheck.py` meldt te dichte zinnen, herhaling en symbolen met twee betekenissen over hoofdstukken heen, figuren zonder verwijzing en weggevallen eenheden | fixlijsten van Ruben (T); hints, geen fouten |
 | 2026-12-29 | 0.8.0: symbolen in één lopende `met`-zin direct onder de formule, nooit in bullets; volledig in `frm`; tekst onder `frm` in beide templates op gewone grootte en in zwart | vraag van Ruben (P): bullets nemen te veel plaats in, kleine grijze tekst verborg examenstof. Vervangt de verticale `met:`-lijst |

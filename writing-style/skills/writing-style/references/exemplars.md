@@ -18,7 +18,7 @@ De spoel van de LC-kring is aan één kant open en stuurt een hoogfrequent magne
 
 De sensor geeft enkel *aan of uit* over enkele millimeters tot centimeters, omdat het verband met de afstand sterk niet-lineair is. In kunststof ontstaan geen wervelstromen. Voor niet-metalen kies je daarom een capacitieve sensor.
 ```
-*Op de figuur:* "HF-veld" bij de spoel, "wervelstromen" in het metaal, "amplitude daalt" bij het signaal.
+*Op de figuur, met pijl gezet vóór ze in de tekst komt:* "HF-veld" bij de spoel, "wervelstromen nemen energie weg" in het metaal, "amplitude daalt" bij het signaal. Zonder die labels is het voorbeeld niet af.
 
 ## 2. Verwarbare begrippen (Typst)
 Het getallenvoorbeeld komt vóór de definitie, en elk nieuw begrip wordt eerst ingevoerd.
