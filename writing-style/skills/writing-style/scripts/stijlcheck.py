@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Meldt stijlproblemen in studietekst (.md, .typ, .tex, .txt) en telt de prozawoorden. Wijzigt niets, exit altijd 0 (behalve --self-test).
+"""Meldt stijlproblemen in studietekst (.md, .typ, .tex, .txt) en telt de prozawoorden. Wijzigt niets, exit altijd 0 (behalve --self-test en --budget).
 
 Gebruik: stijlcheck.py <bestand> [...]            ('-' = stdin; meerdere bestanden: ook herhaling ertussen)
-         stijlcheck.py --compare <oud> <nieuw>   verloren of nieuwe getallen, twijfelwoorden, voorwaarden en termen
+         stijlcheck.py --compare [--budget] <oud> <nieuw>
+             woorden oud en nieuw, verloren of nieuwe getallen, twijfelwoorden, voorwaarden, termen en samengeperste zinnen.
+             Twee mappen mag ook (zelfde bestandsnamen). Met --budget is de exitcode 1 als het totaal steeg.
          stijlcheck.py --self-test
 Een melding is een hint, geen fout: de regels en hun bewijs staan in SKILL.md en references/onderzoek.md.
 """
+import contextlib
+import io
+import os
 import re
 import sys
 
@@ -219,6 +224,7 @@ def check(name, raw):
         print(f"  {n}: {soort} | {s}")
     if bullets >= 8 and bullets / (bullets + prose) > BULLET_SHARE:
         print(f"  !: {bullets} lijstitems tegenover {prose} regels proza. Verklaart een item een ander, maak er dan proza van.")
+    return words
 
 
 def formuleregels(raw, ext):
@@ -266,7 +272,13 @@ def figuren(raw, ext, add):
             add(raw.count("\n", 0, m.start()) + 1, f"figuur {n} woorden van haar dichtste verwijzing", m[1])
 
 
+def zonder_code(raw, ext):
+    """Typst zonder commentaar en #let- of tekencode: daar is * een maalteken."""
+    return drop_calls(re.sub(r"(?m)(?<!:)//.*$", "", raw)) if ext == "typ" else raw
+
+
 def vet(raw, ext, add):
+    raw = zonder_code(raw, ext)
     pat = {"typ": r"(?<![\w*\\])\*[^*\n]+\*(?![\w*])", "tex": r"\\textbf\{"}.get(ext, r"\*\*[^*\n]+\*\*")
     raw = re.sub(r"(?m)^\s*```[\s\S]*?^\s*```", lambda m: "\n" * m.group().count("\n"), raw)
     alinea = []
@@ -301,7 +313,7 @@ def zonder_kader(raw):
 def dichtheid(raw, ext, add):
     """Te veel verschillende symbolen en vette termen in één zin (een legende telt niet)."""
     vetpat = {"typ": r"(?<![\w*\\])\*([^*\n]+)\*(?![\w*])", "tex": r"\\textbf\{([^{}]*)\}"}.get(ext, r"\*\*([^*\n]+)\*\*")
-    for i, line in enumerate(zonder_kader(raw).split("\n"), 1):
+    for i, line in enumerate(zonder_kader(zonder_code(raw, ext)).split("\n"), 1):
         s = line.strip()
         if not s or re.match(r"(?i)[-+*|#%\[(&=]\s|[#|%&\[(]|//|\\(?!textbf|emph)|(?:met|where|waarin)\b|table\.", s) or (ext == "tex" and re.search(r"(?<!\\)&", s)):
             continue
@@ -416,8 +428,10 @@ def feiten(name, raw):
     t = re.sub(r"\"[^\"\n]*\.(?:png|jpe?g|svg|gif|pdf|typ)\"", "", t)
     t = re.sub(r"\b(?:width|height|inset|gutter|columns|size|spacing|dx|dy|pad)\s*:\s*[\d.]+(?:%|pt|cm|mm|em|fr)?|\b[\d.]+(?:pt|em|fr)\b", "", t)
     vast = {"typ": r"(?<![\w*\\])\*([^*\n]+)\*|(?<!\w)_([^_\n$]+)_(?!\w)", "tex": r"\\(?:textbf|textit|emph)\{([^{}]*)\}"}.get(ext, r"\*\*([^*\n]+)\*\*|(?<![\w*])[*_]([^*_\n]+)[*_](?!\w)")
-    kaal = re.sub(r"[*_$\\{}\"]|---", " ", t).lower()
-    termen = {" ".join(re.sub(r"[*_:.,]", " ", next(g for g in m.groups() if g is not None)).lower().split()) for m in re.finditer(vast, t)}
+    # term en tekst op dezelfde manier schoonmaken, anders lijkt een term met een formule erin verdwenen
+    schoon = lambda x: " ".join(re.sub(r"[*_$\\{}\":.,]|---", " ", x).lower().split())
+    kaal = schoon(t)
+    termen = {schoon(next(g for g in m.groups() if g is not None)) for m in re.finditer(vast, t)}
     t = re.sub(r"(?<=\d)\{,\}(?=\d)", ",", t)
     t = re.sub(r"(?<=\d)\s*\^\s*[({]?\s*([-−]?\d+)\s*[)}]?", r"^\1", t)
     t = re.sub(r"[\"$~\\{}]|(?<=\\)(?:text|mathrm|si|unit)\b", " ", t).replace("−", "-")
@@ -426,7 +440,7 @@ def feiten(name, raw):
     for m in re.finditer(rf"(?<![\w.,^])((?:(?<![^\s=(\[])-)?\d+(?:[.,]\d+)?(?:\^-?\d+)?)(?:\s*({UNIT}))?", t):
         getallen.setdefault(m[1].replace(",", "."), set()).add(re.sub(r"[ ·]", "", m[2] or ""))
     tel = lambda pat: {w: n for w in pat.split("|") if (n := len(re.findall(rf"\b{w}\b", kaal)))}
-    return getallen, {x for x in termen if 2 < len(x) < 40}, tel(TWIJFEL), tel(GRENS), " ".join(kaal.split())
+    return getallen, {x for x in termen if 2 < len(x) < 40}, tel(TWIJFEL), tel(GRENS), kaal
 
 
 def compare(oud, nieuw):
@@ -438,13 +452,83 @@ def compare(oud, nieuw):
              ("term verdwenen", sorted(x for x in t1 if x not in k2))]
     for naam, a, b in (("twijfelwoord", tw1, tw2), ("voorwaardewoord", gr1, gr2)):
         rijen.append((f"minder {naam}en", [f"{w} ({n} werd {b.get(w, 0)})" for w, n in a.items() if b.get(w, 0) < n]))
+    w1, w2 = tel_woorden(oud), tel_woorden(nieuw)
     print(f"== {oud} vergeleken met {nieuw}")
+    print(f"  woorden: {verschil(w1, w2)}")
+    if oud.rsplit(".", 1)[-1].lower() != nieuw.rsplit(".", 1)[-1].lower():
+        print("  LET OP: andere extensie, dus de opmaakcode wordt maar aan één kant opgeruimd. Geef beide dezelfde extensie.")
     for soort, items in rijen:
         if items:
             print(f"  {soort} ({len(items)}): " + "; ".join(items))
     if not any(i for _, i in rijen):
         print("  geen verschil in getallen, eenheden, termen of voorwaarden")
+    if pers := samengeperst(oud, nieuw):
+        print(f"  samengeperst? ({len(pers)}, hint: staan bindwoord, werkwoord en naam bij het symbool er nog?)")
+        for x, y in pers:
+            print(f"    was: {x[:150]}\n    nu:  {y[:150]}")
     print("  Hint: verklaar elk punt of zet het terug. Het script ziet geen omgekeerde betekenis of verloren redenering.")
+    return w1, w2
+
+
+def tel_woorden(f):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return check(f, lees(f))
+
+
+def verschil(a, b):
+    return f"{a} werd {b}" + (f" ({100 * (b - a) / a:+.1f} %)" if a else "")
+
+
+def zinnen_van(f):
+    uit = []
+    for line in clean(lees(f), f.rsplit(".", 1)[-1].lower()).split("\n"):
+        s = re.sub(r"^(?:[-+*•]|\d+\.|\\item)\s+", "", line.strip())
+        if s and not re.match(r"[#|\\&%=]", s):
+            uit += re.split(rf"{ABBREV}(?<=[.!?])\s+", s)
+    return uit
+
+
+def samengeperst(oud, nieuw):
+    """Nieuwe zinnen die bijna enkel woorden uit één oude, duidelijk langere zin bevatten."""
+    woorden = lambda z: [w for w in re.findall(r"\w+", z.lower()) if w != "x"]  # x = formule
+    a, b = zinnen_van(oud), zinnen_van(nieuw)
+    vast_oud, vast_nieuw = set(a), set(b)
+    weg = [(z, woorden(z)) for z in a if z not in vast_nieuw]
+    uit = []
+    for z in b:
+        w = woorden(z)
+        if z in vast_oud or len(w) < 4 or re.match(r"(?i)(?:met|where)\b", z) and " x " in z:
+            continue
+        best = max(((len(set(w) & set(v)) / len(set(w)), y) for y, v in weg if len(w) <= 0.75 * len(v)), default=(0, ""))
+        if best[0] >= 0.75:
+            uit.append((best[1], z))
+    return uit
+
+
+def compare_alles(oud, nieuw, budget=False):
+    """Twee bestanden of twee mappen. Geeft de exitcode."""
+    if os.path.isdir(oud) != os.path.isdir(nieuw):
+        sys.exit("geef twee bestanden of twee mappen")
+    if not os.path.isdir(oud):
+        a, b = compare(oud, nieuw)
+    else:
+        lijst = lambda d: {x for x in os.listdir(d) if x.endswith((".typ", ".tex", ".md"))}
+        namen, tellen = sorted(lijst(oud) | lijst(nieuw)), []
+        for n in namen:
+            p, q = os.path.join(oud, n), os.path.join(nieuw, n)
+            if os.path.exists(p) and os.path.exists(q):
+                tellen.append(compare(p, q))
+            else:
+                tellen.append((tel_woorden(p) if os.path.exists(p) else 0, tel_woorden(q) if os.path.exists(q) else 0))
+        print("== woorden per bestand")
+        for n, (x, y) in zip(namen, tellen):
+            print(f"  {n}: {verschil(x, y)}")
+        a, b = (sum(x[k] for x in tellen) for k in (0, 1))
+        print(f"  TOTAAL: {verschil(a, b)}")
+    if budget and b > a:
+        print(f"BUDGET OVERSCHREDEN: {b - a} woorden meer dan de oude tekst")
+        return 1
+    return 0
 
 
 def lees(f):
@@ -452,7 +536,7 @@ def lees(f):
 
 
 def self_test():
-    import contextlib, io, os, tempfile
+    import tempfile
 
     def loop(fn, *a):
         b = io.StringIO()
@@ -486,6 +570,7 @@ def self_test():
         ("lange bullet bij nadelen", "a.tex", "\\textbf{Nadelen:}\n\\begin{itemize}\n\\item " + "woord " * 20 + "\n\\end{itemize}\n", "lange bullet bij voor-", True),
         ("lange bullet elders", "a.md", "Voordelen:\n- *Klein:* 2 mm\n\nDe stappen:\n- " + "woord " * 20 + "\n", "lange bullet bij voor-", False),
         ("em-dash", "a.md", "De motor — die draait — stopt.\n", "em-dash", True),
+        ("maalteken in #let is geen vet", "a.typ", "#let f(a) = {\n  let b = 2*a*3 + 4*a*5 + 6*a*7 + 8*a*9\n  b\n}\nTekst.\n", "keer vet", False),
     ]
     fout = 0
     for naam, f, tekst, zoek, moet in gevallen:
@@ -521,6 +606,10 @@ def self_test():
         ("komma is punt", "tex", "Meet 2,5 V.", "Meet \\SI{2.5}{\\volt}.", "geen verschil", True),
         ("verloren twijfel", "md", "Dit is meestal zo.", "Dit is zo.", "meestal (1 werd 0)", True),
         ("verloren voorwaarde", "md", "Enkel bij kleine rek.", "Bij kleine rek.", "enkel (1 werd 0)", True),
+        ("vette term met formule", "typ", '*$R_"gc"$ in een brugarm:* goed.', '*$R_"gc"$ in een brugarm:* goed.', "geen verschil", True),
+        ("woordentelling", "md", "Een twee drie vier.", "Een twee.", "woorden: 4 werd 2 (-50.0 %)", True),
+        ("samengeperste zin", "md", "Door het kleine oppervlak is de lekstroom laag en de elektrische isolatie hoog.", "De lekstroom laag en isolatie hoog.", "samengeperst?", True),
+        ("geschrapte zin is niet samengeperst", "md", "De motor draait snel door het veld. De lekstroom is hier laag.", "De lekstroom is hier laag.", "samengeperst?", False),
         ("figuurbreedte telt niet", "typ", '#image("a1.png", width: 75%)', '#image("a2.png", width: 60%)', "geen verschil", True),
     ]
     with tempfile.TemporaryDirectory() as d:
@@ -533,6 +622,17 @@ def self_test():
             ok = (zoek in uit) == moet
             fout += not ok
             print(("ok   " if ok else "FOUT ") + naam + ("" if ok else "\n" + uit))
+    with tempfile.TemporaryDirectory() as d:
+        for m, inhoud in (("oud", "Een twee drie."), ("nieuw", "Een twee drie vier.")):
+            os.mkdir(os.path.join(d, m))
+            with open(os.path.join(d, m, "a.md"), "w", encoding="utf-8") as h:
+                h.write(inhoud)
+        o, n = os.path.join(d, "oud"), os.path.join(d, "nieuw")
+        for naam, a, b, moet in (("budget faalt bij groei", o, n, 1), ("budget slaagt bij krimp", n, o, 0)):
+            with contextlib.redirect_stdout(io.StringIO()):
+                ok = compare_alles(a, b, budget=True) == moet
+            fout += not ok
+            print(("ok   " if ok else "FOUT ") + naam)
     print(f"{fout} fout" if fout else "alles in orde")
     return fout
 
@@ -542,9 +642,10 @@ if __name__ == "__main__":
     if args[:1] == ["--self-test"]:
         sys.exit(bool(self_test()))
     elif args[:1] == ["--compare"]:
-        if len(args) != 3:
-            sys.exit("gebruik: stijlcheck.py --compare <oud> <nieuw>")
-        compare(*args[1:])
+        paden = [x for x in args[1:] if x != "--budget"]
+        if len(paden) != 2:
+            sys.exit("gebruik: stijlcheck.py --compare [--budget] <oud> <nieuw>")
+        sys.exit(compare_alles(*paden, budget="--budget" in args))
     else:
         teksten = [("stdin.md" if f == "-" else f, lees(f)) for f in args or ["-"]]
         for naam, tekst in teksten:

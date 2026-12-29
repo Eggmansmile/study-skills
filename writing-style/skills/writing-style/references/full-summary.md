@@ -5,7 +5,7 @@ Laad dit bestand bij het opstellen, grondig herwerken of nakijken van een hoofds
 ## 1. Verzamelen
 Maak eerst een **bronnenlijst per hoofdstuk** in `PLAN.md`: loop elke rij van de tabel in `SKILL.md` sectie 1 af en noteer bestand en pagina of tijdstip, of *niet gevonden*. Lees ze vóór je schrijft.
 
-- **Transcripts zijn verplicht**: begin niet aan een hoofdstuk voor je het transcript van die les las, tenzij *niet gevonden* in de bronnenlijst staat. Ze zijn lang. Zoek de tijdstippen van het onderwerp en lees dat stuk volledig, niet enkel de zoekhit. Lees door tot het volgende onderwerp begint, want een docent komt later vaak op hetzelfde terug met de praktijk (wat men vandaag gebruikt, wat te duur is). Neem de redenering over, niet de spreektaal.
+- **Transcripts zijn verplicht**: begin niet aan een hoofdstuk voor je het transcript van die les las, tenzij *niet gevonden* in de bronnenlijst staat. Ze zijn lang. Zoek de tijdstippen van het onderwerp en lees dat stuk volledig, niet enkel de zoekhit. Lees door tot het volgende onderwerp begint, want een docent komt later vaak op hetzelfde terug met de praktijk (wat men vandaag gebruikt, wat te duur is). Neem de redenering over, niet de spreektaal. Noteer ook hoe de docent het onderwerp inleidt en wat hij aanduidt als belangrijk, examenstof of niet te kennen, telkens met een letterlijk citaat. Meld per hoofdstuk of er een transcript was.
 - **Examenvragen** sorteer je per hoofdstuk. Ze bepalen het rendement in stap 2, en elke gestelde vraag moet met de tekst te beantwoorden zijn.
 - **Andere samenvattingen** vergelijk je per begrip: legt een ervan het beter uit, gebruik dan die uitleg in eigen woorden.
 - **`Verwarring <Vak>.md`:** elk open punt krijgt in het plan een betere uitleg. Staat er iets bij *Wat hielp*, ook bij een opgelost punt, vertrek dan van die uitleg.
@@ -14,6 +14,18 @@ Maak eerst een **bronnenlijst per hoofdstuk** in `PLAN.md`: loop elke rij van de
 Een fixpunt is een voorbeeld van een fout. Staat er "figuur bij hun deel plaatsen", dan geldt dat voor elke figuur in het document.
 
 ## 2. Plan (`PLAN.md`, niet in de PDF)
+**Triage (verplicht bij bestaande tekst).** Vóór je iets wijzigt, krijgt elke sectie en subsectie van elk hoofdstuk dat binnen de vraag valt een rij:
+
+| Sectie | Actie | Concrete reden en wat er verandert |
+|---|---|---|
+
+- **KEEP** (standaard): de uitleg klopt en is te volgen. Je verandert geen woord. Geef KEEP pas nadat je slides en transcript onderwerp per onderwerp naast de tekst legde en elke rekenoefening narekende (`SKILL.md` 3.7), want wat ontbreekt, zie je niet in de tekst zelf.
+- **TRIM:** de uitleg klopt, maar bevat herhaling, bijzaken of een tweede voorbeeld. Je schrapt volledige zinnen volgens `condense.md` en voegt niets toe.
+- **PATCH:** de opbouw is goed. Noem de punten (ontbrekende stap, figuur, notatie, fout) en raak enkel die aan.
+- **REWRITE:** een aanwijsbaar probleem dat je niet met losse punten herstelt: een fixpunt, een open punt in `Verwarring <Vak>.md`, een ontbrekend mechanisme, of een verkeerde opbouw. Ook als een lezer na één keer lezen niet kan zeggen wat een grootheid is of waarom een stap volgt. Staan er drie of meer PATCH-punten in één subsectie, kijk dan of REWRITE beter is.
+
+Zonder concrete reden is het KEEP. "Kan vlotter" en het woordenbudget zijn geen reden om te herschrijven; voor te lange tekst dient TRIM. Haal je het budget zo niet, meld dat dan. Vroeg Ruben om alles van nul (`condense.md`), dan is elke rij REWRITE.
+
 Per hoofdstuk één rij of blok met:
 - **Kernvragen:** wat moet je na dit hoofdstuk kunnen uitleggen, tekenen of berekenen?
 - **Rendement:** hoog, middel of laag, volgens hoe vaak het op examens komt en hoe moeilijk het is. Het aantal slides telt niet.
@@ -24,24 +36,31 @@ Per hoofdstuk één rij of blok met:
 | Middel | werking, kernformule en keuzevoorwaarde, met figuur als die helpt |
 | Laag | 2 tot 3 zinnen, of weg |
 
-- **Woordenbudget:** een getal per hoofdstuk, met het totaal en de oude telling ernaast (`stijlcheck.py` telt). Bij een herwerking is het nieuwe totaal niet hoger dan het oude, maar een slecht uitgelegd stuk mag langer worden ten koste van stukken met laag rendement.
+Beslis dit **vóór het schrijven** per onderwerp, met de nadruk van de docent erbij, want achteraf inkorten levert weinig op. Wil je een onderwerp uit de bestaande tekst weglaten, leg die lijst dan eerst aan Ruben voor.
+
+- **Woordenbudget:** een getal per hoofdstuk, met het totaal en de oude telling ernaast (`stijlcheck.py` telt). Tel examenvragen met hun antwoord apart, anders lijkt de uitleg langer dan ze is. Bij een herwerking is het nieuwe totaal niet hoger dan het oude, maar een slecht uitgelegd stuk mag langer worden ten koste van stukken met laag rendement.
 - **Waar elk begrip eenmalig staat**, en welke schema's je bewust klein herhaalt.
 - **Notatielijst:** elk symbool met zijn betekenis en eenheid over het hele vak. Heeft de cursus één letter voor twee grootheden, noteer dan waar je dat in de tekst zegt.
 - **Verwarbare paren** en **figuren**: per figuur de pdf en de pagina, en het pad van het opgehaalde beeld. Haal ze op met `pdfimages` terwijl je het plan maakt (`references/figures.md`, sectie 1). "Zelf tekenen" mag er enkel staan met de bekeken pagina's en de reden erbij.
 - **Fixpunten** die in dit hoofdstuk vallen, met hun nummer.
 
-Een vergelijkingstabel komt enkel in de tekst als 3 of meer types echt door elkaar gehaald worden, nooit als vaste regel per hoofdstuk. Vroeg Ruben al om de herwerking, ga dan na het plan meteen door.
+Een vergelijkingstabel komt enkel in de tekst als 3 of meer types echt door elkaar gehaald worden, nooit als vaste regel per hoofdstuk. Vroeg Ruben al om de herwerking, ga dan na het plan meteen door, behalve met onderwerpen die je wilt weglaten.
 
-## 3. Herbouwen, niet oplappen
+## 3. Uitvoeren volgens de triage
 1. **Eén hoofdstuk per pass**, nooit het hele document tegelijk. Bij workers krijgt elk hoofdstuk een eigen opdracht met zijn deel van `PLAN.md`, de bronnen, de paden van de opgehaalde figuren, `references/exemplars.md` en het verbod om zelf figuren te tekenen (`references/figures.md`, sectie 1).
-2. **Maak eerst een feitenlijst** uit de oude tekst en de slides: feiten, getallen, voorwaarden, formules, figuren.
-3. **Schrijf het hoofdstuk nieuw** vanuit plan, bronnen en feitenlijst. Werk niet met kleine edits in de oude tekst, want dan blijft de oude structuur staan. Enkel alinea's die al goed zijn, neem je over.
-4. **Vergelijk** met `stijlcheck.py --compare <oud> <nieuw>` en verklaar wat verdween. Draai het script daarna op alle hoofdstukken samen, voor herhaling en dubbele symbolen.
+2. **Maak voor elk REWRITE-stuk eerst een feitenlijst** uit de oude tekst en de slides: feiten, getallen, voorwaarden, formules, figuren.
+3. **Een REWRITE-sectie schrijf je nieuw** vanuit plan, bronnen en feitenlijst, niet met kleine edits, want dan blijft de oude structuur staan. PATCH doe je met gerichte edits en KEEP laat je staan. Overschrijf nooit een heel bestand zolang er een KEEP- of PATCH-rij in staat. Workers krijgen de triage mee.
+4. **Controleer de diff** met `git diff --word-diff` (zonder git: tegen een kopie van vooraf). Draai elke wijziging in een KEEP-sectie, en elke wijziging buiten de punten van een PATCH-sectie, terug. Lees de diff van het eerste hoofdstuk van een worker volledig voor je de rest uitbesteedt, en toets elk voorstel van een worker aan de slides. Een fixpunt of notatiecorrectie die ook daar geldt, zet je eerst als PATCH in de triage.
+5. **Vergelijk na elk hoofdstuk** met `stijlcheck.py --compare --budget <oud> <nieuw>` en verklaar wat verdween. Meldt het script `BUDGET OVERSCHREDEN`, schrap dan eerst herhaling in dat hoofdstuk voor je verdergaat, of meld waarom de groei nodig is. Draai het script daarna op alle hoofdstukken samen, voor herhaling en dubbele symbolen.
+6. **Aparte controleronde met altijd beide vragen:** wat staat in de bronnen en niet in de tekst, en wat kan weg? Enkel naar gaten zoeken maakt de tekst langer.
+7. **Vergelijk de hoofdstukken onderling:** zoek begrippen en grenswaarden die in meer dan één hoofdstuk staan (de duur van een spanningsdip) en leg de getallen naast elkaar. Lossen de slides een tegenspraak niet op, meld ze dan aan Ruben.
 
-**Je bent pas klaar als elk hoofdstuk in deze tabel staat.** "Ongewijzigd" mag enkel met een reden.
+**Je bent pas klaar als elk hoofdstuk binnen de vraag in deze tabel staat.**
 
 | Hoofdstuk | Woorden oud | Woorden nieuw | Wat structureel veranderde | Fixpunten |
 |---|---|---|---|---|
+
+De laatste rij is het totaal. Steeg dat, zeg het dan in de eerste zin van je verslag.
 
 Sluit af met de fixlijst: per nummer *opgelost* (met plaats) of *open* (met reden).
 
