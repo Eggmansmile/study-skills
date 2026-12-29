@@ -1,0 +1,299 @@
+================================================================================
+MOONSHOT AUDIT & UPGRADE SPECIFICATION FOR `writing-style` (v0.7.1 -> v0.8.0)
+================================================================================
+Target audience: Auditing / grading agent and skill author (Ruben)
+Scope: SKILL.md, references/full-summary.md, references/condense.md,
+       references/exemplars.md (new), scripts/stijlcheck.py,
+       references/onderzoek.md, and ~/.claude/eval/
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE DIAGNOSIS: WHY v0.7.1 IS AT A LOCAL MAXIMUM
+--------------------------------------------------------------------------------
+v0.7.1 is unusually well-engineered: it has a modular split (SKILL.md +
+condense.md + full-summary.md), an evidence log (onderzoek.md) that separates
+empirical findings from personal preferences (status P), and a deterministic
+linter (stijlcheck.py).
+
+However, the skill has hit a local maximum for two reasons:
+1. Over-optimization of sentence-level polish: ~70% of rules and linter checks
+   target micro-style (em-dashes, banned words, AI-tics, word counts). Your own
+   onderzoek.md flags most of these as preference (P) with no proven learning
+   gain, and your own blind A/B test (0.6.0 vs. 0.5.3) was ~50/50.
+2. Under-optimization of pedagogical architecture and visual integration: Real
+   study failures in engineering courses (e.g., stalling on eddy-current
+   damping, membrane radial vs. tangential stress, or zoning out in Ch. 15+ of
+   Data-Acquisitie) are caused by missing mental models, un-integrated figures,
+   weak contrast between confusable concepts, and slide-driven bloat—not by an
+   em-dash.
+
+Goal of v0.8.0: Shift weight from "micro-style policing" to (a) pedagogical
+structure, (b) first-class visual integration ported from `uni-exercises`,
+(c) few-shot golden exemplars, and (d) an evaluation harness that measures
+comprehension rather than fluency preference.
+
+--------------------------------------------------------------------------------
+2. FILE-BY-FILE RECOMMENDATIONS (ADD / CHANGE / REMOVE + WHY)
+--------------------------------------------------------------------------------
+
+=== A. SKILL.md (Core) ===
+
+[ADD] 1. Contrastive Framing Rule ("Onderscheid / Valkuil")
+- Where: Section 3 (Volgorde en voorbeelden).
+- Rule: Whenever a chapter or section introduces 2+ concepts, sensors, or
+  methods that share surface features or are frequently confused on exams
+  (e.g., piezo-electric vs. piezo-resistive, Hall vs. VR, Kelvin 4-wire vs.
+  pulsed current), include an explicit 1–3 line contrast stating what differs
+  and when to choose which.
+- Why: Directly operationalizes Alfieri et al. (2013, d = 0.50, already in
+  onderzoek.md) on case comparison. Engineering MCQs heavily test confusable
+  pairs.
+
+[ADD] 2. Intuition-Before-Formalism Rule
+- Where: Section 3, item 2.
+- Rule: For counter-intuitive physical mechanisms, open with a 1-sentence
+  physical intuition or mental model (e.g., "An LC proximity sensor behaves
+  like a swing slowed by friction: eddy currents drain energy so the amplitude
+  drops") BEFORE introducing the formula or formal chain.
+- Why: Current rule ("name the concept and its parts, then behavior and why")
+  still yields dry textbook prose that is locally fluent but fails to build a
+  mental model.
+
+[CHANGE] 3. Promote Visuals From a 4-Line Bullet to a First-Class Pipeline
+- Where: Section 5 (Symbolen, formules en figuren).
+- Current state: Briefly says "put figure next to text, annotate briefly, crop
+  from slides first." Meanwhile, `uni-exercises` has a far stronger visual
+  pipeline ("image first, then text", `slidefig`, `slideannot` with numbered
+  callouts ①②③, referencing callouts in text without repeating labels).
+- Change: Port the `uni-exercises` visual standard into `writing-style`:
+  * Image/diagram first (or inline beside the relevant paragraph/bullet), then
+    text that explains only what the image does not show.
+  * For complex schematics/graphs, annotate directly on the figure (via
+    `slideannot` or Typst/CeTZ labels) with max 5 short labels, and reference
+    those labels in prose without repeating them.
+  * Hard gate: No figure may be included without explicit explanation of how it
+    works, and no figures may be stacked at the bottom of a section.
+- Why: Spatial contiguity (Schroeder & Cenkci 2018, g = 0.63; Noetel et al.
+  2022) is one of the highest-leverage, empirically supported rules in
+  onderzoek.md, yet it is currently under-enforced in `writing-style`.
+
+[ADD] 4. Pointer to Golden Exemplars
+- Where: Top of SKILL.md ("Extra modules").
+- Rule: Add `references/exemplars.md` and instruct the agent to load it when
+  writing new summary sections or rewriting a weak explanation.
+- Why: Anthropic's skill best practices (cited in onderzoek.md) show concrete
+  examples steer structure and tone far better than long lists of negative
+  constraints. Currently SKILL.md only has two 1-sentence examples.
+
+[REMOVE / TRIM] 5. Deduplicate Negative Style Constraints
+- Where: Section 6 (Vermijd).
+- Change: Replace the 3-line list of specific banned constructions with a
+  1-line pointer to `references/ai-tics.md` and `scripts/stijlcheck.py` (keep
+  only the hard rule: "no em-dashes, no meta-announcements, avoid stacked
+  AI-tics").
+- Why: Keeps SKILL.md compact (SkillsBench, arXiv:2602.12670) and avoids
+  repeating `ai-tics.md` inside the core prompt.
+
+=== B. references/full-summary.md ===
+
+[CHANGE] 1. Replace Slide-Weighted Budget With Exam-Weighted Budget
+- Where: Section 1 (Intern plan / OUTLINE.md).
+- Current state: Anchors length to "60–100 woorden per inhoudelijke slide".
+- Change: Anchor `OUTLINE.md` budgets to **past exam weight + conceptual
+  difficulty** (High / Medium / Low yield), not raw slide count:
+  * High-yield / exam-recurring mechanism or calculation: full explanation +
+    annotated figure + worked example if multi-step.
+  * Medium-yield concept: compact stramien (intuition -> mechanism -> formula
+    -> choice condition).
+  * Low-yield / background / non-examined derivation: 2–3 lines max or omit.
+- Why: Professors often spend 6–8 slides on a low-yield worked example (e.g.,
+  potentiometer error propagation in DAQ) and 1 slide on a recurring exam
+  trap. Slide-count budgeting institutionalizes bloat.
+
+[CHANGE] 2. Upgrade Fresh-Reader Audit to Prevent Pretraining Leakage
+- Where: Section 2 (Verse-lezer-audit).
+- Current state: A fresh agent answers 2–3 exam questions strictly from the
+  text and cites the exact sentence, plus flags >=1 redundant sentence per
+  section.
+- Problem: Frontier LLMs already know standard engineering physics (LVDT,
+  Wheatstone bridge, PID) from pretraining. They can answer correctly and
+  cherry-pick a vaguely related quote even when the text skips a causal step.
+- Change: Require the fresh-reader audit to use:
+  1. A **weaker model** (e.g., Haiku / Flash-Lite class) if available, AND/OR
+  2. **Perturbed or anonymized exam questions** (e.g., flipped sign, swapped
+     parameter, or renamed "Sensor X" / "Circuit Y" where the prompt forbids
+     outside knowledge).
+  Keep the bidirectional requirement (flag missing causal links AND flag >=1
+  redundant/defensive sentence per section).
+- Why: Weak models and perturbed/anonymized questions break immediately when a
+  causal bridge or decision condition is implicit, turning the audit into a
+  real comprehension test.
+
+[ADD] 3. Mandatory Visual-PDF Critic Gate (Post-Compile)
+- Where: Section 3 (Documentchecks).
+- Rule: For Typst/LaTeX full summaries, after compiling to PDF, render pages
+  to PNG and inspect them (vision pass or human check) against 4 binary
+  PASS/FAIL layout invariants:
+  1. Spatial contiguity: Every figure appears in the same viewport/spread as
+     its explanation.
+  2. No wall-of-text pages: No page consists of unbroken prose without a
+     formula, figure, list, or visual anchor.
+  3. Legible annotations: All labels/axes/arrows on figures are readable at
+     100% print scale without overlap.
+  4. Clean breaks: No orphan headings, no awkward 2-column pros/cons tables,
+     no split formula+`met:` blocks.
+- Why: Source-code linters (`stijlcheck.py`) are blind to rendered typography
+  and page layout.
+
+=== C. references/exemplars.md (NEW FILE) ===
+
+[ADD] Create `references/exemplars.md` containing 3–4 real, Ruben-approved
+gold-standard blocks from actual KU Leuven courses:
+1. Physical mechanism + annotated figure (e.g., Inductive proximity sensor or
+   Clamped membrane pressure sensor: 1-sentence intuition -> mechanism ->
+   annotated figure -> formula -> choice/contrast).
+2. Multi-option comparison block (e.g., 3+ temperature or flow sensors with a
+   clean comparison table only where 3+ options are compared).
+3. Multi-step Typst worked example (e.g., Load-cell 5-step calculation with
+   Gegeven / Gevraagd / Oplossing and zero skipped steps).
+4. One "Bad AI draft -> Fixed draft" diff demonstrating removal of handboek-
+   proza, boilerplate `met:`, and section-island redundancy while preserving
+   every causal link.
+- Why: Highest ROI way to align LLM output with Ruben's actual taste and
+  comprehension needs without adding more prose rules.
+
+=== D. references/condense.md ===
+
+[CHANGE] 1. Add Contrast Preservation Check
+- Where: "Inhoud en redenering behouden".
+- Rule: When condensing, preserve not only *cause -> mechanism -> effect*
+  chains, but also explicit *decision boundaries / contrasts* (when X applies
+  vs. when Y applies).
+- Why: Aggressive condensing often strips boundary conditions ("only for small
+  y_c/d", "only for conductive fluids >= 5 uS/cm"), which are primary exam
+  traps.
+
+=== E. scripts/stijlcheck.py ===
+
+Upgrade from a surface word/regex checker to a cognitive-load and
+macro-structure linter. Keep exit code 0 and hint-based output.
+
+[ADD] 1. Cross-Section Redundancy Check
+- Method: Split document by headings (`=` in Typst, `#` in MD). Compute
+  4-gram / 5-gram or normalized sentence overlap between sections. Flag high
+  overlap (e.g., repeated explanations of the same principle or warning).
+- Why: Directly detects LongEval "section islands" across long summaries.
+
+[ADD] 2. Concept Density per Sentence (Cognitive Load Proxy)
+- Method: Count inline math blocks (`$...$`) + technical/bolded terms per
+  sentence. Flag sentences exceeding a threshold (e.g., >= 4 distinct math
+  symbols/terms in one sentence).
+- Why: Directly operationalizes Kleijn (2018) ("content words per clause is a
+  strong predictor of difficulty") and Clark et al. (2026) (AI over-packing
+  information density).
+
+[ADD] 3. Reference-to-Figure Distance (Typst)
+- Method: Measure line distance between first `@fig-...` reference and its
+  matching `#figure(... ) <fig-...>` label. Flag if distance > ~25 lines.
+- Why: Deterministically catches figures that drift away from their text.
+
+[ADD] 4. Duplicate Symbol Definition Check
+- Method: Track symbols defined inside `met:` blocks across a file. Flag if
+  the same symbol (e.g., `$E$`, `$L$`, `$\nu$`) is redefined in multiple `met:`
+  blocks.
+- Why: Enforces SKILL.md Section 5 ("define each symbol once") automatically.
+
+[CHANGE] 5. Broaden `TRIVIAL_SYMS` / Fix Edge Cases
+- Tune `ABBREV` to be case-insensitive (`(?i)`) so `Fig.` at start of a
+  phrase is never mis-split.
+- Ensure `MAX_PROSE_RUN` also resets on standalone display equations (`$ ... $`
+  on their own line), not just `#frm`.
+
+=== F. references/onderzoek.md ===
+
+[ADD] Add rows for any new v0.8.0 rules with honest epistemic status:
+- Contrastive framing: Alfieri et al. (2013), already in table -> link to
+  SKILL.md Section 3.
+- Intuition-before-formalism: Tag as `P` / `H` (hypothesis to test in Tier 2
+  eval) until backed by a specific study.
+- Weak-model / perturbed-question audit: Tag as `P` / `H` (mechanistic
+  rationale: mitigates pretraining leakage in LLM-as-a-judge).
+- Exam-weighted budgeting: Tag as `P` (domain-specific engineering heuristic).
+
+--------------------------------------------------------------------------------
+3. EVALUATION FRAMEWORK: HOW TO PROVE THE SKILL ACTUALLY HELPS
+--------------------------------------------------------------------------------
+Why current evaluation is insufficient:
+1. Human preference ("which paragraph reads nicer?") does not prove learning
+   (Guo et al. 2025: equal preference, worse comprehension for LLM text).
+2. Frontier-model fresh-reader audits suffer from pretraining leakage.
+
+To prove `writing-style` genuinely improves study outcomes, use a 3-tier
+evaluation framework:
+
+=== TIER 1: Automated Regression Suite (~/.claude/eval/, run per version) ===
+Build a fixed 12-task benchmark from real KU Leuven inputs:
+- 3x messy lecture notes -> clean Obsidian note
+- 3x dense slide decks -> Typst summary section (e.g., DAQ, ELMACH, TMD)
+- 3x condense tasks with strict word budgets
+- 2x full-chapter rewrites (testing macro-coherence & redundancy)
+- 1x lab report or philosophy argument section
+
+Compare 3 conditions: (1) No-skill baseline, (2) v0.7.1, (3) v0.8.0 candidate.
+Score every run on 4 objective metrics:
+1. Two-way Factual Fidelity:
+   - Precision: % of claims in output supported by source (target: 100%).
+   - Recall: % of pre-labeled ground-truth exam facts preserved.
+2. Weak-Model Closed-Book Exam Score (fixes pretraining cheat):
+   - Give output + 5 perturbed/anonymized exam questions per task to a weak
+     model (Haiku / Flash-Lite) instructed to answer strictly from the text.
+   - Metric: % answered correctly with valid citation.
+3. Cross-Family Decomposed Pairwise Judge:
+   - Use a DIFFERENT model family than the writer (eliminates self-preference
+     bias, Zheng et al. 2023).
+   - Run A/B and B/A (swapped order, eliminates position bias).
+   - Score 5 binary PASS/FAIL criteria (no single overall score):
+     (a) Causal completeness, (b) Contrast clarity, (c) 10-second scanability,
+     (d) Zero bloat / redundancy, (e) Format & budget compliance.
+4. Deterministic Linter Score (`stijlcheck.py`):
+   - Total warnings per 1,000 words + word-budget error (%).
+
+=== TIER 2: N = 1 Blinded Crossover Study (Highest Personal Validity) ===
+On your next 2–4 unfamiliar chapters (before studying them):
+1. Randomly assign half the subtopics to Pipeline A (with `writing-style`) and
+   half to Pipeline B (minimal baseline prompt: same sources, same Typst
+   template, blinded labels).
+2. Track 4 objective study metrics:
+   - First-pass reading time (minutes per subtopic).
+   - Confusion interrupts (count of times you must pause and ask an AI to
+     re-explain a concept—your sharpest real-time failure signal).
+   - 48–72h delayed closed-book score on real past exam questions (measures
+     actual retention and transfer).
+   - 10-second open-book lookup time for a specific condition or formula.
+3. Decision rule: Keep changes that reduce confusion interrupts or raise
+   delayed exam scores at equal/lower reading time. Cut rules that add
+   friction without moving these metrics.
+
+=== TIER 3: Classmate A/B Micro-Test (Low-Effort Real Human Proof) ===
+Since your summaries are already public on GitHub for KU Leuven students:
+- Pick 1 notoriously difficult chapter (e.g., DAQ Flow/Temp sensors).
+- Give 6–10 classmates Version A (old summary) or Version B (v0.8.0 summary),
+  followed by a 10-question past-exam quiz + self-timed reading duration.
+- Even N = 8 on real exam items provides stronger validity than 100 LLM-judge
+  runs.
+
+--------------------------------------------------------------------------------
+4. PRIORITIZED IMPLEMENTATION ROADMAP
+--------------------------------------------------------------------------------
+Order of highest leverage:
+1. Build Tier 1 eval harness (12 tasks + weak-model perturbed exam test +
+   cross-family swapped-order judge) BEFORE editing SKILL.md, so v0.7.1 vs.
+   v0.8.0 is measured objectively.
+2. Create `references/exemplars.md` (3 real gold-standard blocks + 1 diff).
+3. Update `SKILL.md` (contrastive framing, intuition-before-formalism, visual
+   pipeline from `uni-exercises`, trim duplicate negative rules).
+4. Update `references/full-summary.md` (exam-weighted budgeting, weak-model
+   perturbed audit, visual-PDF critic gate) and `references/condense.md`.
+5. Upgrade `scripts/stijlcheck.py` (redundancy, concept density, fig distance,
+   duplicate `met:` definitions).
+6. Run Tier 1 regression + Tier 2 blinded crossover on your next unfamiliar
+   chapter; log results in `references/onderzoek.md`.
