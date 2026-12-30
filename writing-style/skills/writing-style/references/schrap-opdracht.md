@@ -1,9 +1,9 @@
 # Opdracht voor een worker: een samenvatting inkorten
 
-Kopieer alles onder de lijn naar de opdracht en vul de haakjes in. De worker krijgt **geen schrijfrechten** (`agy-worker` zonder `-w`) en levert enkel een schraplijst. Zet zijn antwoord in een bestand en laat `scripts/schrap.py` het toepassen, eerst zonder en dan met `--schrijf`. Lees de geschrapte zinnen zelf na en begin met één hoofdstuk, dat Ruben goedkeurt voor de rest volgt.
+Kopieer alles onder de lijn naar de opdracht en vul de haakjes in. De worker krijgt **geen schrijfrechten** (`agy-worker` zonder `-w`) en levert enkel een schraplijst. Zet zijn antwoord in een bestand en pas het toe met `scripts/schrap.py`, eerst zonder en dan met `--schrijf`. Lees de geschrapte zinnen zelf na en begin met één hoofdstuk, dat Ruben goedkeurt voor de rest volgt.
 
 ---
-Je zoekt zinnen die weg mogen uit [hoofdstuk]. **Je herschrijft niets.** Je geeft enkel volledige zinnen of bullets op, letterlijk gekopieerd. Alles wat je niet opgeeft, blijft woord voor woord staan.
+Je zoekt zinnen die weg mogen uit [hoofdstuk]. **Je herschrijft niets.** Geef enkel volledige zinnen of bullets op, letterlijk gekopieerd. De rest blijft woord voor woord staan.
 
 Lees eerst het hele hoofdstuk en de bronnen: [slides, transcript, examenvragen, andere samenvattingen].
 
@@ -23,7 +23,7 @@ Lees eerst het hele hoofdstuk en de bronnen: [slides, transcript, examenvragen, 
 
 **Test per zin:** lees de zin ervoor en erna zonder de geschrapte zin. Verwijst de volgende zin ernaar (*die, dit, daardoor*) of mist een student die de les niet zag een schakel, geef de zin dan niet op.
 
-Er is geen doelpercentage. Vind je maar weinig, dan is een korte lijst het juiste antwoord. Is een zin te lang maar nodig, laat hem staan.
+Er is geen doelpercentage. Vind je weinig, dan is een korte lijst juist. Is een zin te lang maar nodig, laat hem staan.
 
 Antwoord enkel met blokken in deze vorm, één blok per zin of per reeks opeenvolgende zinnen:
 

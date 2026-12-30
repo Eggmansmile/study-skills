@@ -1,6 +1,6 @@
 # Voorbeelden om na te volgen
 
-Ze tonen hoe duidelijk het moet zijn, niet het enige juiste stramien. Kijk waarom elk voorbeeld werkt en kies dan de opbouw die bij jouw onderwerp past. Inhoud komt altijd uit de bronnen van het vak.
+Ze tonen het gewenste niveau van duidelijkheid, geen vast stramien. Kijk waarom elk voorbeeld werkt en kies de opbouw die bij je onderwerp past.
 
 ## Inhoud
 - 1. Mechanisme met figuur (Typst)

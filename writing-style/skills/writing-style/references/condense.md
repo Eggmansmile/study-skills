@@ -39,16 +39,15 @@ Laad dit bestand bij "herschrijf", "maak korter", "condenseer" of "verbeter mijn
 - **Controleer in beide richtingen:** noteer vooraf de feiten, getallen, voorwaarden en graad van zekerheid ("waarschijnlijk", "meestal") die voor het examen tellen. Achteraf staat elk feit uit de bron nog in je tekst, en staat elke bewering in je tekst in de bron. Voeg niets toe zonder het te melden, ook geen woord als "altijd" of "daarom".
 - **Grenzen en contrasten blijven.** Een zin met *als, enkel* of *tenzij* mag niet algemeen worden. Voorwaarden ("enkel bij kleine $y_c/d$", "minstens 5 µS/cm") en het verschil tussen twee verwarbare begrippen verdwijnen het snelst bij inkorten, terwijl het examen er net naar vraagt.
 - **Zoek een feit eerst in de examenvragen voor je het schrapt.** "Niet gevonden in de slidetekst" is geen reden, want `pdftotext` ziet geen tekst in een slidefiguur. Bekijk de figuur of meld het.
-- **Namen bij symbolen blijven.** "De koperweerstand $R_1$ en de lekreactantie $X_1$" wordt nooit "$R_1$ en $X_1$", ook niet in een opsomming. De eerste alinea onder een kop noemt de term uit die kop.
+- **Namen bij symbolen blijven.** "De koperweerstand $R_1$ en de lekreactantie $X_1$" wordt nooit "$R_1$ en $X_1$", ook niet in een opsomming.
 - **Reeksen blijven volledig:** loop bij stappen, gevallen en een begin-tot-eindverhaal na of het eerste, het laatste en het grensgeval er nog staan.
 - **Voeg je toch twee zinnen samen, controleer dan of het werkwoord bij elk onderwerp klopt.**
   - *Fout:* Spanningen $E_R$ en $X_R$ schalen met $s f_s$. ($X_R$ is een reactantie.)
   - *Goed:* De rotorspanning $E_R$ en de rotorreactantie $X_R$ zijn evenredig met de slip $s$.
   - *Fout:* een *brushless exciter* op de as (omgekeerde synchrone generator met meedraaiende diodebrug, zonder borstels)
   - *Goed:* Dat is een kleine omgekeerde synchrone generator op dezelfde as, met een meedraaiende diodebrug die gelijkstroom levert.
-- **Lees na een inkortronde altijd de volledige diff.** Het script ziet geen verloren redenering, en het verslag van een worker vermeldt samengeperste zinnen niet.
-- **Laat het script de getallen nakijken:** `uv run python <skill-map>/scripts/stijlcheck.py --compare <oud> <nieuw>`. Verklaar elk verloren getal, elke gewijzigde eenheid en elk verdwenen twijfelwoord, of zet het terug.
-- **Mechanisme behouden, nevenonderwerpen schrappen:** zet bij het inkorten eerst de keten van oorzaak, mechanisme en gevolg vast. Schrap enkel herhaling, aankondigingen of een nevenonderwerp. De openingszin met het probleem blijft staan.
+- **Lees na een inkortronde altijd de volledige diff**, want het script ziet geen verloren redenering en een worker-verslag meldt samengeperste zinnen niet. Controleer getallen, eenheden, voorwaarden en twijfelwoorden met `stijlcheck.py --compare` (`SKILL.md` sectie 8, punt 6).
+- **Mechanisme behouden, nevenonderwerpen schrappen:** zet bij het inkorten eerst de keten van oorzaak, mechanisme en gevolg vast. Schrap enkel herhaling, aankondigingen of een nevenonderwerp.
   - *Te lang:* Het is goed om te weten wat er bij belasting gebeurt. Als de belasting van de generator stijgt, dan neemt de ankerstroom toe. Door die hogere stroom wordt de spanningsval $I_a R_a$ over de ankerwikkeling groter, en dat heeft als gevolg dat de klemspanning lager wordt.
   - *Te kort:* Bij hogere belasting daalt de klemspanning.
   - *Goed:* Bij hogere belasting stijgt de ankerstroom, waardoor de spanningsval $I_a R_a$ groeit en de klemspanning daalt.
@@ -59,4 +58,4 @@ Laad dit bestand bij "herschrijf", "maak korter", "condenseer" of "verbeter mijn
 - **Vraagt Ruben enkel in te korten, voeg dan niets toe.**
 - **Bij herschrijven of verbeteren** mag ontbrekende uitleg die het begrip helpt (een schakel, symbooldefinitie, rekenstap of figuur) erbij als ze uit de bronnen komt. Meld in één regel onder de tekst wat je toevoegde. Vindt geen bron het, schrijf dan `TODO`.
 - **Voorbeelden en examenvragen:** zie `SKILL.md` sectie 3, punt 7.
-- **Behoud Rubens stem en rake analogieën:** persoonlijke notes, links, meningen, zinnen die al werken en sprekende beelden van de docent blijven staan. Strijk ze niet glad tot standaardproza. Afkortingen en Engelse vaktermen blijven zoals in de bron. Zet dat ook in elke prompt voor een worker.
+- **Behoud Rubens stem (`SKILL.md` sectie 4, punt 7):** laat persoonlijke notes, links, meningen, goed werkende zinnen, analogieën van de docent en Engelse vaktermen en afkortingen uit de bron staan. Zet dat ook in elke prompt voor een worker.
