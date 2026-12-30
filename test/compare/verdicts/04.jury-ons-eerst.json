@@ -1,0 +1,24 @@
+{
+ "test": 4,
+ "naam": "theorie uitleggen",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "ons",
+ "reden": "Voor een student industrieel ingenieur biedt A meer diepgang en houvast om mee verder te rekenen dankzij de volledige koppelformule, de asymptoten voor lage en hoge slip en de heldere fysische uitleg van de faseverschuiving. B is met zijn kloppende rekentabel en controlevragen weliswaar sneller te scannen, maar blijft op formule- en fysicaniveau te beknopt.",
+ "ons": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 4,
+  "leerwaarde": 5,
+  "fouten": "Onderschat de invloed van de statorimpedantie in het Thévenin-equivalent: de bewering dat 'alleen T_kip daar licht van de statorimpedantie afhangt' klopt niet, want ook s_kip verschuift aanzienlijk en X_1 verlaagt T_kip doorgaans sterk (niet slechts licht). Verder is de notatie '[-]' met backticks wat rommelig en is de slotopmerking over slides overbodig."
+ },
+ "rivaal": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Noemt jX_2' ten onrechte een 'lekinductantie' in plaats van lekreactantie (of impedantie van de lekinductantie). Daarnaast wordt het fysische na-ijlen van de rotorstroom (arbeidsfactor) niet echt uitgelegd maar slechts tussen haakjes vermeld, en ontbreekt de verwijzing naar het volledige Thévenin-schema en de expliciete koppelformules."
+ }
+}

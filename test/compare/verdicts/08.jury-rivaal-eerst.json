@@ -1,0 +1,24 @@
+{
+ "test": 8,
+ "naam": "uitleg uit slides en les",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "rivaal",
+ "reden": "Hoewel B iets rustiger leest en netjes de symbolen en eenheden bij de formule verklaart, helpt A een student industrieel ingenieur beter verder doordat het echt als cursustekst leest, R_x expliciet in de koppelformule verwerkt, klassieke valkuilen benoemt en een completere vergelijkingstabel biedt.",
+ "rivaal": {
+  "juist": 4,
+  "vraag": 5,
+  "helder": 4,
+  "leerwaarde": 4,
+  "fouten": "In figuurplaatshouder 1 staat R_x in plaats van R_x/s zoals op dia 21, en de formulering 'verschuift de volledige koppel-toerentalkarakteristiek naar links' is onnauwkeurig (bij synchroon toerental blijft T = 0 vastliggen; de kromme rekt uit in slip waardoor het kipkoppel naar links schuift). Daarnaast verklaart A de symbolen en eenheden in de koppelformule niet en noemt het de vereenvoudiging op dia 21 wat scherp een 'fout'."
+ },
+ "ons": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 5,
+  "leerwaarde": 3,
+  "fouten": "In de figuurplaatshouder van het equivalent schema ontbreekt eveneens /s bij R_x. De koppelformule vermeldt niet dat R_Th verwaarloosd is en laat na te tonen hoe R_x in de formule wordt ingebracht (R_2 + R_x). Verder breekt de meta-opmerking over de bronnen bovenaan de stijl van een cursustekst, ontbreekt de startstroomkolom in de overzichtstabel en staat er een spelfout ('vermogen schema' i.p.v. 'vermogensschema')."
+ }
+}

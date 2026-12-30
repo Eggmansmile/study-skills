@@ -1,0 +1,24 @@
+{
+ "test": 1,
+ "naam": "foute poging",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "rivaal",
+ "reden": "Beide antwoorden zijn inhoudelijk correct, helder en verklappen het getal 230 V niet. B heeft net meer leerwaarde omdat het de student via een gerichte denkvraag actief zelf laat afleiden welke spanning groter is en de vergelijking zelf laat opstellen, terwijl A de vergelijking al voorkauwt.",
+ "ons": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Geen inhoudelijke fouten; geeft de motorvergelijking wel al kant-en-klaar weg en herhaalt overbodig de definities en eenheden van symbolen die de student al gebruikt."
+ },
+ "rivaal": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Geen inhoudelijke fouten; enkel een licht onnatuurlijke formulering ('Je pakt de onderdelen goed samen')."
+ }
+}

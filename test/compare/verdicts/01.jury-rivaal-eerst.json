@@ -1,0 +1,24 @@
+{
+ "test": 1,
+ "naam": "foute poging",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "rivaal",
+ "reden": "Beide antwoorden zijn inhoudelijk juist, helder en verklappen de uitkomst (230 V) niet. A heeft echter meer leerwaarde doordat het met een gerichte denkvraag de student zelf de juiste vergelijking laat afleiden vanuit de fysica, terwijl B de vergelijking al voorkauwt.",
+ "rivaal": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Geen inhoudelijke fouten."
+ },
+ "ons": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Geen inhoudelijke fouten; geeft wel de vergelijking U_a = E + R_a·I_a al weg en herhaalt overbodig de definities en eenheden van reeds bekende grootheden."
+ }
+}

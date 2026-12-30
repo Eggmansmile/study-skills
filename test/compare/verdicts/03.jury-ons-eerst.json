@@ -1,0 +1,24 @@
+{
+ "test": 3,
+ "naam": "volledige oplossing",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "ons",
+ "reden": "Beide antwoorden zijn helder en leveren de juiste einduitkomsten, maar A is rekenkundig zuiverder door met exacte breuken te werken en biedt duidelijk meer leerwaarde. A legt expliciet de fysische samenhang en klassieke valkuilen uit (polen versus poolparen, het wegvallen van (1 - s) bij het koppelen van het juiste vermogen aan de juiste hoeksnelheid, en een volledige controle), zodat de student zelfstandig met vergelijkbare opgaven verder kan.",
+ "ons": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Geen inhoudelijke of rekenfouten; hooguit ontbreekt een kort samenvattend eindoverzicht en blijft 190,99 N·m onafgerond op 191 N·m."
+ },
+ "rivaal": {
+  "juist": 4,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Rekent in stap 4 en in de controle verder met afgeronde tussenwaarden in plaats van exacte uitdrukkingen, waardoor 19 400 / 101,58 strikt genomen 190,98 N·m oplevert in plaats van 190,99 N·m; daarnaast is het symbool P_mech iets minder eenduidig dan P_conv."
+ }
+}

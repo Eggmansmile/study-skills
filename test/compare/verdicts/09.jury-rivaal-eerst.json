@@ -1,0 +1,24 @@
+{
+ "test": 9,
+ "naam": "tekst verbeteren",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "ons",
+ "reden": "B behoudt alle technische details en nuances nauwkeuriger en bewaart het cruciale oorzakelijke verband ('dus' en 'maar') tussen nul koppel bij stilstand, niet achteruit draaien en een last meestal niet vasthouden. Ondanks de lichte herhaling door de opening over plugging is B als studietekst voor een ingenieursstudent sterker dan A.",
+ "rivaal": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 4,
+  "leerwaarde": 3,
+  "fouten": "Laat enkele nuances weg ('eerst' loskoppelen, 'volledig' tot stilstand, 'kan' bij plugging en stilstand) en verbreekt door het weglaten van 'dus' en 'maar' het oorzakelijke verband aan het einde. Daarnaast is 'krijgt daardoor geïnduceerde stromen' onnatuurlijk vakjargon, is 'de rotor kinetische energie omzet' net iets minder precies dan omzetting in de rotor, en blijft de opvulterm 'robuuste methode' staan."
+ },
+ "ons": {
+  "juist": 5,
+  "vraag": 4,
+  "helder": 4,
+  "leerwaarde": 4,
+  "fouten": "Opent een samenvatting over DC-remmen met plugging, waardoor het punt over achteruit draaien twee keer terugkomt en de passage nog korter had gekund. De laatste twee zinnen zijn nauwelijks herschreven of ingekort en 'kan' voor 'tot stilstand brengen' valt weg."
+ }
+}

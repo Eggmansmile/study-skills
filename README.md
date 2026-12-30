@@ -34,7 +34,9 @@ Short [behaviour tests](test/README.md) of all three skills, with answers and an
 
 ![Operating point of a pump, marked by the model](test/answers/img/werkingspunt.png)
 
- They check that the rules are followed, not that students learn more.
+They check that the rules are followed, not that students learn more.
+
+[Ten blind tests against other study skills](test/compare/README.md) gave 6 wins, 3 losses and 1 tie, with all prompts, answers and verdicts included. One run per test on Gemini, so an indication and not proof.
 
 ## Research (onderzoek)
 
@@ -121,7 +123,7 @@ These are covered by the [uni-exercises](uni-exercises) plugin, not by writing-s
 
 Borrowed: checking facts in both directions comes from `blader/humanizer` and `Dodaios/ste80-humanizer`. Since 0.6.23, `ai-tics.md` and `stijlcheck.py` also take English and chatbot patterns from `blader/humanizer`; its sources are listed in the [writing-style research](writing-style/skills/writing-style/references/onderzoek.md). Letting a fresh reader answer the exam questions comes from `AminBlg/SimpleEnglish`.
 
-**Not shown:** that these skills are better. No study tested them, and they have not been benchmarked against the repos above. The comparison rests on each repo's main `SKILL.md` (read on 2026-12-27), not on its reference files.
+**Not shown:** that these skills are better. No study tested them, and they have not been benchmarked against the repos above. The [ten tests](test/compare/README.md) use other skills and one run each. The comparison rests on each repo's main `SKILL.md` (read on 2026-12-27), not on its reference files.
 
 ## License
 

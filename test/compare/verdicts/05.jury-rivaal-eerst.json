@@ -1,0 +1,24 @@
+{
+ "test": 5,
+ "naam": "overhoren: fout antwoord",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "rivaal",
+ "reden": "A past veel beter bij een overhoring na een eerste fout: het geeft slechts één gerichte hint over de luchtspleetflux en laat de student zelf de fysische redenering via de rotorstroom verder opbouwen. B legt de volledige fysica al uit, waardoor de vervolgvraag voor een student industrieel ingenieur wordt gereduceerd tot het triviale rekenwerk van een half maal een half.",
+ "rivaal": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Geen inhoudelijke fouten (veronderstelt stilzwijgend het standaard vereenvoudigd model zonder statorimpedantie en verzadiging, wat hier gepast is)."
+ },
+ "ons": {
+  "juist": 5,
+  "vraag": 4,
+  "helder": 5,
+  "leerwaarde": 3,
+  "fouten": "Geen inhoudelijke fouten (laat de constante slip en rotorfasehoek impliciet), maar verklapt bij de eerste fout meteen de volledige fysische verklaring zodat er enkel een triviale vermenigvuldiging overblijft."
+ }
+}

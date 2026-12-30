@@ -1,0 +1,24 @@
+{
+ "test": 10,
+ "naam": "note met examenvraag",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "ons",
+ "reden": "B levert een beknopte, volledig correcte en direct bruikbare sectie voor de studienotities met een goed gelabelde figuurplaceholder en een scherp antwoord op de examenvraag. A is inhoudelijk grotendeels juist maar bevat een verwarrende fout in het ASCII-schema en verdrinkt de kern in herhaling, analogieën en transcript-metacommentaar.",
+ "rivaal": {
+  "juist": 4,
+  "vraag": 3,
+  "helder": 4,
+  "leerwaarde": 4,
+  "fouten": "Het tweede ASCII-diagram in sectie 3 is geometrisch fout (het gekantelde resulterende veld is horizontaal getekend met een schuine lus erop aangeduid als 90°), en 'sideways/vertically' is onnauwkeurig naast een horizontaal hoofdveld. Bovendien is het antwoord sterk overdreven lang en vol herhaling voor één slide aan studienotities, inclusief meta-opmerkingen over spraakherkenningsfouten in het transcript ('bole shoes', 'arbitrary action') die niet in notities thuishoren."
+ },
+ "ons": {
+  "juist": 5,
+  "vraag": 4,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Bevat bovenaan een overbodige meta-regel ('Sources used... Missing...') die niet in studienotities zelf thuishoort. Verder geen inhoudelijke fouten; 'vertical' voor de groene veldlijnen staat niet letterlijk in het transcript maar klopt fysisch wel."
+ }
+}

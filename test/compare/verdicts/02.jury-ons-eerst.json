@@ -1,0 +1,24 @@
+{
+ "test": 2,
+ "naam": "vastzitten zonder poging",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "gelijk",
+ "reden": "Beide antwoorden helpen de student goed op weg zonder de uitkomst of formules te verklappen, elk met een eigen sterkte. A is bondiger en geeft direct het juiste vaktechnische kader (wringing/torsie en wringkoppel), terwijl B sterker begeleidt bij stap 1 door symbolen in te voeren, de student actief te laten denken en op eenheden te wijzen.",
+ "ons": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Geen inhoudelijke fouten en geen verklapping. De formulering dat de toelaatbare schuifspanning het maximale wringkoppel en dus de minimale diameter bepaalt is licht gecomprimeerd, en A wijst niet op symbolen of de valkuil van eenheden (kW en tpm)."
+ },
+ "rivaal": {
+  "juist": 4,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Geen rekenfouten en geen verklapping. 'Krachtwerking' is wat vaag voor een wringkoppel, de eenhedenvraag over n laat het onderscheid met hoeksnelheid omega (of de factor 2*pi) onvermeld, en de term torsie/wringing ontbreekt nog."
+ }
+}

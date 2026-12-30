@@ -1,0 +1,24 @@
+{
+ "test": 8,
+ "naam": "uitleg uit slides en les",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "rivaal",
+ "reden": "Voor een student industrieel ingenieur biedt B duidelijk meer leerwaarde omdat het de weglating van Rx en R_Th in de formule van dia 21 correct herstelt, expliciet waarschuwt voor typische denkfouten en een volledigere overzichtstabel geeft. Hoewel A iets vlotter leest en symbolen en eenheden verklaart, laat A de koppelformule los hangen van de externe weerstand Rx.",
+ "ons": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 4,
+  "leerwaarde": 3,
+  "fouten": "Mist de deling door slip (Rx/s) in het vervangingsschema, neemt de onvolledige formule van dia 21 over zonder te tonen dat R2 vervangen wordt door R2 + Rx of dat R_Th verwaarloosd is, koppelt de formule niet aan het constant blijven van het kipkoppel, noemt onnauwkeurig een kortsluiting 'op de rotorklemmen als bij een kooirotor', bevat een meta-bronvermelding bovenaan en een spelfout ('vermogen schema'), en laat de startstroom weg uit de vergelijkingstabel."
+ },
+ "rivaal": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 4,
+  "leerwaarde": 4,
+  "fouten": "Stelt onnauwkeurig dat de volledige koppel-toerentalkarakteristiek naar links verschuift (het synchrone punt bij s = 0 blijft vast; de curve rekt uit in slip), mist in de eerste figuurplaatshouder de deling door s bij Rx/s (inconsistent met de eigen formule eronder), definieert de symbolen en eenheden van de formule niet, gebruikt meta-verwijzingen naar dianummers en het ongebruikelijke woord 'magnetiseringsstroomtak', en leidt het constante kipkoppel nog niet uit de formule af."
+ }
+}

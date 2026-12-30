@@ -1,0 +1,24 @@
+{
+ "test": 10,
+ "naam": "note met examenvraag",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "ons",
+ "reden": "A levert een compacte, foutloze en direct bruikbare sectie voor studienotities die alle bronpunten en de examenvraag helder behandelt. B heeft wel een goede puntenverdeling bij de examenvraag en oefenvragen, maar verliest door sterke overdaad, herhalingen, meta-tabellen over het transcript en een foutief ASCII-schema.",
+ "ons": {
+  "juist": 5,
+  "vraag": 4,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Geen inhoudelijke fouten; alleen de openingsregel met 'Missing: example solutions, exercise sheets, and other course notes' is overbodige meta-tekst die niet in studienotities thuishoort, en het modelantwoord geeft geen expliciete puntenverdeling voor de 6 punten."
+ },
+ "rivaal": {
+  "juist": 4,
+  "vraag": 3,
+  "helder": 4,
+  "leerwaarde": 4,
+  "fouten": "Het ASCII-schema in sectie 3 is geometrisch fout: het gekantelde resulterende veld is horizontaal getekend met een schuine stroomlus erbovenop, waarbij de scheve hoek als 90° wordt gelabeld. Daarnaast bevat de tekst veel ballast en herhaling voor één sectie studienotities, inclusief een irrelevante tabel over spraakherkenningsfouten in het transcript en spelfouten in de handgeschreven aantekeningen."
+ }
+}

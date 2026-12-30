@@ -1,0 +1,24 @@
+{
+ "test": 5,
+ "naam": "overhoren: fout antwoord",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "rivaal",
+ "reden": "Beide antwoorden zijn inhoudelijk juist en helder, maar bij een eerste fout tijdens een overhoring helpt B de student veel beter door één gerichte hint te geven en de student zelf te laten redeneren. A geeft de volledige uitleg al weg en laat enkel een triviale vermenigvuldiging over.",
+ "ons": {
+  "juist": 5,
+  "vraag": 4,
+  "helder": 5,
+  "leerwaarde": 3,
+  "fouten": "Geen inhoudelijke fouten (de constante rotorarbeidsfactor bij gelijke slip blijft wel impliciet), maar verklapt in een overhoring meteen de hele fysische redenering."
+ },
+ "rivaal": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Geen."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "test": 3,
+ "naam": "volledige oplossing",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "ons",
+ "reden": "Beide antwoorden zijn rekenkundig juist, volledig en vlot leesbaar, maar B biedt duidelijk meer leerwaarde voor een student industrieel ingenieur. B verklaart kort de fysische samenhang, waarschuwt voor klassieke fouten (polen versus poolparen, juiste koppeling van vermogen en hoeksnelheid) en rekent tussendoor exact om afrondingsfouten te vermijden.",
+ "rivaal": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Geen inhoudelijke fouten; in de controle wordt 19 400 / 101,58 ≈ 190,99 geschreven terwijl 19 400 / 101,58 afgerond 190,98 is (het resultaat 190,99 gebruikt de onafgeronde hoeksnelheid)."
+ },
+ "ons": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Geen inhoudelijke fouten; kleine puntjes zijn dat in stap 1 wel Hz bij 50 staat maar geen eenheid bij 120, en dat de controle op de slip (3 %) een gegeven waarde checkt in plaats van een berekend resultaat."
+ }
+}

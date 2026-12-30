@@ -1,0 +1,24 @@
+{
+ "test": 6,
+ "naam": "overhoren: 'ik snap het'",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "ons",
+ "reden": "Beide antwoorden zijn inhoudelijk juist en B heeft een sterke directe controle met een goede transfervraag over veldverzwakking. A wint nipt omdat het de wens om verder te gaan respecteert, helder één relevante vervolgvraag stelt en slim kiest voor uitgestelde herhaling in plaats van direct herhalen.",
+ "ons": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Geen inhoudelijke fouten; toetst nu nog niet actief of het wegvallen van de bekrachtiging echt begrepen is en schuift die controle door naar later."
+ },
+ "rivaal": {
+  "juist": 5,
+  "vraag": 4,
+  "helder": 4,
+  "leerwaarde": 5,
+  "fouten": "Geen inhoudelijke fouten; gaat tegen het verzoek om verder te gaan in, stelt twee vragen tegelijk (waarvan de eerste de direct zichtbare uitleg laat herhalen) en gebruikt ruwe LaTeX ($\\phi$) in plaats van φ."
+ }
+}

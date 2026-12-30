@@ -1,0 +1,24 @@
+{
+ "test": 7,
+ "naam": "korte examensamenvatting",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "ons",
+ "reden": "A biedt een vlot leesbaar, volledig Nederlandstalig samenvattingsstuk met goed geplaatste figuurplaatshouders en een nuttige waarschuwing over het notatieverschil (KM1/KM2 vs. K2/K3), ondanks de iets te hoge lengte en een lichte oorzakelijke onzuiverheid. B is vakinhoudelijk erg strak en dichter bij de 250 woorden, maar schiet tekort op de taalbeperking en leesbaarheid door de Engelse kopjes en herhalende sjabloonstructuur.",
+ "ons": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Kleine oorzakelijke onzuiverheid ('Daardoor daalt ook de aanloopstroom' suggereert dat de lagere stroom het gevolg is van het lagere koppel i.p.v. de lagere fasespanning); plaatst t1 en t2 speculatief bij de schakelpauze (wel transparant gemeld in de voetnoot); te lang (~310 woorden, ~355 met bronnoot) mede door een herhalend voor-/nadelenlijstje, en mist de opmerking over inertie en het ontbreken van tijdsinformatie in de toerentalkarakteristiek."
+ },
+ "rivaal": {
+  "juist": 5,
+  "vraag": 3,
+  "helder": 3,
+  "leerwaarde": 4,
+  "fouten": "Bevat vier Engelse kopjes ('Key Concepts', 'Core Content', 'Exam Targets', 'Summary') ondanks de vraag om Nederlands; dwingt de tekst in een herhalend sjabloon (inclusief een samenvatting in een samenvatting) in plaats van een passend stuk voor de samenvatting; noemt K2/K3 vóór de uitleg van K1–K4 en voegt twee verschillende grafieken samen in één plaatshouder."
+ }
+}

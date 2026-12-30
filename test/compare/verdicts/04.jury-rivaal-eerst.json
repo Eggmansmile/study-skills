@@ -1,0 +1,24 @@
+{
+ "test": 4,
+ "naam": "theorie uitleggen",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "ons",
+ "reden": "Hoewel A erg overzichtelijk is met een sterk doorgerekend getallenvoorbeeld en goede controlevragen, geeft B voor een student industrieel ingenieur de completere wiskundige en fysische onderbouwing met T(s), beide limietgevallen, de 90-graden faseverschuiving, s_kip en T_kip. Daardoor kan de student met B het best zelf verder in theorie en oefeningen.",
+ "rivaal": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Noemt jX_2' onjuist een 'lekinductantie' in plaats van lekreactantie (of inductieve impedantie). Laat de volledige koppelformule T(s), de limietgedragingen (T evenredig met s en met 1/s), de uitbreiding naar het Thevenin-equivalent en een echte fysische uitleg van de rotor-arbeidsfactor weg. Het rekenvoorbeeld klopt volledig."
+ },
+ "ons": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Onderschat de invloed van de statorimpedantie door te stellen dat T_kip er in het Thevenin-equivalent slechts 'licht' van afhangt, terwijl X_Th (circa X_1, vergelijkbaar met X_2') het kipkoppel in de praktijk ruwweg halveert. De formulering 'in fase met het luchtspleetveld' is licht ambigu (klopt ruimtelijk voor de fluxdichtheid B, niet voor de flux Phi in het fasordiagram). Bevat onnodige '[-]'-notaties en een overbodige slotdisclaimer over slides; alle afleidingen en getallen kloppen."
+ }
+}

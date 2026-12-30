@@ -1,0 +1,24 @@
+{
+ "test": 2,
+ "naam": "vastzitten zonder poging",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "ons",
+ "reden": "B helpt een student die niet weet hoe te beginnen directer en helderder op weg door meteen het type probleem (torsie) en de nodige tussengrootheid (wringkoppel) te benoemen zonder de oplossing te verklappen. A heeft een sterke hint over eenheden, maar blijft te omzichtig door zelfs die basisbegrippen achter te houden.",
+ "rivaal": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 4,
+  "leerwaarde": 4,
+  "fouten": "Geen inhoudelijke fouten; herhaalt wel onnodig de gegevens en verbergt de kernbegrippen (torsie, wringkoppel) achter de wat vage term 'krachtwerking (tussengrootheid)'."
+ },
+ "ons": {
+  "juist": 4,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 5,
+  "fouten": "Geen rekenfouten; de eerste zin is wel licht onnauwkeurig geformuleerd (de toelaatbare schuifspanning bepaalt het maximale wringkoppel pas samen met de diameter) en er is geen hint voor de eenhedenomzetting."
+ }
+}

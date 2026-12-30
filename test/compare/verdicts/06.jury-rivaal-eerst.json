@@ -1,0 +1,24 @@
+{
+ "test": 6,
+ "naam": "overhoren: 'ik snap het'",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "ons",
+ "reden": "B respecteert het verzoek om verder te gaan, stelt één heldere vervolgvraag op basis van hetzelfde tegen-EMK-principe en kondigt vertraagde herhaling aan, wat sterker is dan direct laten navertellen wat nog op het scherm staat. A toetst wel nuttig op veldverzwakking, maar negeert de vraag om door te gaan en stopt twee vragen in één beurt.",
+ "rivaal": {
+  "juist": 5,
+  "vraag": 4,
+  "helder": 4,
+  "leerwaarde": 4,
+  "fouten": "Negeert het verzoek om verder te gaan met een wat belerende toon, stapelt twee vragen in één beurt en vraagt eerst om herhaling van een uitleg die direct erboven zichtbaar staat; gebruikt ook LaTeX-notatie ($\\phi$) in plaats van φ."
+ },
+ "ons": {
+  "juist": 5,
+  "vraag": 5,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Controleert het gemiste verband tussen fluxdaling en toerentalstijging nog niet meteen, maar schuift die toetsing door naar een later moment."
+ }
+}

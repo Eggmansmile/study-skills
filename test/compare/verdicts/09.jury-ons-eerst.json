@@ -1,0 +1,24 @@
+{
+ "test": 9,
+ "naam": "tekst verbeteren",
+ "volgorde": [
+  "ons",
+  "rivaal"
+ ],
+ "winnaar": "ons",
+ "reden": "A behoudt de expliciete volgorde ('eerst'), correcte elektrotechnische formuleringen en het cruciale oorzaak-gevolgverband ('dus' en 'maar'), waardoor de tekst direct bruikbaar is als samenvatting om uit te studeren. B opent beter en vermijdt herhaling, maar levert in op samenhang en technische precisie.",
+ "ons": {
+  "juist": 5,
+  "vraag": 4,
+  "helder": 4,
+  "leerwaarde": 4,
+  "fouten": "Opent onlogisch met plugging in plaats van DC-remmen en herhaalt daardoor aan het eind het punt over achteruit draaien; laat ook de bijzaak 'robuuste oplossing' weg."
+ },
+ "rivaal": {
+  "juist": 4,
+  "vraag": 4,
+  "helder": 3,
+  "leerwaarde": 3,
+  "fouten": "Laat 'eerst' bij het loskoppelen slechts impliciet, gebruikt onnatuurlijke vaktaal ('krijgt daardoor geïnduceerde stromen', tweemaal 'de rotor') en koppelt spanning en koppel stroef met 'tot'. Door de losse zinnen aan het eind verdwijnen de logische verbanden ('dus' en 'maar')."
+ }
+}

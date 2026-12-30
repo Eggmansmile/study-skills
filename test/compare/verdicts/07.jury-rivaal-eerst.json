@@ -1,0 +1,24 @@
+{
+ "test": 7,
+ "naam": "korte examensamenvatting",
+ "volgorde": [
+  "rivaal",
+  "ons"
+ ],
+ "winnaar": "ons",
+ "reden": "B levert een samenhangend, direct bruikbaar Nederlands samenvattingsstuk dat fysica, schakeling en grafieken helder verbindt en scherp waarschuwt voor de naamgevingsdiscrepantie (KM1/KM2 vs. K2/K3) in de bron. A is inhoudelijk iets vollediger en blijft dichter bij 250 woorden, maar verliest aan helderheid en bruikbaarheid door de Engelse templatekoppen en herhalende structuur.",
+ "rivaal": {
+  "juist": 5,
+  "vraag": 3,
+  "helder": 3,
+  "leerwaarde": 4,
+  "fouten": "Gebruikt Engelse kopjes ('Key Concepts', 'Core Content', 'Exam Targets', 'Summary') ondanks de expliciete vraag om Nederlands; herhaalt door die template dezelfde kernpunten onnodig binnen een korte samenvatting en voegt twee aparte grafieken samen in één figuurplaatshouder."
+ },
+ "ons": {
+  "juist": 4,
+  "vraag": 3,
+  "helder": 5,
+  "leerwaarde": 4,
+  "fouten": "Langer dan de gevraagde ~250 woorden (ca. 317 woorden met plaatshouders en ca. 365 woorden inclusief bronnennoot); kleine causale onzuiverheid ('Daardoor daalt ook de aanloopstroom' koppelt de stroomdaling aan het lagere koppel in plaats van aan de lagere spanning/sterschakeling); suggereert in de derde plaatshouder wat voorbarig wat t1 en t2 voorstellen en mist de opmerking dat de koppel-toerentalkarakteristiek geen tijdsinformatie geeft."
+ }
+}
