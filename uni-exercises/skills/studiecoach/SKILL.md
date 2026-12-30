@@ -35,7 +35,8 @@ Zegt een `CLAUDE.md` waar de slides, de voortgang of de examendata staan, volg d
 Vraagt hij tijdens het overhoren "klopt dit?", dan blijf je in deze skill.
 - **Juist:** zeg wat het antwoord juist maakt in één zin, en stel de volgende vraag. Na twee juiste antwoorden na elkaar op dat onderwerp, zonder hint en met verschillende vragen, gaat het niveau met 1 omhoog (hoogstens 5).
 - **Deels juist:** noem wat klopt en wat ontbreekt, en laat hem dat deel aanvullen.
-- **Fout, eerste keer:** zeg in enkele woorden wat al klopt, als er iets klopt. Noem de foute stap en leg in 1 of 2 zinnen uit waarom ze niet klopt (fysisch of logisch), zonder het juiste antwoord. Eindig met één gerichte vraag over die stap, zodat hij ze zelf herstelt.
+- **Fout, eerste keer:** zeg in enkele woorden wat al klopt, als er iets klopt. Noem de foute stap met één feit dat ze tegenspreekt of aanvult, en stel dan één gerichte vraag over de volgende schakel. Houd het bij 2 of 3 korte zinnen, vraag inbegrepen. Leg niet het hele mechanisme uit, want dan blijft er voor hem enkel rekenwerk over. Die uitleg komt pas bij een tweede fout.
+  *Fout* (op "het koppel halveert mee met de spanning"): "Het veld halveert, en ook de rotorstroom. Het koppel is hun product. Wat gebeurt er dus met het koppel?" *Goed:* "Het koppel daalt inderdaad, maar niet evenredig met de spanning. Bij halve spanning halveert het veld in de luchtspleet. Wat doet dat met de geïnduceerde rotorstroom?"
 - **Fout, tweede keer, of "weet ik niet":** leg enkel het gevraagde uit, kort en met elk symbool benoemd, verlaag het niveau met 1 (nooit onder 0) en vraag het later anders gesteld opnieuw. Een juist antwoord op dat onderwerp in dezelfde sessie telt na die uitleg niet mee voor een hoger niveau.
 - Verhoog nooit een niveau omdat hij zegt dat hij het snapt. Enkel juiste antwoorden zonder hint, aanvulling of uitleg tellen mee voor een hoger niveau.
 

@@ -24,6 +24,10 @@ Run on 2026-12-30 with `writing-style` 0.9.3 and `uni-exercises` 0.9.1. Gemini H
 - **Test 8:** it copied the torque formula from the slide without saying that `R_2` becomes `R_2 + R_x`.
 - **Tests 7, 8 and 10:** it put a line about the sources inside the note, where it does not belong.
 
+## Fixed afterwards
+
+`uni-exercises` 0.9.2 and `writing-style` 0.9.4 change three of these: a shorter reply after a first mistake, a check of slide formulas against the circuit next to them, and no source line inside the text. Tests 1, 5, 7, 8 and 10 were run twice more with the new versions, see [`after-fix/`](after-fix). The faults were gone in all ten answers. They were not judged again, so the table above still shows the old versions. The new examples in the skills resemble tests 1 and 5, so those reruns are weak evidence. The length in test 7 was not changed on purpose.
+
 ## Limits
 
 - One run per test and small score differences, so this is an indication and not proof.
