@@ -1,6 +1,6 @@
 ---
 name: uni-exercises
-description: Helpt bij oefeningen, theorievragen, afleidingen en slides van KU Leuven-ingenieursvakken, standaard met hints en op vraag met de volledige oplossing. Laad bij "deze snap ik niet", "leg uit", "wat is X?", "what is X?", "klopt dit?", "wat doe ik fout", "los op", "werk uit", "toon oplossing", "Feynman X", een screenshot van een slide of oefening, een vrijlichaamsschema, bordnotes of een eigen poging, en bij "welke formule of notatie gebruiken we in <vak>". Niet voor overhoren, daarvoor dient studiecoach.
+description: Helpt bij oefeningen, theorievragen, afleidingen en slides van KU Leuven-ingenieursvakken, standaard met hints en op vraag met de volledige oplossing. Laad bij "deze snap ik niet", "leg uit", "wat is X?", "what is X?", "klopt dit?", "wat doe ik fout", "los op", "werk uit", "toon oplossing", "Feynman X", een screenshot van een slide of oefening, een vrijlichaamsschema, bordnotes of een eigen poging, en bij "welke formule of notatie gebruiken we in een vak". Niet voor overhoren, daarvoor dient studiecoach.
 ---
 
 # Oefeningen en afleidingen
@@ -9,13 +9,15 @@ Schrijf zoals in de globale `CLAUDE.md`: gewone woorden, volledige zinnen, oorza
 
 Ruben komt met een gerichte vraag of met een oefening waarvan hij het begin niet vindt. Help met precies dat en stop dan. Hij bepaalt zelf wat hij daarna doet, dus stel geen volgende oefening, volgende stap of studieplan voor tenzij hij ernaar vraagt.
 
+**Vast:** de modus hieronder, geen uitkomst verklappen bij hints, cursusnotatie, juiste en nagerekende getallen, en het verwarringslog. **De rest is een standaard:** volgorde, lengte en blokken in de `references/` tonen wat meestal werkt. Wijk ervan af als je ziet dat iets anders hem hier sneller verder helpt, zonder dat te melden. Zoek dus eerst wat hem precies blokkeert (een begrip, een teken, een overgeslagen stap, de figuur) en laat dat het antwoord bepalen.
+
 ## 1. Kies de modus
 | Wat Ruben stuurt | Modus |
 |---|---|
-| Oefening zonder poging, "deze snap ik niet" bij een oefening, een eigen oplossing of tussenstap, "klopt dit?" | **Hints**, de standaard: `references/hints.md` |
+| Oefening zonder poging, "deze snap ik niet" bij een oefening, een eigen uitwerking of tussenstap ("klopt dit?") | **Hints**, de standaard: `references/hints.md` |
 | "Toon oplossing", "los op", "werk uit", "geef het antwoord", een officieel (voorbeeld)examen dat hij uitgewerkt wil | **Volledige oplossing**, meteen en zonder tegenwerpen: `references/oplossing.md` |
-| Slide, theorie of afleiding die hij niet snapt, of een onderwerp dat hij nog niet kent | **Uitleg**, geen hints: `references/uitleg.md` |
-| "Feynman X" | Hij legt X uit. Onderbreek bij het eerste gat en benoem het. |
+| Slide, theorie, afleiding, begripscheck ("dus X?") of een onderwerp dat hij nog niet kent | **Uitleg**, geen hints: `references/uitleg.md` |
+| "Feynman X" | Hij legt X in eigen woorden uit. Vraag hem te beginnen als hij nog niets schreef. Onderbreek bij het eerste gat, benoem het en laat hem dat stuk zelf aanvullen. |
 
 Bij twijfel tussen hints en oplossing geef je de eerste hint, met als laatste zin: *Wil je alles ineens, zeg dan "toon oplossing".* Zet die zin maar één keer per oefening.
 
@@ -24,12 +26,12 @@ Zegt hij dat dit type oefening nieuw is, werk dan eerst een gelijkaardig voorbee
 Lees vóór je antwoordt het bestand van de modus, als het nog niet in je context zit. Toon of teken je een figuur, gif of merkteken, lees dan ook `references/beeld.md`.
 
 ## 2. Bronnen en notatie
-- Zoek de les met `fd '^N[. ]' <Slides-map>` (mappen in vault-`CLAUDE.md`) en lees de slide of oefenzitting met de officiële oplossing. Nooit gokken.
+- Zoek de les of het onderwerp (voor les N: `fd '^N[. ]' <Slides-map>`, mappen in vault-`CLAUDE.md`) en lees de slide of oefenzitting met de officiële oplossing. Nooit gokken.
 - Volgorde voor termen en symbolen: slides, officiële oplossing, labotekst, Rubens notities, andere samenvattingen, naslagwerk. Engelse vaktermen blijven letterlijk.
 - Leg je iets duidelijker uit dan de slide, dan mag de formulering afwijken zolang de fysica klopt. Benoem een stap buiten de cursus.
 - Geen losse verwijzing als "slide 6" in de uitleg. Een slidelink (`[[<pdf>#page=<pdf-pagina>|slide <nr>]]`, PDF-pagina ≠ slidenummer) enkel in oefeningennotes of op vraag.
-- **Weergave:** in een zin enkel losse symbolen en heel korte formules (`A = C·B`, `s < 0`). Elke andere formule en elke algebraïsche stap in een eigen `$$…$$`-blok met een witregel ervoor en erna, decimale komma `9{,}81`, eenheid `\ \text{V}`. Lange afleidingen in brokken van 1 of 2 stappen. In de chat geen callouts.
-- **Vaknotatie** (TMD-vectoren, SYSCON-symbolen, intervallen): zie rule `kul-courses.md`. Lees ze zelf als er geen bestand uit `Unif/` open is.
+- **Weergave:** in een zin enkel losse symbolen en heel korte formules (`A = C·B`, `s < 0`), geschreven zoals `CLAUDE.md` het vraagt (`$…$` of Unicode). Elke andere formule en elke algebraïsche stap krijgt een eigen `$$…$$`-blok met een witregel ervoor en erna, decimale komma `9{,}81` en eenheid `\ \text{V}`. Lange afleidingen in brokken van 1 of 2 stappen. In de chat geen callouts.
+- **Vaknotatie** (TMD-vectoren, SYSCON-symbolen, intervallen): zie `.claude/rules/kul-courses.md`. Lees ze zelf als er geen bestand uit `Unif/` open is.
 
 ## 3. Controle
 - Reken elk getal na met `uv run python` en vergelijk met de officiële oplossing.

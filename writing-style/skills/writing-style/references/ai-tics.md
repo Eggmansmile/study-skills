@@ -1,6 +1,6 @@
 # Woorden en constructies om te vermijden
 
-Stijlafspraak, geen bewezen leerwinst (zie `onderzoek.md`). `scripts/stijlcheck.py` leest dezelfde soorten na.
+Stijlafspraak, geen bewezen leerwinst (zie `onderzoek.md`). Gebruik de lijst bij het nalezen. Eén los woord dat exact zegt wat je bedoelt, mag blijven staan. Een opeenstapeling herwerk je. `scripts/stijlcheck.py` leest dezelfde soorten na.
 
 | Vermijd | Schrijf |
 |---|---|
@@ -16,7 +16,7 @@ Stijlafspraak, geen bewezen leerwinst (zie `onderzoek.md`). `scripts/stijlcheck.
 | het model suggereert, de tekst betoogt | volgens het model |
 | energieomzettingsefficiëntieverbetering (gestapelde naamwoorden) | het rendement van de omzetting stijgt |
 | em-dash (`—`), puntkomma of haakjes om een redenering samen te persen | punt, komma of bindwoord |
-| eerst X, daarna Y (aankondiging van de opbouw) | (schrap; één zin met de vragen van een hoofdstuk mag blijven) |
+| eerst X, daarna Y (aankondiging van de opbouw) | (schrap, maar één zin met de vragen van een hoofdstuk mag blijven) |
 | Dit hoofdstuk toont…, Je weet nu…, Op het einde zie je…, … komen later terug | (schrap, begin met het feit) |
 | Dat verschil bepaalt wat je eraan doet., X is je wapen tegen Y, de grote vijand | (schrap) of het feit zelf: zo vermijd je Y, de belangrijkste oorzaak |
 | een openingszin die de kop herhaalt, *niet om te zeggen dat…* | (schrap) |
@@ -25,14 +25,14 @@ Stijlafspraak, geen bewezen leerwinst (zie `onderzoek.md`). `scripts/stijlcheck.
 | weggelaten *die, dat, omdat* | laat de kleine woorden staan |
 | delve, intricate, pivotal, showcase, underscore, testament, tapestry, serves as, stands as, boasts | het gewone woord, *is* of *has* |
 | *-ing*-staart (*…, highlighting its importance*) | (schrap), of een zin met een gevolg dat uit het feit volgt |
-| hangt samen met, is linked to, is associated with | het precieze verband (*veroorzaakt, verlaagt*) als de bron dat geeft; enkel bij een correlatie mag het |
+| hangt samen met, is linked to, is associated with | het precieze verband (*veroorzaakt, verlaagt*) als de bron dat geeft. Enkel bij een correlatie mag het |
 | experts say, studies show, onderzoek toont aan (zonder bron) | de bron en haar resultaat, anders schrappen |
 | Goede vraag!, Hopelijk helpt dit, Great question!, I hope this helps, verwijzing naar trainingsdata of kennisgrens | (schrap) |
 | Here's the thing, Let's dive in, some might say, Ultimately, less X, more Y | (schrap, begin met het feit) |
 | could potentially, might arguably | één woord: *can, may* |
 | opeenvolgende zinnen met dezelfde opening die als losse opsomming klinken | voeg ze samen, met behoud van de vaste term |
 
-Wissel zinslengte af, zodat de tekst niet robotachtig klinkt. Hoogstens één alledaagse analogie per begrip.
+Een tic verdwijnt door de zin opnieuw te denken, niet door één woord te wisselen. Wissel zinslengte en openingen af, maar houd vaktermen gelijk. Eén goede analogie per begrip is meestal genoeg.
 
 ## Voorbeeld (Filosofie)
 *Fout:* "Het is belangrijk om op te merken dat het *intelligent design-argument* niet alleen een vaste plaats voor alles veronderstelt, maar ook een hiërarchie inhoudt. Het uitvoeren van een genezing herstelt die plaats; verbeteren brengt een verandering aan, zorgend voor een moreel probleem. Enerzijds dient die hiërarchie als norm, anderzijds toont evolutie dat de grens tussen mens en dier niet vastligt — waardoor de hiërarchie vervalt."

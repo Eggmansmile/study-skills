@@ -2,6 +2,14 @@
 
 Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een regel in `SKILL.md` of `.claude/rules/kul-courses.md` wijzigt.
 
+## Inhoud
+- Eerst dit, dan pas wijzigen
+- Hints of oplossing (`SKILL.md` 1, `hints.md`)
+- Volledige oplossing (`oplossing.md`)
+- Uitleg (`uitleg.md`) / Vervolgvragen / Vrijheid / Merktekens
+- Niet als bewijs gebruiken / Kwaliteitscontrole / Algemeen onderzoek
+- Logboek
+
 ## Eerst dit, dan pas wijzigen
 1. Zoek de rij van de regel en kijk naar de status en de grenzen.
 2. Bepaal of het bewijs de regel echt draagt: is er een toets zónder AI gemeten, bij welke leerlingen, met welke controlegroep?
@@ -11,12 +19,13 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 
 **Status:** **R** = zelf gelezen in het artikel. **A** = alleen abstract of overzicht. **O** = nog niet nagekeken. **C** = richtlijn. **P** = voorkeur van Ruben. Geen enkele studie testte deze skill: de toepassing is een afleiding.
 
-## Hints of oplossing (secties 1 en 2)
+## Hints of oplossing (`SKILL.md` 1, `hints.md`)
 | Regel | Bron en resultaat | Status en grenzen |
 |---|---|---|
 | Hints zijn de standaard | [Bastani e.a. (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/): vrije GPT +48 % bij het oefenen, maar -17 % op het examen zonder AI. De hintversie: +127 % bij het oefenen, examen niet verschillend van de controlegroep (-0,004) | R; wiskunde, middelbaar. Hints voorkomen verlies, ze bewijzen geen winst |
-| **Tegenbewijs** | [Contractor & Reyes (2026)](https://arxiv.org/abs/2607.08849), 211 studenten: vrije AI +0,28 SD meteen, +0,21 na een week (p = 0,068). De winst bleef bij wie AI als tutor gebruikte en verdween bij wie AI liet schrijven | R; daarom blijft "toon oplossing" altijd beschikbaar |
-| AI kan het examen wél verbeteren, als ze voor het vak ontworpen is | [arXiv 2611.19099](https://arxiv.org/abs/2611.19099) (nov 2026), 7200 studenten, 19 universiteiten, vooral toegepaste STEM, examens onder toezicht: +0,32 SD [0,06; 0,59] met AI die de lesgever zelf ontwierp | R (resultaten); preprint, veel verschillende ontwerpen, dus zegt niet welke regel werkt. Steunt het gebruik van eigen slides en cursusnotatie enkel indirect |
+| **Tegenbewijs** | [Contractor & Reyes (2026)](https://arxiv.org/abs/2607.08849), 211 studenten: vrije AI +0,28 SD meteen, +0,21 na een week (p = 0,068). De winst bleef bij wie AI als tutor gebruikte en verdween bij wie AI liet schrijven | R (abstract gecontroleerd); studenten schreven een essay over een onbekend onderwerp, geen rekenoefeningen. Daarom blijft "toon oplossing" altijd beschikbaar |
+| AI kan het examen wél verbeteren, als ze voor het vak ontworpen is | [Li e.a. (2026, arXiv 2611.19099)](https://arxiv.org/abs/2611.19099), 7200 studenten, 19 universiteiten, examens onder toezicht: +0,32 SD [0,06; 0,59] op studentniveau (+0,26 SD [0,02; 0,51] op klasniveau) met AI die de lesgever zelf ontwierp | R (HTML); preprint, veel verschillende ontwerpen, dus zegt niet welke regel werkt. Steunt het gebruik van eigen slides en cursusnotatie enkel indirect |
+| Zelf een fout laten herstellen (`hints.md`, `studiecoach`) | [Asher, Cao & Carvalho (2026, arXiv 2611.20061)](https://arxiv.org/abs/2611.20061), 400 volwassenen die vergelijkingen opstellen: socratische foutcorrectie herstelde 64 % van de fouten en gaf +0,24 SD op de natoets tegenover generieke of gepersonaliseerde uitleg (die niet beter scoorden dan enkel het juiste antwoord), maar duurde bijna dubbel zo lang | A (abstract); preprint, online experiment, geen ingenieursstudenten |
 | Idem | [arXiv 2609.14789](https://arxiv.org/abs/2609.14789) (2026), 929 leerlingen wetenschappen: g = 0,33 [0,18; 0,48] tegenover zelf herhalen | A; 31% uitval, toets op maat van het platform |
 | Moeilijkheid aanpassen aan de student (`studiecoach`) | [arXiv 2608.16907](https://arxiv.org/abs/2608.16907) (2026), Python, 10 scholen: aangepaste volgorde van oefeningen +0,15 SD op een examen zonder AI | A; met een leeralgoritme, niet met niveaus 0-5 |
 | Hints na een eigen fout | Oreopoulos e.a., [EdWorkingPaper 26-1552](https://edworkingpapers.com/ai26-1552), > 6000 leerlingen: AI hielp na fouten, uitgestelde winst klein en enkel met een mastery-opzet | A |
@@ -24,13 +33,13 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Zeg wat fout is, waarom, en hoe je het herkent | [Wisniewski, Zierer & Hattie (2020)](https://doi.org/10.3389/fpsyg.2019.03087), 435 studies: feedback met veel informatie d = 0,99 [0,82; 1,15], corrigerend 0,46, beloning of straf 0,24 | R; grote heterogeniteit, scheve funnel plot |
 | Idem | [Van der Kleij e.a. (2015, ERIC EJ1081708)](https://doi.org/10.3102/0034654314564881), 40 studies: uitleg 0,49, juist antwoord 0,32, enkel juist/fout 0,05. [Mertens e.a. (2022, EJ1372783)](https://doi.org/10.1037/edu0000764) wijst in dezelfde richting | A; computerfeedback |
 | Per stap controleren | [VanLehn (2011)](https://eric.ed.gov/?id=EJ946764): stapsgewijze tutor 0,76, enkel eindantwoord 0,31, menselijke tutor 0,79, telkens tegenover geen tutor | R (slides van de auteur); rechtstreeks stap tegenover antwoord 0,40, maar op 2 effecten |
-| Eén vraag, daarna de fout zelf aanpakken | [arXiv 2609.38346](https://arxiv.org/abs/2609.38346), 20 462 beurten met een chemietutor: herstel 55,5 % na de eerste vraag, 28,1 % na een tweede, 39,8 % als de tutor dan de fout aanpakt | R; correlatie, enkel de volgende beurt |
-| Nooit "snap je het?" | zelfde studie: laagste kans op herstel (odds ratio 0,37). Een deel van het antwoord geven: 0,81 | R; correlatie |
+| Eén vraag, daarna de fout zelf aanpakken | [Ahtisham e.a. (2026, arXiv 2609.38346)](https://arxiv.org/abs/2609.38346), 20 462 beurten met een chemietutor: herstel 55,5 % na de eerste vraag, 28,1 % na een tweede, 39,8 % als de tutor dan de fout aanpakt | R (HTML); correlatie, enkel de volgende beurt |
+| Nooit "snap je het?" | zelfde studie: begripschecks hadden de laagste kans op herstel (AOR 0,37 [0,28; 0,48]). Een deel van het antwoord geven: AOR 0,81 [0,70; 0,94] | R (HTML); correlatie |
 | Eerst het vrijlichaamsschema | [Rosengrant e.a. (2009)](https://doi.org/10.1103/PhysRevSTPER.5.010108), 12 opgaven: 85 % juist met een correct VLS, 71 % bijna correct, 49 % zonder, 38 % met een fout VLS | R; correlatie, natuurkunde 1e jaar |
 | **Tegenbewijs** voor hints in trappen | [Cao e.a. (2026)](https://arxiv.org/html/2604.07469v2), 199 studenten: meteen het juiste antwoord met uitleg gaf een hogere natoets dan feedback in lagen (11,24 tegen 10,40; p = 0,02; ηp² = 0,027) | R (methode en resultaten); preprint, begripsleerstof over multimedia, natoets meteen erna en gelijk aan de voortoets. Zegt weinig over hints bij rekenoefeningen, dus de trappen blijven |
-| Hooguit 6 zinnen per hint | geen studie. LearnLM-proef ([arXiv 2512.23633](https://arxiv.org/abs/2512.23633), N = 165): 44,3 % van de correcties door menselijke tutors ging over tempo | P, zwak gesteund (R) |
+| Hint meestal hoogstens 6 zinnen | geen studie. LearnLM-proef ([arXiv 2512.23633](https://arxiv.org/abs/2512.23633), N = 165): 44,3 % van de correcties door menselijke tutors ging over tempo | P, zwak gesteund (R) |
 
-## Volledige oplossing (sectie 3)
+## Volledige oplossing (`oplossing.md`)
 | Regel | Bron en resultaat | Status en grenzen |
 |---|---|---|
 | Uitgewerkt voorbeeld bij nieuwe stof | [Barbieri e.a. (2023, ERIC EJ1364058)](https://doi.org/10.1007/s10648-023-09745-1), 55 studies, 181 effecten: g = 0,48 | A; wiskunde |
@@ -42,23 +51,29 @@ Dit bestand wordt niet geladen bij gewoon gebruik. Je leest het vóór je een re
 | Idem: andere context, zelfde principe | [MIT Teaching + Learning Lab](https://tll.mit.edu/teaching-resources/how-people-learn/worked-examples/): wissel de uiterlijke kenmerken af, zodat studenten geen oplossing uit het hoofd leren | C, zelf gelezen |
 | Zelf een fout zoeken, uitleggen en verbeteren | [Wang e.a. (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9203230/), gerandomiseerd, 91 studenten medische statistiek, 10 weken: wie eerst leerde hoe je een fout uitlegt, scoorde hoger op het eindexamen (77,5 tegen 72,5; partiële η² = 0,30). Beide groepen kregen voorbeelden met fouten | R; andermans fouten, training door een docent, één vak. Geen regel op gebaseerd |
 | Idem, enkel bij gelijkende types | [Brunmair & Richter (2019)](https://doi.org/10.1037/bul0000209): g = 0,42 totaal, wiskunde 0,34 [0,11; 0,57], sterker bij gelijkende categorieën | R |
-| Blokken, één route, tags, 1 regel controle | geen bron | P |
+| Blokken (korter bij 1 of 2 stappen, 0.9.0), één route, tags, 1 regel controle | geen bron; [Wittwer & Renkl (2010)](https://link.springer.com/doi/10.1007/s10648-010-9136-5): extra uitleg bij een uitgewerkt voorbeeld helpt weinig, en meer bij begrip dan bij een procedure (A) | P |
 
-## Uitleg (sectie 4)
+## Uitleg (`uitleg.md`)
 | Regel | Bron en resultaat | Status en grenzen |
 |---|---|---|
-| Alles letterlijk, elke vergelijking apart met één zin | feedback van Ruben | P |
+| Bij een slide of afleiding: alles letterlijk, elke vergelijking apart met één zin. Bij één waaromvraag enkel wat nodig is (0.9.0) | feedback van Ruben | P |
 | "Wat is X?" in hoogstens 120 woorden, met een concreet voorbeeld | [Sharmin e.a. (2026)](https://arxiv.org/abs/2607.08952), 1718 verwarde momenten van 152 studenten: per 100 extra woorden 20 % lagere odds op begrip (OR 0,80 [0,72; 0,89]); met voorbeeld of analogie OR 2,08 [1,23; 3,51]. [Sundararajan & Adesope (2020)](https://rex.libraries.wsu.edu/esploro/outputs/journalArticle/Keep-it-Coherent-A-Meta-Analysis-of/99900601155501842), 58 studies: weetjes die niet nodig zijn schaden het leren | P voor het getal 120. Sharmin: R (via agent), correlatie, preprint, GPT-4o mini, moeilijke vragen kunnen zelf langere antwoorden uitlokken. Sundararajan: A |
 | Mik op 80 bij een grens van 120 | [Prompting Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6): het model gaat over woordgrenzen, mik op ±70 %. Regels die grammatica schrappen maken de tekst moeilijker | C; geschreven voor de API, niet voor Claude Code |
 | Symbolen vooraf, tekst bij de vergelijking | [Mayer (2021)](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf): *pre-training* d = 0,78, *contiguity* d = 0,82 | A; eigen labo |
 | Eerst zelf proberen mag, is niet de standaard | [Sinha & Kapur (2021)](https://doi.org/10.3102/00346543211019105): probleem eerst g = 0,36 [0,20; 0,51] voor inzicht en transfer. Tegenover begeleid probleemoplossen: -0,08, niet significant (werkversie) | A |
 
-## Vervolgvragen (sectie 4)
+## Vervolgvragen (`uitleg.md`)
 | Regel | Bron en resultaat | Status en grenzen |
 |---|---|---|
 | Enkel de ontbrekende schakel, bij herhaling concreter in plaats van langer, foute aanname eerst | [`SenmuuuuW/universal-diagnostic-tutor-skill`](https://github.com/SenmuuuuW/universal-diagnostic-tutor-skill), [`cdmorozov/claude-tutors`](https://github.com/cdmorozov/claude-tutors); indirect Sharmin e.a. (2026), zie hierboven | P; geen studie over deze regels |
 
-## Merktekens op figuren (sectie 4)
+## Vrijheid (0.9.0)
+| Regel | Bron en resultaat | Status en grenzen |
+|---|---|---|
+| Modus, geen uitkomst bij hints, notatie en narekenen liggen vast; volgorde, lengte en blokken zijn standaarden | [Anthropic, skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): veel vrijheid waar de aanpak van de situatie afhangt | C, zelf gelezen; vraag van Ruben (P). Zie ook `writing-style`, "Vrijheid en regels" |
+| Foute aanname: noem ze, zeg waarom ze niet klopt en geef het juiste idee | [Schroeder & Kucera (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8784251/): g = 0,41 [0,30; 0,51], 44 vergelijkingen, n = 3869 (Trim-and-Fill: 0,28 [0,16; 0,39]) | R (PMC); korte eenmalige teksten (max. 1542 woorden), geen directe toets op voorkennis zonder denkfout |
+
+## Merktekens op figuren (`beeld.md`)
 | Regel | Bron en resultaat | Status en grenzen |
 |---|---|---|
 | Nummers, pijlen en korte labels op de figuur zelf | [Schroeder & Cenkci (2018)](https://doi.org/10.1007/s10648-018-9435-9): tekst bij de figuur g = 0,63 | A; geen studie over door AI geplaatste pijlen |
@@ -100,6 +115,8 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-30 | 0.9.1: `<vak>` verwijderd uit `description` (geen XML-tags in YAML-frontmatter); begripscheck ("dus X?") naar `uitleg.md` en `"klopt dit?"` bij oefeningen in de modustabel; `Feynman X` verduidelijkt; weergaveregel verwijst naar globale `CLAUDE.md` (desktop tegenover terminal); voorbeeld 2 in `hints.md` hersteld (vroeg nog 2 stappen); pijlenketen in `oplossing.md` weg en kinetisch schema bij dynamica toegevoegd; tabelregel in `uitleg.md` gelijkgetrokken met `writing-style`; puntkomma's en tekencode-check in `beeld.md` hersteld; `studiecoach` filtert op open verwarringspunten, verruimt "fysisch" naar "fysisch of logisch" en sluit antwoorden na hint of aanvulling expliciet uit van niveauwinst; inhoudsopgave en geverifieerde bronnen (Li 2026, Ahtisham 2026, Asher 2026, Schroeder & Kucera 2022 via PMC) in `onderzoek.md` | strenge audit van regels, best practices, voorkeuren en onderzoek; niet getest bij studenten |
+| 2026-12-30 | 0.9.0 (sprong vanaf 0.4.6, zelfde nummer als `writing-style`): vaste regels en standaarden gescheiden; `uitleg.md` is een werklijst in plaats van 7 verplichte punten; `oplossing.md` mag korter bij een kleine oefening; `hints.md` laat de formule weg als de fout er niet over gaat en mag een trap overslaan | vraag van Ruben (P). Hints als standaard, één handeling per hint en de grens van 120 woorden bleven, omdat daar onderzoek achter zit. `studiecoach` niet gewijzigd. Niet getest |
 | 2026-12-29 | 0.4.3: annotaties met punten, cirkels, bewegingspijlen en zones, gereedschap vrij (vervangt `slideannot` uit 0.3.19) | vraag van Ruben (P). Effect niet getest |
 | 2026-12-29 | 0.4.2: "wat is X?" zoekt enkel in slides, notities en samenvatting, transcript pas bij onduidelijkheid; `studiecoach` vult *Wat hielp* aan in plaats van te overschrijven | externe review, goedgekeurd door Ruben (P). Slide, afleiding en waaromvraag blijven alle bronnen gebruiken (0.4.0). Niet getest |
 | 2026-12-29 | 0.4.1: de hint eindigt met een gewone zin, zonder het label *Probeer dit:*. Nog altijd precies één handeling | vraag van Ruben (P) |

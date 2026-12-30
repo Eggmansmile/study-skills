@@ -1,6 +1,14 @@
 # Voorbeelden om na te volgen
 
-Volg de opbouw, niet de woorden. Pas de lengte aan het onderwerp aan en neem inhoud altijd uit de bronnen van het vak.
+Ze tonen hoe duidelijk het moet zijn, niet het enige juiste stramien. Kijk waarom elk voorbeeld werkt en kies dan de opbouw die bij jouw onderwerp past. Inhoud komt altijd uit de bronnen van het vak.
+
+## Inhoud
+- 1. Mechanisme met figuur (Typst)
+- 2. Verwarbare begrippen (Typst)
+- 3. Afleiding (LaTeX)
+- 4. Drie of meer opties vergelijken (Typst)
+- 5. Uitgewerkte oefening (Typst)
+- 6. Voor- en nadelen (Typst)
 
 ## 1. Mechanisme met figuur (Typst)
 **Fout:** alles klopt, maar je leest niet waarom de amplitude daalt, en de figuur staat een pagina verder.
@@ -114,7 +122,7 @@ De gelekte common mode werkt als een extra spanning aan de ingang.
 $ V_"fout" = V_"cm" / "CMRR" = (5 "V") / 10^5 = 50 "µV" $
 
 Vergelijk die fout met het nuttige signaal.
-$ epsilon = V_"fout" / (V_1 - V_2) = (50 "µV") / (5 "mV") = 1 "%" $
+$ epsilon = V_"fout" / (V_1 - V_2) = (50 "µV") / (5 "mV") = 0","01 = 1 "%" $
 ```
 
 ## 6. Voor- en nadelen (Typst)
@@ -124,7 +132,7 @@ $ epsilon = V_"fout" / (V_1 - V_2) = (50 "µV") / (5 "mV") = 1 "%" $
 - *Voordelen:* een groter werkbereik (de GEOfba200 haalt bijvoorbeeld >155 dB dynamisch bereik) en makkelijk te testen, wat essentieel is voor airbags.
 ```
 
-**Goed:** één eigenschap per bullet. De reden staat in de uitleg erboven.
+**Goed:** één eigenschap per bullet. De werking staat in de uitleg erboven.
 
 ```typst
 *Voordelen:*

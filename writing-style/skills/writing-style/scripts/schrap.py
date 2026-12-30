@@ -28,12 +28,13 @@ def weiger(tekst, stuk):
     j = i + len(stuk)
     voor, na = tekst[:i], tekst[j:]
     regel = voor.rsplit("\n", 1)[-1]
-    if regel.strip() and not re.fullmatch(r"\s*([-+]|\d+\.)\s+", regel) \
+    if regel.strip() and not re.fullmatch(r"\s*(?:[-+*]|\d+\.|\\item)\s+", regel) \
             and not re.search(r"[.?!][*_)\]]*\s+$", regel):
         return "begint midden in een zin", i
     if not re.search(r"[.?!][*_)\]]*$", stuk) or (na and not na[0].isspace()):
         return "eindigt niet op een zinseinde", i
-    if re.search(r"^\s*(=|#|\\|//)", stuk, re.M) or re.search(r"#\w+[\[(]|<[\w:.-]+>|\\label|\\begin|\$\$", stuk):
+    if re.search(r"^\s*(?:=|#|//|\\(?:part|chapter|(?:sub)*section|(?:sub)?paragraph|input|include|begin|end|frm|label|caption|includegraphics)\b)", stuk, re.M) \
+            or re.search(r"#\w+[\[(]|<[\w:.-]+>|\\label|\\begin|\$\$", stuk):
         return "bevat kop, label, kader of code", i
     if re.search(r"(^|\n)\s*\$ |\$\s*(\n|$)", stuk):
         return "bevat een vrijstaande formule", i
@@ -51,8 +52,11 @@ def main():
     args = [a for a in sys.argv[1:] if a != "--schrijf"]
     if len(args) != 2:
         sys.exit(__doc__)
-    tekst = open(args[0], encoding="utf-8").read()
-    lijst = open(args[1], encoding="utf-8").read()
+    try:
+        tekst = open(args[0], encoding="utf-8").read()
+        lijst = open(args[1], encoding="utf-8").read()
+    except OSError as e:
+        sys.exit(f"kan bestand niet lezen: {e.filename} ({e.strerror or e})")
     stukken = re.findall(r"^<<<\n(.*?)\n>>>[ \t]*([^\n]*)", lijst, re.S | re.M)
     if not stukken:
         sys.exit("geen stukken gevonden in de schraplijst")
@@ -67,7 +71,7 @@ def main():
         begin = tekst.rfind("\n", 0, i) + 1
         eind = tekst.find("\n", j)
         eind = len(tekst) if eind < 0 else eind
-        if re.fullmatch(r"\s*([-+]|\d+\.)?\s*", tekst[begin:i]) and not tekst[j:eind].strip():
+        if re.fullmatch(r"\s*(?:[-+*]|\d+\.|\\item)?\s*", tekst[begin:i]) and not tekst[j:eind].strip():
             tekst = tekst[:begin] + tekst[eind + 1:]  # hele regel of bullet weg
         else:
             tekst = tekst[:i] + tekst[j:].lstrip(" ")

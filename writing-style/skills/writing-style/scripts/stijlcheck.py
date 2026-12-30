@@ -160,7 +160,7 @@ def check(name, raw, kort=False):
                 if fig_depth <= 0:
                     fig_depth = 0
                     prev_was_fig = True
-            elif rs.startswith("#figure("):
+            elif rs.startswith(("#figure(", "#wrap-figure(")):
                 if prev_was_fig:
                     add(i, "gestapelde figuren zonder tekst ertussen", rs)
                 if re.search(r"\bplacement\s*:\s*(?!none\b)", rs):
@@ -200,11 +200,14 @@ def check(name, raw, kort=False):
             in_vn = bool(vn)
         if "—" in s:
             add(i, "em-dash", s)
+        # niet: interval [a ; b], een regel die op ; eindigt (opsomming of programmacode), een LaTeX-tabelrij
+        if not code and ";" in re.sub(r"\[[^\[\]]*;[^\[\]]*\]|;\s*(?://.*)?$", "", s) and not (ext == "tex" and "&" in s):
+            add(i, "puntkomma", s)
         if len(re.findall(r"→|\\rightarrow|->|⇒", s)) >= 2 and not s.startswith("|"):
             add(i, "pijlenketen", s)
         if item or code:
             flush()
-            if item or (code and re.match(r"^#(?:figure|frm|table)\b|^=+\s|^\\(?:frm|begin\{(?:figure|wrapfigure|table)|(?:sub)*section|chapter)\b", raw_lines[i - 1].strip())):
+            if item or (code and re.match(r"^#(?:(?:wrap-)?figure|frm|table)\b|^=+\s|^\\(?:frm|begin\{(?:figure|wrapfigure|table)|(?:sub)*section|chapter)\b", raw_lines[i - 1].strip())):
                 if prose_run > MAX_PROSE_RUN:
                     add(i - 1, f"lang prozablok ({prose_run} woorden zonder formule/figuur/lijst)", s)
                 prose_run = 0
@@ -253,11 +256,27 @@ def figuren(raw, ext, add):
                 "tex": (r"\\label\{(fig:[^}]+)\}", r"\\(?:auto|c|C)?ref\{(fig:[^}]+)\}")}.get(ext, (None, None))
     if not lab:
         return
+    labels = [(m.start(), m[1]) for m in re.finditer(lab, raw) if "#" not in m[1]]
+    aanroepen = []
+    if ext == "tex":  # eigen figuurmacro's (\imfig): een argument van de aanroep is het label
+        for d in re.finditer(r"\\(?:re)?newcommand\*?\{?\\(\w+)\}?\[(\d)\](?=\{)", raw):
+            body = raw[d.end():einde(raw, d.end()) or d.end()]
+            if not (in_body := re.search(r"\\label\{([\w:.-]*)#(\d)\}", body)):
+                continue
+            for m in re.finditer(rf"\\{d[1]}(?![A-Za-z])(?=\s*\{{)", raw):
+                args, i = [], m.end()
+                while len(args) < int(d[2]) and (a := re.compile(r"\s*(?=\{)").match(raw, i)) and (e := einde(raw, a.end())):
+                    args.append(raw[a.end() + 1:e - 1])
+                    i = e
+                if len(args) == int(d[2]) and (naam := in_body[1] + args[int(in_body[2]) - 1]).startswith("fig:"):
+                    labels.append((m.start(), naam))
+                    aanroepen.append((m.start(), i))
     # tel enkel woorden buiten figuurcode, want een CeTZ- of TikZ-figuur telt veel bronregels
     if ext == "typ":
-        zones = [(m.start(), einde(raw, m.end()) or m.end()) for m in re.finditer(r"#figure(?=\()", raw)]
+        zones = [(m.start(), einde(raw, m.end()) or m.end()) for m in re.finditer(r"#(?:wrap-)?figure(?=\()", raw)]
     else:
         zones = [m.span() for m in re.finditer(r"(?s)\\begin\{(figure|wrapfigure)\*?\}.*?\\end\{\1\*?\}", raw)]
+        zones = sorted(zones + aanroepen)
 
     def afstand(a, b):
         a, b = sorted((a, b))
@@ -275,11 +294,11 @@ def figuren(raw, ext, add):
     refs = {}
     for m in re.finditer(ref, raw):
         refs.setdefault(m[1], []).append(m.start())
-    for m in re.finditer(lab, raw):
-        if m[1] not in refs:
-            add(raw.count("\n", 0, m.start()) + 1, "figuur zonder verwijzing in dit bestand: legt de tekst ze uit?", m[1])
-        elif (n := min(afstand(m.start(), k) for k in refs[m[1]])) > FIG_DISTANCE:
-            add(raw.count("\n", 0, m.start()) + 1, f"figuur {n} woorden van haar dichtste verwijzing", m[1])
+    for pos, naam in labels:
+        if naam not in refs:
+            add(raw.count("\n", 0, pos) + 1, "figuur zonder verwijzing in dit bestand: legt de tekst ze uit?", naam)
+        elif (n := min(afstand(pos, k) for k in refs[naam])) > FIG_DISTANCE:
+            add(raw.count("\n", 0, pos) + 1, f"figuur {n} woorden van haar dichtste verwijzing", naam)
 
 
 def zonder_code(raw, ext):
@@ -522,7 +541,7 @@ def compare_alles(oud, nieuw, budget=False):
     if not os.path.isdir(oud):
         a, b = compare(oud, nieuw)
     else:
-        lijst = lambda d: {x for x in os.listdir(d) if x.endswith((".typ", ".tex", ".md"))}
+        lijst = lambda d: {x for x in os.listdir(d) if x.endswith((".typ", ".tex", ".md")) and x not in ("PLAN.md", "OUTLINE.md")}
         namen, tellen = sorted(lijst(oud) | lijst(nieuw)), []
         for n in namen:
             p, q = os.path.join(oud, n), os.path.join(nieuw, n)
@@ -542,7 +561,12 @@ def compare_alles(oud, nieuw, budget=False):
 
 
 def lees(f):
-    return sys.stdin.read() if f == "-" else open(f, encoding="utf-8", errors="replace").read()
+    if f == "-":
+        return sys.stdin.read()
+    try:
+        return open(f, encoding="utf-8", errors="replace").read()
+    except OSError as e:
+        sys.exit(f"kan bestand niet lezen: {f} ({e.strerror or e})")
 
 
 def self_test():
@@ -572,6 +596,8 @@ def self_test():
         ("vet telt over bronregels", "a.typ", "De *a* en *b*\nen *c* en *d* zijn vet.\n", "keer vet", True),
         ("figuur zonder verwijzing", "a.typ", "Tekst.\n#figure(rect())<fig:x>\n", "zonder verwijzing", True),
         ("ongelabelde figuur slikt geen tekst", "a.typ", "Zie @fig:x.\n#figure(rect())\n" + lang * 3 + "\n#figure(rect())<fig:x>\n", "dichtste verwijzing", True),
+        ("figuurmacro zonder verwijzing", "a.tex", "\\newcommand{\\imfig}[2]{\\begin{figure}\\includegraphics{#1}\\label{fig:#2}\\end{figure}}\n\\imfig{a.png}{x}\n", "zonder verwijzing", True),
+        ("figuurmacro met verwijzing", "a.tex", "\\newcommand{\\imfig}[2]{\\begin{figure}\\includegraphics{#1}\\label{fig:#2}\\end{figure}}\nZie \\autoref{fig:x}.\n\\imfig{a.png}{x}\n", "zonder verwijzing", False),
         ("trivial symbool in itemize", "a.tex", "met:\n\\begin{itemize}\n\\item $t$ : de tijd\n\\end{itemize}\n", "triviale met", True),
         ("regelnummer na meerregelige formule", "a.typ", "Zie $a +\nb$ hier.\n\nDe motor — stopt.\n", "  4: em-dash", True),
         ("gewone zin met met", "a.md", "Bereken met $B$, $l$, $I$, $r$ en $N$ het koppel.\n", "symbolen en termen", True),
@@ -580,6 +606,11 @@ def self_test():
         ("lange bullet bij nadelen", "a.tex", "\\textbf{Nadelen:}\n\\begin{itemize}\n\\item " + "woord " * 20 + "\n\\end{itemize}\n", "lange bullet bij voor-", True),
         ("lange bullet elders", "a.md", "Voordelen:\n- *Klein:* 2 mm\n\nDe stappen:\n- " + "woord " * 20 + "\n", "lange bullet bij voor-", False),
         ("em-dash", "a.md", "De motor — die draait — stopt.\n", "em-dash", True),
+        ("puntkomma in proza", "a.md", "De stroom stijgt; de weerstand blijft gelijk.\n", "puntkomma", True),
+        ("puntkomma in interval mag", "a.md", "Het bereik is [0 ; 5] V.\n", "puntkomma", False),
+        ("puntkomma op het einde van een bullet mag", "a.md", "- kantoorapparatuur;\n", "puntkomma", False),
+        ("programmacode mag", "a.tex", "import java.util.*; // alle klassen\n", "puntkomma", False),
+        ("wrap-figure telt niet als proza", "a.typ", "Zie @fig:w.\n#wrap-figure(rect(" + lang * 3 + "), label: <fig:w>)[Kort.]\n", "dichtste verwijzing", False),
         ("maalteken in #let is geen vet", "a.typ", "#let f(a) = {\n  let b = 2*a*3 + 4*a*5 + 6*a*7 + 8*a*9\n  b\n}\nTekst.\n", "keer vet", False),
     ]
     fout = 0
@@ -638,6 +669,11 @@ def self_test():
             with open(os.path.join(d, m, "a.md"), "w", encoding="utf-8") as h:
                 h.write(inhoud)
         o, n = os.path.join(d, "oud"), os.path.join(d, "nieuw")
+        with open(os.path.join(n, "PLAN.md"), "w", encoding="utf-8") as h:
+            h.write("plan " * 20)
+        ok = "PLAN.md" not in loop(compare_alles, o, n)
+        fout += not ok
+        print(("ok   " if ok else "FOUT ") + "PLAN.md telt niet mee")
         for naam, a, b, moet in (("budget faalt bij groei", o, n, 1), ("budget slaagt bij krimp", n, o, 0)):
             with contextlib.redirect_stdout(io.StringIO()):
                 ok = compare_alles(a, b, budget=True) == moet

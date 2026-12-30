@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Controleert na een herwerking of enkel gewijzigd is wat de triage in PLAN.md toestaat. Wijzigt niets.
 
 Gebruik: triagecheck.py <PLAN.md> <oud> <nieuw>    (twee bestanden of twee mappen; exitcode 1 bij een fout)
@@ -52,7 +53,7 @@ def lees(pad):
     uit = []
     for p in paden:
         ext = p.rsplit(".", 1)[-1].lower()
-        if ext in KOP and os.path.basename(p) != "PLAN.md" and os.path.isfile(p):
+        if ext in KOP and os.path.basename(p) not in ("PLAN.md", "OUTLINE.md") and os.path.isfile(p):
             with open(p, encoding="utf-8", errors="replace") as h:
                 uit += secties(h.read(), ext)
     return uit
