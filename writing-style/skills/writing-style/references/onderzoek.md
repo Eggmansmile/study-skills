@@ -189,6 +189,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-31 | 0.11.4: een formule die al zichtbaar in de subsectie staat, wordt niet herhaald; eerst het gewone geval, een uitzondering erachter (`formules.md`) | vraag van Ruben (P): de tekst voelt te ingewikkeld, met EM p. 39 als voorbeeld. Niet getest |
 | 2026-12-31 | 0.11.3: oordeel KEEP/TRIM/PATCH/REWRITE vóór elke herschrijving; korter of even lang in plaats van even lang; de verse lezer noemt eerst wat weg kan | vraag van Ruben (P), voorstel uit een review die hij doorgaf. Past bij de bronnen over groei in "Tekst van LLM's". Cekini e.a. 2026: korter is niet vanzelf makkelijker, dus de schakels blijven beschermd. Niet getest |
 | 2026-12-31 | 0.11.2: "Vertrek van de oude tekst" geldt niet voor een REWRITE-sectie (`condense.md`) | tegenspraak met `full-summary.md` sectie 3, gemeld in een review die Ruben doorgaf. Redenering, niet getest |
 | 2026-12-31 | 0.11.1: schrap eerst en vul dan pas aan; geen vage opdracht aan een worker; exact woordverschil met hoogstens twee rondes; nieuwe `herschrijf-opdracht.md` (`condense.md`) | vraag van Ruben (P): onderzoek waarom herschrijvingen blijven groeien. Bronnen in "Tekst van LLM's". Toevoegen is een gemeten neiging van modellen, maar de sterkte verschilt per model. De nieuwe volgorde zelf is niet getest |
