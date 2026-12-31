@@ -2,6 +2,12 @@
 
 Laad dit bestand bij "herschrijf", "maak korter", "condenseer" of "verbeter mijn notes". Bij een conflict gaan ze voor op `SKILL.md`.
 
+## Eerst een oordeel
+Geef vóór je een sectie of alinea herschrijft in één regel in de chat het oordeel, met de labels uit `full-summary.md` sectie 2:
+- **KEEP:** de uitleg klopt en is te volgen. Zeg dat en verander niets, ook al vroeg Ruben om te herschrijven.
+- **TRIM:** ze klopt, maar kan korter. Schrap enkel en voeg niets toe.
+- **PATCH** of **REWRITE:** noem in die regel het concrete gat (fout, ontbrekende schakel of verkeerde volgorde). Zonder concreet gat is het KEEP of TRIM.
+
 ## Hoe ver mag je gaan?
 | Ruben zegt | Wat je doet |
 |---|---|
@@ -21,7 +27,7 @@ Laad dit bestand bij "herschrijf", "maak korter", "condenseer" of "verbeter mijn
 - **Schrap eerst volledige zinnen, bijzinnen en bullets**: aankondigingen, herhaling, een kop die de eerste zin herhaalt, bijzaken. Laat de zinnen die blijven letterlijk staan, tenzij ze niet meer aansluiten of zelf omslachtig zijn. Schrap nooit bindwoorden, een tussenstap of de openingszin met het probleem. Tel na met `scripts/stijlcheck.py`.
 - **Een richtlengte is ook een ondergrens.** Zit je er duidelijk onder, controleer dan elke alinea op een verloren stap.
 - **"Te kort" of "te lang" geldt enkel voor de secties die Ruben bedoelt.** Noteer welke dat zijn. Vul je aan, schrap dan elders in dat hoofdstuk evenveel, en meld de groei als dat niet lukt.
-- **Een herschreven sectie blijft standaard even lang als de oude.** Komt er een ontbrekende reden bij, dan gaat iets minder nuttigs in dezelfde sectie weg.
+- **Een herschreven sectie wordt korter of blijft even lang.** Korter zonder verlies van een schakel is winst. Komt er een ontbrekende reden bij, dan gaat iets minder nuttigs in dezelfde sectie weg.
   - *Groeien mag* als de oude tekst slecht uitlegde en dat binnen de lengte niet te herstellen is: geen rode draad, een resultaat zonder reden, een samengeperste redenering of een fout. Zeg Ruben per gegroeide sectie in één zin wat er mis was. "Duidelijker" of "vollediger" is geen reden.
   - *Schrap eerst, vul dan pas aan.* Lijst vóór je schrijft op welke zinnen weg mogen: herhaling van een tabel, figuur of kader, aankondigingen en een begrip dat elders al uitgelegd is (verwijs dan), nooit bindwoorden of een schakel. Die woorden zijn je ruimte. Is er te weinig, vul dan minder gaten of noem de reden om te groeien. Pers niets samen om het passend te krijgen.
   - *Kies dan de gaten.* Noteer hoogstens drie plaatsen waar een student zonder de les vastloopt of een examenvraag niet kan beantwoorden. Elk gat krijgt één bijzin of één zin. Een extra detail uit het transcript is geen gat, want bij elk detail is wel een reden te bedenken.
