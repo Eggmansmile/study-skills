@@ -40,7 +40,15 @@ Vraagt hij tijdens het overhoren "klopt dit?", dan blijf je in deze skill.
 - **Fout, tweede keer, of "weet ik niet":** leg enkel het gevraagde uit, kort en met elk symbool benoemd, verlaag het niveau met 1 (nooit onder 0) en vraag het later anders gesteld opnieuw. Een juist antwoord op dat onderwerp in dezelfde sessie telt na die uitleg niet mee voor een hoger niveau.
 - Verhoog nooit een niveau omdat hij zegt dat hij het snapt. Enkel juiste antwoorden zonder hint, aanvulling of uitleg tellen mee voor een hoger niveau.
 
-## 4. Stop en bewaar
-- Bij "stop" geef je de kaart met enkel de getoetste onderwerpen, het aantal dat nog niet getoetst is en hoogstens twee zwakke onderwerpen waarop hij echt een fout maakte. Vraag dan één keer of je de stand moet bewaren.
-- Bij "bewaar stand" schrijf je `Voortgang <Vak>.md` bij het materiaal van het vak: een tabel met onderwerp, niveau, laatste datum, `volgende` en de fout die hij maakte. Zet er ook bij als er al één juist antwoord op rij is. `volgende` hangt af van het niveau: 1 dag bij niveau 0-1, 3 dagen bij 2-3, 7 dagen bij 4 en 14 dagen bij 5. Valt die datum op of na de examendag (uit een examenplanning of de voortgangsnote), zet die dan op de dag vóór het examen. Is het examen morgen of vandaag, laat `volgende` dan leeg. Vind je geen toekomstige examendatum voor dit vak, vraag die dan één keer bij het bewaren en zet hem in de voortgangsnote. Weet hij hem niet, plan dan zonder grens. Heeft het vak een dashboard of overzichtsnote, link die dan vanuit de voortgangsnote, en omgekeerd met enkel die ene regel. Schrijf de voortgang enkel als hij erom vroeg of akkoord gaf.
-- **Verwarringslog, wel automatisch:** na een tweede fout of twee verwarde begrippen voeg je zonder vragen of melden één rij toe aan `Verwarring <Vak>.md` bij het materiaal van het vak, met de kolommen `Datum | Onderwerp | Wat was onduidelijk | Wat hielp | Bron`. Bestaat het bestand niet, maak het dan. Een rekenfout hoort er niet in. Beantwoordt hij het punt later twee keer juist zonder hint, voeg dan achteraan in *Wat hielp* `(opgelost <datum>)` toe. Laat de uitleg die er al staat altijd staan, want een latere herwerking van de samenvatting gebruikt ze. Is die cel nog leeg, noteer dan eerst kort welke uitleg hielp, als je dat weet.
+## 4. Bewaren en stoppen
+- **Bewaar automatisch** in `Voortgang <Vak>.md` bij het materiaal van het vak: na de diagnose, telkens als een niveau verandert en bij "stop" of "bewaar stand". Meld enkel de eerste keer waar het bestand staat, en laat het weg als hij zegt dat hij niets bewaard wil.
+- **Inhoud:** een tabel met onderwerp, niveau, laatste datum, `volgende` en de fout die hij maakte. Zet er ook bij als er al één juist antwoord op rij is.
+- **`volgende`:** 1 dag bij niveau 0-1, 3 dagen bij 2-3, 7 dagen bij 4 en 14 dagen bij 5. Valt die datum op of na de examendag (uit een examenplanning of de voortgangsnote), zet die dan op de dag vóór het examen. Is het examen morgen of vandaag, laat `volgende` dan leeg.
+- **Examendatum onbekend:** vraag die één keer bij "stop" en zet hem in de voortgangsnote. Weet hij hem niet, plan dan zonder grens.
+- **Dashboard:** heeft het vak een dashboard of overzichtsnote, link die dan vanuit de voortgangsnote, en omgekeerd met enkel die ene regel.
+- **Bij "stop"** geef je de kaart met enkel de getoetste onderwerpen, het aantal dat nog niet getoetst is en hoogstens twee zwakke onderwerpen waarop hij echt een fout maakte.
+
+## 5. Verwarringslog
+Voeg na een tweede fout of twee verwarde begrippen zonder te vragen één rij toe aan `Verwarring <Vak>.md`. Vorm en regels staan in sectie 4 van `../uni-exercises/SKILL.md`. Tijdens het overhoren meld je de rijen pas bij "stop", samen met de kaart.
+
+Beantwoordt hij het punt later twee keer juist zonder hint, voeg dan achteraan in *Wat hielp* `(opgelost <datum>)` toe. Is die cel nog leeg, noteer dan eerst kort welke uitleg hielp, als je dat weet.

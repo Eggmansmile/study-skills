@@ -39,7 +39,7 @@ Lees vóór je antwoordt het bestand van de modus, als het nog niet in je contex
 - Maak geen note tenzij hij erom vraagt, behalve het verwarringslog (sectie 4). Bordnotes: een oefening gaat naar Excalidraw (`excalidraw-diagrams`), theorie naar de slide-PDF (`slide-pdf`).
 
 ## 4. Verwarringslog
-Bleek uit de vraag dat hij een begrip van een vak niet snapte of verwarde, voeg dan na je antwoord één rij toe aan `Verwarring <Vak>.md` in de vakmap, zonder het te vragen of te melden. Bestaat het bestand niet, maak het dan:
+Bleek uit de vraag dat hij een begrip van een vak niet snapte of verwarde, voeg dan na je antwoord één rij toe aan `Verwarring <Vak>.md` in de vakmap, zonder het te vragen. Meld ze in één korte regel onderaan (*Gelogd: je dacht dat V_cm nul is bij V₊ = V₋.*), zodat hij een verkeerde inschatting kan verbeteren. Bestaat het bestand niet, maak het dan:
 
 ```markdown
 *Zie ook: [[<Vakdashboard>]]*

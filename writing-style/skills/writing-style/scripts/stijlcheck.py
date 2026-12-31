@@ -2,9 +2,10 @@
 """Meldt stijlproblemen in studietekst (.md, .typ, .tex, .txt) en telt de prozawoorden. Wijzigt niets, exit altijd 0 (behalve --self-test en --budget).
 
 Gebruik: stijlcheck.py <bestand> [...]            ('-' = stdin; meerdere bestanden: ook herhaling ertussen)
-         stijlcheck.py --compare [--budget] <oud> <nieuw>
+         stijlcheck.py --compare [--budget] [--sectie] <oud> <nieuw>
              woorden oud en nieuw, verloren of nieuwe getallen, twijfelwoorden, voorwaarden, termen en samengeperste zinnen.
-             Twee mappen mag ook (zelfde bestandsnamen). Met --budget is de exitcode 1 als het totaal steeg.
+             Twee mappen mag ook (zelfde bestandsnamen). Met --budget is de exitcode 1 als het totaal steeg,
+             --sectie meldt elke sectie die groeide (één sectie per bestand).
          stijlcheck.py --self-test
          stijlcheck.py --quiet <bestand>...   (meldingen gegroepeerd per soort)
 Een melding is een hint, geen fout: de regels en hun bewijs staan in SKILL.md en references/onderzoek.md.
@@ -534,12 +535,22 @@ def samengeperst(oud, nieuw):
     return uit
 
 
-def compare_alles(oud, nieuw, budget=False):
+def groei(paren):
+    """Meldt per sectie of ze langer werd. Een hint: groei mag, met een reden."""
+    langer = [(n, a, b) for n, a, b in paren if b > a]
+    for n, a, b in langer:
+        print(f"SECTIE GROEIDE: {n} {verschil(a, b)}. Noem wat er slecht uitgelegd was, of schrap {b - a} woorden")
+    if len(paren) > 2 and len(langer) > len(paren) / 2:
+        print(f"MEESTE SECTIES GROEIDEN: {len(langer)} van {len(paren)}. Schrap opnieuw of kies ook te lange secties")
+
+
+def compare_alles(oud, nieuw, budget=False, sectie=False):
     """Twee bestanden of twee mappen. Geeft de exitcode."""
     if os.path.isdir(oud) != os.path.isdir(nieuw):
         sys.exit("geef twee bestanden of twee mappen")
     if not os.path.isdir(oud):
         a, b = compare(oud, nieuw)
+        paren = [(os.path.basename(nieuw), a, b)]
     else:
         lijst = lambda d: {x for x in os.listdir(d) if x.endswith((".typ", ".tex", ".md")) and x not in ("PLAN.md", "OUTLINE.md")}
         namen, tellen = sorted(lijst(oud) | lijst(nieuw)), []
@@ -554,6 +565,9 @@ def compare_alles(oud, nieuw, budget=False):
             print(f"  {n}: {verschil(x, y)}")
         a, b = (sum(x[k] for x in tellen) for k in (0, 1))
         print(f"  TOTAAL: {verschil(a, b)}")
+        paren = [(n, *t) for n, t in zip(namen, tellen)]
+    if sectie:
+        groei(paren)
     if budget and b > a:
         print(f"BUDGET OVERSCHREDEN: {b - a} woorden meer dan de oude tekst")
         return 1
@@ -674,6 +688,9 @@ def self_test():
         ok = "PLAN.md" not in loop(compare_alles, o, n)
         fout += not ok
         print(("ok   " if ok else "FOUT ") + "PLAN.md telt niet mee")
+        ok = "SECTIE GROEIDE: a.md" in loop(compare_alles, o, n, False, True) and "GROEIDE" not in loop(compare_alles, n, o, False, True)
+        fout += not ok
+        print(("ok   " if ok else "FOUT ") + "--sectie meldt enkel groei")
         for naam, a, b, moet in (("budget faalt bij groei", o, n, 1), ("budget slaagt bij krimp", n, o, 0)):
             with contextlib.redirect_stdout(io.StringIO()):
                 ok = compare_alles(a, b, budget=True) == moet
@@ -692,10 +709,10 @@ if __name__ == "__main__":
     if args[:1] == ["--self-test"]:
         sys.exit(bool(self_test()))
     elif args[:1] == ["--compare"]:
-        paden = [x for x in args[1:] if x != "--budget"]
+        paden = [x for x in args[1:] if x not in ("--budget", "--sectie")]
         if len(paden) != 2:
-            sys.exit("gebruik: stijlcheck.py --compare [--budget] <oud> <nieuw>")
-        sys.exit(compare_alles(*paden, budget="--budget" in args))
+            sys.exit("gebruik: stijlcheck.py --compare [--budget] [--sectie] <oud> <nieuw>")
+        sys.exit(compare_alles(*paden, budget="--budget" in args, sectie="--sectie" in args))
     else:
         kort = "--quiet" in args
         args = [a for a in args if a != "--quiet"]

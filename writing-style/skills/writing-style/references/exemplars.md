@@ -3,35 +3,48 @@
 Ze tonen het gewenste niveau van duidelijkheid, geen vast stramien. Kijk waarom elk voorbeeld werkt en kies de opbouw die bij je onderwerp past.
 
 ## Inhoud
-- 1. Mechanisme met figuur (Typst)
+- 1. Van probleem naar oplossing (LaTeX)
 - 2. Verwarbare begrippen (Typst)
 - 3. Afleiding (LaTeX)
-- 4. Drie of meer opties vergelijken (Typst)
-- 5. Uitgewerkte oefening (Typst)
-- 6. Voor- en nadelen (Typst)
+- 4. Uitgewerkte oefening (Typst)
+- 5. Voor- en nadelen (Typst)
 
-## 1. Mechanisme met figuur (Typst)
-**Fout:** alles klopt, maar je leest niet waarom de amplitude daalt, en de figuur staat een pagina verder.
+## 1. Van probleem naar oplossing (LaTeX)
+Uit de samenvatting van Elektrische Machines. Ruben prees de opbouw van deze sectie na drie mislukte versies.
 
-> Ook de *inductive proximity sensor* gebruikt zo'n LC-kring om metaal te detecteren. Een oscillator voedt een open spoel, die een hoogfrequent magnetisch veld opwekt. In een naderend metalen voorwerp wekt dat veld wervelstromen op, die energie dissiperen in de ohmse weerstand van het metaal. Daardoor daalt de oscillatie-amplitude en schakelt een amplitudedetector de uitgang om.
+```latex
+\subsection{Zware last starten: externe rotorweerstanden}
 
-**Goed:** eerst het beeld, dan de figuur, dan het mechanisme en de grens.
+De vorige methodes beperken de startstroom, maar verlagen ook het startkoppel. Voor een zware last, zoals een trein met vijftig wagons, wil je net een \textbf{groot startkoppel}. Daarom blijf je van de spanning af en verander je de \textbf{rotor}: bij een \textbf{gewikkelde rotor} zet je via sleepringen en borstels externe weerstanden in de rotorkring (\autoref{fig:externerotorweerstandenschema.png}).
 
-```typst
-Een *inductive proximity sensor* werkt als een schommel die telkens een klein duwtje krijgt: zolang niets afremt, blijft ze even hoog gaan. De oscillator geeft de duwtjes, de LC-kring is de schommel en naderend metaal is de rem.
+\imfig{externerotorweerstandenschema.png}{0.52}{Weerstandenbank in de rotorkring. De contactoren MC1, MC2 en MC3 sluiten de weerstanden stap voor stap kort}{fig:externerotorweerstandenschema.png}
 
-#figure(image("assets/L6-proximity.png", width: 75%), caption: [Metaal remt de trilling in de LC-kring af.]) <fig:L6-proximity>
+Meer rotorweerstand verandert de karakteristiek op twee manieren (\autoref{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}):
+\begin{itemize}
+  \item \textbf{Koppel:} het kipkoppel blijft even groot, maar treedt op bij een lager toerental. Met de grootste weerstand (T4) ligt het bij stilstand.
+  \item \textbf{Stroom:} de startstroom uit het net daalt (C4 tegenover C1), omdat de externe weerstand $R_x$ (herleid naar de stator) in serie in de rotorkring staat:
+  \begin{equation*}
+    I_\text{start} \approx \frac{V_\phi}{\sqrt{(R_1 + R_2 + R_x)^2 + (X_1 + X_2)^2}}
+  \end{equation*}
+\end{itemize}
 
-De spoel van de LC-kring is aan één kant open en stuurt een hoogfrequent magnetisch veld naar buiten (@fig:L6-proximity). Komt er metaal in dat veld, dan ontstaan er *wervelstromen* (_eddy currents_) in het metaal. Die stromen warmen het metaal op, en die energie komt uit de LC-kring. Daardoor *daalt de amplitude* van de trilling, tot een amplitudedetector de uitgang omschakelt.
+\imfig{startstroomenstartkoppelbijverschillenderotorweerstanden.png}{0.46}{Koppel (rood) en statorstroom (blauw) tegen het toerental: T4 en C4 met alle weerstand, T1 en C1 zonder externe weerstand}{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}
 
-Het verband tussen amplitude en afstand is sterk niet-lineair, dus gebruik je de sensor enkel om *aan of uit* te schakelen. In kunststof ontstaan geen wervelstromen, dus kies je daar een capacitieve sensor.
+Zonder die weerstanden (T1) komt de trein wel in beweging, maar heel traag. De grote stroom, hier vier keer nominaal, loopt dan minutenlang. Dat geeft zestien keer meer opwarming in de kabels en de wikkelingen, terwijl de rotor bij laag toerental slecht koelt.
 
-*Wanneer kies je hem?*
-- *Uitgang:* aan of uit
-- *Materiaal:* enkel metaal
-- *Afstand:* enkele millimeters tot centimeters
+Met de weerstanden start je van T4 naar T1. Het lage startkoppel van T1 speelt dus geen rol, want op T1 draait de motor al bijna op volle snelheid.
+\begin{enumerate}
+  \item \textbf{Start op T4:} het koppel is meteen maximaal.
+  \item \textbf{Versnellen:} zakt het koppel, dan sluit je een trap kort (T3, T2) en spring je terug naar een hoog koppel.
+  \item \textbf{Bedrijf op T1:} alle externe weerstanden zijn kortgesloten, zodat slip en verlies klein blijven.
+\end{enumerate}
 ```
-*Op de figuur, met pijl gezet vóór ze in de tekst komt:* "HF-veld" bij de spoel, "wervelstromen nemen energie weg" in het metaal, "amplitude daalt" bij het signaal. Zonder die labels is het voorbeeld niet af.
+**Waarom dit werkt**
+- De eerste zinnen noemen het probleem (zware last, te laag startkoppel) en meteen de oplossing (de rotor veranderen, niet de spanning), zonder labels.
+- Elke alinea heeft één taak: probleem en oplossing, effect, waarom niet zonder, stappen.
+- De twee effecten zijn bullets en de start is een genummerde lijst, elk naast de figuur.
+
+**Waarom de vorige versies mislukten:** ze openden met gevolgen (opwarming, lange stroom) vóór duidelijk was waar de sectie over ging, en alles stond in één of twee dichte alinea's.
 
 ## 2. Verwarbare begrippen (Typst)
 Het getallenvoorbeeld komt vóór de definitie, en elk nieuw begrip wordt eerst ingevoerd.
@@ -84,25 +97,7 @@ Bij een motor met permanente magneten ligt $\varphi$ vast, dus is het koppel daa
 ```
 *Op de figuur:* $B$, $I_a$, $F$ op beide zijden en de straal $r$.
 
-## 4. Drie of meer opties vergelijken (Typst)
-Eerst het ene verschil dat alles verklaart, dan de tabel, dan de keuze. Zonder die eerste zin is de tabel een lijst om vanbuiten te leren.
-
-```typst
-Alle drie meten ze temperatuur, maar het signaal ontstaat anders. In een *RTD* en een *thermistor* verandert de weerstand, dus moet je er een stroom door sturen. Een *thermokoppel* wekt zelf een spanning op en heeft geen voeding nodig, maar die spanning hangt af van het verschil tussen de meetlas en de referentielas.
-
-#table(
-  columns: 4,
-  table.header([], [*RTD*], [*Thermistor (NTC)*], [*Thermokoppel*]),
-  [Wat verandert], [$R$ stijgt met $T$], [$R$ daalt sterk met $T$], [spanning uit $T_"meet" - T_"ref"$],
-  [Verband], [bijna lineair], [exponentieel], [licht gekromd],
-  [Sterk punt], [nauwkeurig en stabiel], [grote gevoeligheid], [groot bereik],
-  [Let op], [zelfopwarming], [klein bereik, zelfopwarming], [referentielas compenseren],
-)
-
-*Kiezen:* neem een RTD als nauwkeurigheid telt, een thermistor voor een kleine verandering in een smal bereik en een thermokoppel voor hoge temperaturen.
-```
-
-## 5. Uitgewerkte oefening (Typst)
+## 4. Uitgewerkte oefening (Typst)
 De oplossing staat direct onder de vraag, eerst in symbolen en dan met getallen.
 
 ```typst
@@ -125,7 +120,7 @@ Vergelijk die fout met het nuttige signaal.
 $ epsilon = V_"fout" / (V_1 - V_2) = (50 "µV") / (5 "mV") = 0","01 = 1 "%" $
 ```
 
-## 6. Voor- en nadelen (Typst)
+## 5. Voor- en nadelen (Typst)
 **Fout:** lopende tekst met een bolletje ervoor.
 
 ```typst

@@ -3,7 +3,7 @@
 Laad dit bestand bij het opstellen, grondig herwerken of nakijken van een hoofdstuk of hele samenvatting, en bij een fixlijst.
 
 ## 1. Verzamelen
-Maak eerst een **bronnenlijst per hoofdstuk** in `PLAN.md`: loop elke rij van de tabel in `SKILL.md` sectie 1 af en noteer bestand en pagina of tijdstip, of *niet gevonden*. Zet er elk bestand in dat er is (zoek in de vakmap en vraag naar geüploade PDF's), elke andere samenvatting apart, met de status *gelezen* of *ontbreekt*. Begin de triage pas als elke rij een status heeft.
+Maak eerst een **bronnenlijst per hoofdstuk** in `PLAN.md`: loop elke rij van de tabel in `bronnen.md` af en noteer bestand en pagina of tijdstip, of *niet gevonden*. Zet er elk bestand in dat er is (zoek in de vakmap en vraag naar geüploade PDF's), elke andere samenvatting apart, met de status *gelezen* of *ontbreekt*. Begin de triage pas als elke rij een status heeft.
 
 - **Transcripts zijn verplicht**: begin niet aan een hoofdstuk voor je het transcript van die les las, tenzij *niet gevonden* in de bronnenlijst staat. Zoek het tijdstip van het onderwerp en lees dat stuk volledig door tot het volgende onderwerp, niet enkel de zoekhit, want een docent voegt later vaak praktijkinzichten toe (wat men vandaag gebruikt, wat te duur is). Neem de redenering over, niet de spreektaal. Noteer met een letterlijk citaat hoe de docent het onderwerp inleidt en wat hij als belangrijk, examenstof of niet te kennen aanduidt. Meld per hoofdstuk of er een transcript was.
 - **Examenvragen** sorteer je per hoofdstuk. Ze bepalen het rendement in stap 2, en elke gestelde vraag moet met de tekst te beantwoorden zijn.
@@ -19,7 +19,7 @@ Maak eerst een **bronnenlijst per hoofdstuk** in `PLAN.md`: loop elke rij van de
 
 Schrijf in *Sectie* de kop letterlijk (`Bovenkop > Kop` als de titel twee keer voorkomt) of het `<label>`, want `triagecheck.py` zoekt erop.
 
-- **KEEP** (standaard): de uitleg klopt en is te volgen. Je verandert geen woord. Geef KEEP pas nadat je slides en transcript per onderwerp naast de tekst legde en elke rekenoefening narekende (`SKILL.md` 3.7), want wat ontbreekt zie je niet in de tekst zelf.
+- **KEEP** (standaard): de uitleg klopt en is te volgen. Je verandert geen woord. Geef KEEP pas nadat je slides en transcript per onderwerp naast de tekst legde en elke rekenoefening narekende (`formules.md`), want wat ontbreekt zie je niet in de tekst zelf.
 - **TRIM:** de uitleg klopt, maar bevat herhaling, bijzaken of een tweede voorbeeld. Schrap volledige zinnen volgens `condense.md` en voeg niets toe.
 - **PATCH:** de opbouw is goed. Noem de punten (ontbrekende stap, figuur, notatie, fout) en raak enkel die aan.
 - **REWRITE:** een aanwijsbaar probleem dat losse punten niet oplossen: een fixpunt, een open punt in `Verwarring <Vak>.md`, een ontbrekend mechanisme of een verkeerde opbouw. Ook als een lezer na één lezing niet kan zeggen wat een grootheid is of waarom een stap volgt. Bij drie of meer PATCH-punten in één subsectie overweeg je REWRITE.
@@ -44,14 +44,14 @@ Beslis dit **vóór het schrijven** per onderwerp, met de nadruk van de docent e
 - **Verwarbare paren** en **figuren**: per figuur de pdf en de pagina, en het pad van het opgehaalde beeld. Haal ze op met `pdfimages` terwijl je het plan maakt (`references/figures.md`, sectie 1). "Zelf tekenen" mag er enkel staan met de bekeken pagina's en de reden erbij.
 - **Fixpunten** die in dit hoofdstuk vallen, met hun nummer.
 
-Een vergelijkingstabel volgt `SKILL.md` sectie 2, nooit als vaste regel per hoofdstuk. Vroeg Ruben al om de herwerking, ga dan na het plan meteen door, behalve met onderwerpen die je wilt weglaten.
+Een vergelijkingstabel volgt `SKILL.md` (Proza, lijst of tabel), nooit als vaste regel per hoofdstuk. Vroeg Ruben al om de herwerking, ga dan na het plan meteen door, behalve met onderwerpen die je wilt weglaten.
 
 ## 3. Uitvoeren volgens de triage
 1. **Eén hoofdstuk per pass**, nooit het hele document tegelijk. Geef workers per hoofdstuk een eigen opdracht met hun deel van `PLAN.md` (inclusief de triage), de bronnen, de paden van de opgehaalde figuren, `references/exemplars.md` en het verbod om zelf figuren te tekenen (`references/figures.md`, sectie 1). Draai na elk geschreven hoofdstuk `stijlcheck.py --quiet` (de subagent zelf als hij een shell heeft, anders jij) en herstel puntkomma's, vet-overschot en te lange zinnen.
 2. **Maak voor elk REWRITE-stuk eerst een feitenlijst** uit de oude tekst en de slides: feiten, getallen, voorwaarden, formules, figuren.
 3. **Schrijf een REWRITE-sectie nieuw** vanuit plan, bronnen en feitenlijst, niet met kleine edits, want dan blijft de oude structuur staan. PATCH doe je met gerichte edits en KEEP laat je staan. Overschrijf nooit een heel bestand zolang er een KEEP- of PATCH-rij in staat.
 4. **Controleer de diff.** Draai `uv run python <skill-map>/scripts/triagecheck.py PLAN.md <oud> <nieuw>` (bestanden of mappen, met als oud een kopie of `git show` van vooraf) en herstel elke `FOUT`. Het script controleert KEEP en TRIM. Controleer PATCH zelf met `git diff --word-diff` en draai elke wijziging buiten de PATCH-punten terug. Lees de diff van het eerste worker-hoofdstuk volledig voor je de rest uitbesteedt, en toets elk voorstel van een worker aan de slides. Een fixpunt of notatiecorrectie die ook daar geldt, zet je eerst als PATCH in de triage.
-5. **Vergelijk na elk hoofdstuk** met `stijlcheck.py --compare --budget <oud> <nieuw>` en verklaar wat verdween. Meldt het script `BUDGET OVERSCHREDEN`, schrap dan eerst herhaling in dat hoofdstuk voor je verdergaat, of meld waarom de groei nodig is. Draai het script daarna op alle hoofdstukken samen (`SKILL.md` sectie 8, punt 6).
+5. **Vergelijk na elk hoofdstuk** met `stijlcheck.py --compare --budget <oud> <nieuw>` en verklaar wat verdween. Meldt het script `BUDGET OVERSCHREDEN`, schrap dan eerst herhaling in dat hoofdstuk voor je verdergaat, of meld waarom de groei nodig is. Draai het script daarna op alle hoofdstukken samen (`SKILL.md`, Controle), want dan vindt het ook herhaling en symbolen met twee betekenissen.
 6. **Aparte controleronde met altijd beide vragen:** wat staat in de bronnen en niet in de tekst, en wat kan weg? Enkel naar gaten zoeken maakt de tekst langer.
 7. **Vergelijk de hoofdstukken onderling:** leg begrippen en grenswaarden die in meer dan één hoofdstuk staan (de duur van een spanningsdip) naast elkaar. Lossen de slides een tegenspraak niet op, meld ze dan aan Ruben.
 
@@ -65,7 +65,7 @@ De laatste rij is het totaal. Steeg dat, zeg het dan in de eerste zin van je ver
 Sluit af met de fixlijst: per nummer *opgelost* (met plaats) of *open* (met reden).
 
 ## 4. Verse lezer
-Bedenk per hoofdstuk 2 of 3 examenvragen, die niet in de tekst komen. Geef enkel de tekst en de vragen aan een lichter model dat de tekst niet schreef (`agy-worker -e low`, anders `sonnet`):
+De korte versie per sectie staat in `SKILL.md` (Controle). Voor een heel hoofdstuk bedenk je daarnaast 2 of 3 examenvragen, die niet in de tekst komen. Geef enkel de tekst en de vragen aan een lichter model dat de tekst niet schreef (`agy-worker -e low`, anders `sonnet`):
 1. **Verander de vraag**, zodat voorkennis niet volstaat, en mik op oorzaak-gevolg, tekens en randgevallen in plaats van vlotheid: een ander teken, een andere waarde, een anonieme naam ("sensor X") of een voorwaarde die net niet geldt.
 2. **Hij antwoordt enkel uit de tekst en citeert de gebruikte zin.** Geen citaat telt als niet beantwoord.
 3. **Hij noemt per sectie** waar hij een *waarom* mist, en minstens één zin die weg kan.
