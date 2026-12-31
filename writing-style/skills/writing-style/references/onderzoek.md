@@ -189,6 +189,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2026-12-31 | 0.11.5: formules staan inline, ook als ze al in een kader staan (draait 0.11.4 daarin terug); naar een figuur verwijzen in plaats van haar te beschrijven | correctie van Ruben (P) op EM p. 39 |
 | 2026-12-31 | 0.11.4: een formule die al zichtbaar in de subsectie staat, wordt niet herhaald; eerst het gewone geval, een uitzondering erachter (`formules.md`) | vraag van Ruben (P): de tekst voelt te ingewikkeld, met EM p. 39 als voorbeeld. Niet getest |
 | 2026-12-31 | 0.11.3: oordeel KEEP/TRIM/PATCH/REWRITE vóór elke herschrijving; korter of even lang in plaats van even lang; de verse lezer noemt eerst wat weg kan | vraag van Ruben (P), voorstel uit een review die hij doorgaf. Past bij de bronnen over groei in "Tekst van LLM's". Cekini e.a. 2026: korter is niet vanzelf makkelijker, dus de schakels blijven beschermd. Niet getest |
 | 2026-12-31 | 0.11.2: "Vertrek van de oude tekst" geldt niet voor een REWRITE-sectie (`condense.md`) | tegenspraak met `full-summary.md` sectie 3, gemeld in een review die Ruben doorgaf. Redenering, niet getest |

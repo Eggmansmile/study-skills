@@ -6,7 +6,7 @@
 - **Test een formule buiten het eenvoudigste geval** ($p > 1$, belast, niet-ideaal). Klopt ze daar niet, zet de voorwaarde erbij of splits het symbool ($\omega_e$ elektrisch, $\omega_s$ voor het veld).
 
 ## Formules in de tekst
-- **Een verband krijgt zijn formule.** Bij *evenredig met, daalt met* of *hangt af van* staat ze in dezelfde zin of er direct onder, tenzij ze al zichtbaar in dezelfde subsectie staat. Dan noem je enkel de grootheden.
+- **Een verband krijgt zijn formule.** Bij *evenredig met, daalt met* of *hangt af van* staat ze in dezelfde zin of er direct onder, ook als ze al in een kader erboven staat. Toont een figuur het verloop, verwijs dan naar de figuur en beschrijf niet hoe ze eruitziet.
 - **Een wet of begrip dat de student al kent** krijgt zijn korte formule tussen haakjes (*de geïnduceerde spanning ($e = Blv$)*) en de link met eerdere leerstof (*dit is de tegen-EMK van de DC-motor*), zonder nieuwe uitleg.
 - **Voorwaarden** staan in een gewone zin naast de formule, niet in de `met`-zin. Leg eerst het gewone geval helemaal uit en zet een uitzondering (verzadiging, $p > 1$) in een korte zin erachter, niet midden in de redenering. Zijn er meerdere formules voor dezelfde grootheid, zeg dan wanneer je welke kiest.
 - **Leg elke slideformule naast het schema en de tekst.** Ontbreekt een element, zeg dan wat verandert of verwaarloosd is en schrijf de passende formule uit (*met een externe weerstand wordt $R_2$ overal $R_2 + R_x$, en $R_{Th}$ is hier verwaarloosd*). Volgt dat uit het schema, dan is het geen gok en dus geen `TODO`. Meld het verschil met de slide in je bericht.
