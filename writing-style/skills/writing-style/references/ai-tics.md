@@ -13,6 +13,8 @@ Stijlafspraak zonder bewezen leerwinst (zie `onderzoek.md`), voor het nalezen. E
 | enerzijds… anderzijds…, kortom, al met al | *maar*, of het besluit zelf |
 | cruciaal, essentieel, robuust, naadloos, baanbrekend, een breed scala | het concrete kenmerk |
 | …, zorgend voor een hogere stroom | …, waardoor de stroom stijgt |
+| de spanning opgewekt door het draaiveld (deelwoord achter het naamwoord) | de spanning die het draaiveld opwekt |
+| gewoon, simpelweg, uiteraard, vanzelfsprekend, zoals je ziet, simply, it's easy | (schrap, want wie hier vastloopt heeft er niets aan). *Het gewone geval* en *simply supported* mogen |
 | het model suggereert, de tekst betoogt | volgens het model |
 | energieomzettingsefficiëntieverbetering (gestapelde naamwoorden) | het rendement van de omzetting stijgt |
 | em-dash (`—`), puntkomma of haakjes om een redenering samen te persen | punt, komma of bindwoord |

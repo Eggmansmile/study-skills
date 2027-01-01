@@ -6,6 +6,7 @@ Laad dit bestand vanaf een volledige sectie. Zoek het begrip met `rg` in Nederla
 |---|---|
 | Slides (laatste versie) | begrippen, notatie, formules, figuren |
 | Transcripts van lesvideo's (`fd -I -e srt -e vtt`, `*transcript*`) | hoe de docent het mechanisme uitlegt, voorbeelden, "dit is belangrijk" |
+| Exam-scope: vakdashboard, studieplan, aankondiging of laatste les | wat je uitwerkt en wat kort mag. Lees dit eerst |
 | Voorbeeldexamens, examenvragen, examenfeedback | wat je moet kunnen en waar studenten fouten maken |
 | Oefenzittingen en uitwerkingen | rekenvoorbeelden en getallen |
 | Rubens notities, fixlijst, `Verwarring <Vak>.md` | waar de uitleg eerder mislukte |

@@ -28,7 +28,7 @@ Modules volgens de inhoud:
 - formules, afleidingen, symbolen, rekenvoorbeelden of examenvragen: `references/formules.md`
 - een figuur kiezen, plaatsen, annoteren of tekenen: `references/figures.md`
 - herschrijven, inkorten of notes verbeteren: `references/condense.md` (gaat voor bij conflict)
-- een nieuwe of zwakke uitleg: `references/exemplars.md`
+- een nieuwe of zwakke uitleg, of een sectie herschrijven: `references/exemplars.md`
 
 ## De kern
 1. **Bepaal vooraf** wat de lezer hierna moet kunnen uitleggen, tekenen of berekenen en waar hij vastloopt. Geef die moeilijke stap de ruimte, en de makkelijke één zin of niets. Kies de opbouw die bij deze inhoud past, geen vast stramien.
@@ -39,13 +39,13 @@ Modules volgens de inhoud:
    *Fout:* Stroom stijgt → I²R stijgt → sensor warmt op → meetfout.
    *Goed:* De meetstroom ontwikkelt vermogen $P = I^2 R$, waardoor de sensor zichzelf opwarmt en de meting te hoog uitvalt.
 6. **Houd een rode draad.** Elke alinea beantwoordt één vraag, en die vragen volgen op elkaar: wat gebeurt er, waarom gebruik je het, wat heb je ervoor nodig. Schrijf het verband uit in gewone zinnen, zonder losse labels als **Probleem:** of **Oplossing:**. Dat geldt voor beschrijvende tekst: een uitgewerkte oefening houdt *Gegeven*, *Gevraagd* en *Oplossing*. Een vetgedrukte volzin die iets belangrijks zegt mag wel.
-7. **Kies op waarde.** Een feit komt erin als het op een slide staat, in een examenvraag voorkomt, door de docent als te kennen is aangeduid of nodig is voor de volgende zin. Wat de docent overslaat, laat je weg, ook uit tabellen en figuren. Figuren en voorbeelden uit de slides zijn de eerste kandidaten.
+7. **Kies op waarde.** De exam-scope van de docent bepaalt wat je uitwerkt, dus zoek die eerst. Een feit komt erin als het binnen die scope valt, in een examenvraag voorkomt of nodig is voor de volgende zin. Dat het op een slide staat, is op zich geen reden: buiten de scope krijgt een onderwerp hoogstens 2 tot 3 zinnen. Is er geen scope bekend, kies dan wat de docent in les of transcript als te kennen aanduidt, en anders wat je nodig hebt om de stof uit te leggen of te berekenen. Wat de docent overslaat, laat je weg, ook uit tabellen en figuren. Figuren en voorbeelden uit de slides zijn de eerste kandidaten.
 8. **Ruim verwarring op.** Lijken twee begrippen of methodes op elkaar, zeg dan wat verschilt en wanneer je welke kiest. Een denkfout noem je enkel als ze gedocumenteerd is (`Verwarring <Vak>.md`, examenfeedback, transcript) én punten kost.
 9. **Leg elk begrip één keer volledig uit.** Elders herhaal je klein wat de lezer daar nodig heeft, ook een figuur of schema. Een verwijzing alleen volstaat niet.
 
 ## Proza, lijst of tabel
 - **Proza** voor mechanismen, redeneringen en definities die op elkaar voortbouwen. Breek een alinea af waar de gedachte wisselt, meestal vóór ~80 woorden.
-- **Bullets** voor wat je opsomt: eigenschappen, types, keuzeredenen en kerngetallen. Eén eigenschap per bullet, met de kern in het vet. Heeft een punt een reden nodig, schrijf dan een volledige zin. Heeft bijna elk punt er een, dan is het proza. Leid de lijst in met een zin, groepeer boven ~6 items en gebruik hoogstens één niveau subbullets.
+- **Bullets** voor wat je opsomt: eigenschappen, types, keuzeredenen en kerngetallen. Eén eigenschap per bullet, met de kern in het vet. Geef alle punten van een lijst dezelfde zinsvorm en ongeveer dezelfde lengte. Heeft één punt een reden nodig, schrijf ze dan allemaal als volledige zin. Heeft bijna elk punt er een, dan is het proza. Leid de lijst in met een zin, groepeer boven ~6 items en gebruik hoogstens één niveau subbullets.
 - **Voor- en nadelen:** *Voordelen:* en *Nadelen:* op een eigen regel, met bullets eronder. De werking en de redenen staan in de uitleg erboven, dus herhaal die niet in de bullets. Is er maar één, dan mag het in de tekst.
 - **Zware opsommingen splitsen.** Staan er 3 of meer gevolgen met elk een formule in één blok, of heeft elk genummerd item een eigen redenering van meer dan 2 zinnen, maak er dan korte alinea's van met elk een vette kernzin vooraan. Doe dat voor alle punten van de reeks.
 - **Genummerde stappen** voor een procedure of een aangekondigd aantal. Eén handeling per stap, de voorwaarde eerst.
@@ -53,8 +53,8 @@ Modules volgens de inhoud:
 - **Gelijke types** (een reeks sensoren) krijgen dezelfde volgorde: werking, kernformule, eigenschappen, keuzevoorwaarde.
 
 ## Zinnen
-- Zet onderwerp en werkwoord dicht bij elkaar en begin met wat de lezer al kent. Een definitie of lange bijzin ertussen wordt een aparte zin. Splits ook gestapelde naamwoorden en zinnen met meerdere nieuwe stappen.
-- Gebruik gewone woorden, zonder ambtelijke taal of naamwoordstijl, en herhaal de vakterm in plaats van een synoniem. Schrijf *die spanningsval* in plaats van een los *dit*. Gangbare afkortingen (DC) mogen.
+- Zet onderwerp en werkwoord dicht bij elkaar. Begin met wat de lezer al kent en eindig met het nieuwe dat telt, niet met een bijzaak. Een definitie of lange bijzin ertussen wordt een aparte zin. Splits ook gestapelde naamwoorden en zinnen met meerdere nieuwe stappen.
+- Gebruik gewone woorden, zonder ambtelijke taal of naamwoordstijl. Zet de handeling in het werkwoord (*begrenst de stroom*, niet *zorgt voor een begrenzing van de stroom*) en herhaal de vakterm in plaats van een synoniem. Schrijf *die spanningsval* in plaats van een los *dit*. Gangbare afkortingen (DC) mogen.
 - Schrijf "je", behalve in een laboverslag. Vermijd dubbele ontkenning, en *ook, daarnaast* en *bovendien* als ze niets toevoegen.
 - **Schraptest:** leert een zin niets voor het examen en helpt hij de volgende niet, schrap hem. Schrap nooit een schakel. **Een herschreven sectie wordt korter of blijft even lang, en korter zonder verlies van een schakel is winst.** Voor een nieuwe zin gaat een minder nuttige weg. Groeien mag als de oude tekst geen rode draad had of een resultaat zonder reden gaf, maar niet bij elke sectie (`references/condense.md`, "Lengte bepalen").
 - Behoud een rake zin van Ruben of een sprekend voorbeeld van de docent, en wissel korte en langere zinnen af.
@@ -70,7 +70,7 @@ Modules volgens de inhoud:
 | Argumentatievak (Filosofie) | proza of `#argument((P1, P2), C)`: *Stelling*, *Argument*, *Waarom tegen*. Tabel vanaf 3 posities |
 
 ## Controle
-1. **Volledigheid:** staat elke formule, grens, voorwaarde en elk getal uit de bron erin, of liet je het bewust weg? Vaak vergeten: de algemene formule vóór het bijzondere geval, soort verband, teken en richting, en ≤, ≥ of ≈. Kijk ook of je een figuur of voorbeeld uit de slides wegliet dat de uitleg duidelijker maakte. Bleef bij herschrijven elk *als, enkel, tenzij, meestal* staan?
+1. **Volledigheid:** staat elke formule, grens, voorwaarde en elk getal dat binnen de exam-scope valt erin, of liet je het bewust weg? Vaak vergeten: de algemene formule vóór het bijzondere geval, soort verband, teken en richting, en ≤, ≥ of ≈. Kijk ook of je een figuur of voorbeeld uit de slides wegliet dat de uitleg duidelijker maakte. Bleef bij herschrijven elk *als, enkel, tenzij, meestal* staan?
 2. **Script**, vanaf een sectie of bij een woordgrens: `uv run python <skill-map>/scripts/stijlcheck.py --quiet <bestand>`, en na herschrijven `--compare --sectie <oud> <nieuw>`. Een stijlmelding is een hint. Een verdwenen getal, voorwaarde of eenheid verklaar je of zet je terug. Tel nooit met `wc -w`. Loop langere tekst daarna na op `references/ai-tics.md`.
 3. **Verse lezer**, vanaf een sectie. Jij kent de bronnen en ziet een ontbrekende schakel dus slecht. Zet enkel de nieuwe tekst en haar figuren in een lege map, vul in welke begrippen eerder in het hoofdstuk staan (anders meldt hij die als ontbrekend) en vraag een licht model (`agy-worker -e low -d <map>`, anders `sonnet`):
    > Je miste de les en kent enkel deze tekst en deze begrippen: <lijst>. Leg per alinea in één zin uit waarom het zo werkt en citeer de zin waarop je steunt. Noem daarna eerst elke zin die weg kan of korter kan. Noem pas dan de gaten die je beletten het uit te leggen of een examenvraag te beantwoorden: een ontbrekend waarom, een begrip of symbool vóór zijn uitleg, een *dus* zonder reden, een alinea die niet op de vorige volgt. Geen gaten is een geldig antwoord. Herschrijf niets.
