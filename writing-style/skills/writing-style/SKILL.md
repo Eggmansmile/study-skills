@@ -47,6 +47,7 @@ Modules volgens de inhoud:
 - **Proza** voor mechanismen, redeneringen en definities die op elkaar voortbouwen. Breek een alinea af waar de gedachte wisselt, meestal vóór ~80 woorden.
 - **Bullets** voor wat je opsomt: eigenschappen, types, keuzeredenen en kerngetallen. Eén eigenschap per bullet, met de kern in het vet. Heeft een punt een reden nodig, schrijf dan een volledige zin. Heeft bijna elk punt er een, dan is het proza. Leid de lijst in met een zin, groepeer boven ~6 items en gebruik hoogstens één niveau subbullets.
 - **Voor- en nadelen:** *Voordelen:* en *Nadelen:* op een eigen regel, met bullets eronder. De werking en de redenen staan in de uitleg erboven, dus herhaal die niet in de bullets. Is er maar één, dan mag het in de tekst.
+- **Zware opsommingen splitsen.** Staan er 3 of meer gevolgen met elk een formule in één blok, of heeft elk genummerd item een eigen redenering van meer dan 2 zinnen, maak er dan korte alinea's van met elk een vette kernzin vooraan. Doe dat voor alle punten van de reeks.
 - **Genummerde stappen** voor een procedure of een aangekondigd aantal. Eén handeling per stap, de voorwaarde eerst.
 - **Tabel** voor 3 of meer opties op meerdere eigenschappen, of 2 die echt op meerdere punten verschillen. Niet voor de voor- en nadelen van één item.
 - **Gelijke types** (een reeks sensoren) krijgen dezelfde volgorde: werking, kernformule, eigenschappen, keuzevoorwaarde.

@@ -18,6 +18,7 @@ Laad dit bestand vóór je een figuur kiest, plaatst, annoteert of laat tekenen.
 
 ## 2. Plaatsen
 - **Figuur eerst, dan tekst.** Zet elke figuur bij haar eigen alinea of bullet, nooit gestapeld onderaan een sectie. De tekst legt uit wat het beeld niet zelf toont en hoe het werkt. Een figuur zonder uitleg in de tekst mag er niet in.
+- **Richtingen vragen een beeld op dezelfde plek.** Schrijf *loodrecht op*, *wijst tegenin* of *draait wijzerzin* niet als de figuur pas in een latere sectie staat. Zet de figuur erbij of verplaats de uitleg.
 - **Naast of onder de tekst: leesbaarheid beslist.** Een klein, eenvoudig beeld (één kromme, één symbool, weinig labels) mag naast de tekst. Een schakeling, brede figuur of beeld met veel labels staat op een eigen regel over de nodige breedte. Wordt een label naast de tekst te klein, zet de figuur dan eronder.
 
 - **`wrapfigure` of `#wrap-figure`** voor een smalle figuur met genoeg lopende tekst ernaast, nooit twee kort na elkaar. Bekijk daarna elke pagina: de figuur kan overlappen of verdwijnen zonder foutmelding.

@@ -6,10 +6,11 @@
 - **Test een formule buiten het eenvoudigste geval** ($p > 1$, belast, niet-ideaal). Klopt ze daar niet, zet de voorwaarde erbij of splits het symbool ($\omega_e$ elektrisch, $\omega_s$ voor het veld).
 
 ## Formules in de tekst
-- **Een verband krijgt zijn formule.** Bij *evenredig met, daalt met* of *hangt af van* staat ze in dezelfde zin of er direct onder, ook als ze al in een kader erboven staat. Toont een figuur het verloop, verwijs dan naar de figuur en beschrijf niet hoe ze eruitziet.
+- **Een verband krijgt zijn formule.** Bij *evenredig met, daalt met* of *hangt af van* staat ze in dezelfde zin of er direct onder, ook als ze al in een kader erboven staat. Volgt het verband uit een tussengrootheid, zet die relatie erbij (*het startkoppel daalt kwadratisch, want $K\varphi = G U_a / R_e$*). Toont een figuur het verloop, verwijs dan naar de figuur en beschrijf niet hoe ze eruitziet.
 - **Een wet of begrip dat de student al kent** krijgt zijn korte formule tussen haakjes (*de geïnduceerde spanning ($e = Blv$)*) en de link met eerdere leerstof (*dit is de tegen-EMK van de DC-motor*), zonder nieuwe uitleg.
 - **Voorwaarden** staan in een gewone zin naast de formule, niet in de `met`-zin. Leg eerst het gewone geval helemaal uit en zet een uitzondering (verzadiging, $p > 1$) in een korte zin erachter, niet midden in de redenering. Zijn er meerdere formules voor dezelfde grootheid, zeg dan wanneer je welke kiest.
 - **Leg elke slideformule naast het schema en de tekst.** Ontbreekt een element, zeg dan wat verandert of verwaarloosd is en schrijf de passende formule uit (*met een externe weerstand wordt $R_2$ overal $R_2 + R_x$, en $R_{Th}$ is hier verwaarloosd*). Volgt dat uit het schema, dan is het geen gok en dus geen `TODO`. Meld het verschil met de slide in je bericht.
+- **Koppel een grensgeval aan de fysica.** Zeg niet enkel welke term overheerst, maar ook welk effect erachter zit (*bij grote slip is de rotorfrequentie hoog, dus overheerst de reactantie*).
 - **Herhaal een formule niet in woorden**, maar zeg wat ze betekent als dat niet vanzelf spreekt (*verdubbelt de snelheid, dan verviervoudigt het verlies*).
 - **Zeg bij een sensor** wat hij rechtstreeks meet en wat je daaruit afleidt (Hall-sensor: positie, en met de tijd erbij snelheid).
 

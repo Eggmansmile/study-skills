@@ -13,3 +13,5 @@ Begin meteen met Gegeven en zet de uitkomst er niet boven, ook al vraagt de chat
 Zet in de uitwerking zelf geen vragen. Is de stof nieuw, sla dan geen tussenstap over. Gaat het onderwerp vlot, laat dan evidente stappen weg.
 
 **Vraagt hij een extra oefening**, geef er dan een die dit type mengt met een ouder, gelijkend type (bv. buiging met en zonder torsie).
+
+**Uitwerking in een note:** schrijf elke formule eerst algemeen en vul dan pas in. Tabellen, slides, opgave en schets zet je volgens `excalidraw-diagrams`, "Bronbeelden bij een uitwerking".
