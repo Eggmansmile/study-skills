@@ -194,6 +194,7 @@ Een onderzoeksagent begon van de open vraag in plaats van van deze regels: `~/.c
 ## Logboek
 | Datum | Wijziging | Waarom |
 |---|---|---|
+| 2027-01-01 | 0.12.2: woordenbudget is een realistisch richtgetal in plaats van een harde poort, hoofdideeën gaan voor (Controle 2) | voorkeur van Ruben (P). De harde poort uit 0.12.1 ging samen met te ver schrappen: material properties en charts moesten terug. Niet getest |
 | 2027-01-01 | 0.12.1: woordbudget is een harde poort, gemeten tegen de tekst van vóór de eerste ronde (Controle 2) | twee keer op rij groeide een hoofdstuk terwijl Ruben om minder vroeg. Bestaande budgetregel aangescherpt. Niet getest |
 | 2027-01-01 | 0.12.0: exam-scope eerst (*De kern* 7, Controle 1, `bronnen.md`) | klacht van Ruben na een te volledige herschrijving. Niet getest |
 | 2027-01-01 | 0.11.8: nieuwe kern achteraan de zin, handeling in het werkwoord, gelijke punten in een lijst, deelwoord achter het naamwoord en neerbuigende woorden in `ai-tics.md` en `stijlcheck.py`, `exemplars.md` ook bij herschrijven | extern AI-rapport dat Ruben doorgaf, bronnen zelf nagekeken. Niet overgenomen: per subsectie eerst uitleg en dan een opzoekblok (Diátaxis is een raamwerk voor softwaredocumentatie, een vast stramien botst met *De kern* punt 1 en met formules naast hun uitleg, Mayer 2021), en em-dashes als gevolg van Markdown-training ([Freeburg 2026](https://arxiv.org/abs/2603.27006): verklaring niet getest). Niet getest |
