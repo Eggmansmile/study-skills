@@ -38,7 +38,7 @@ Modules volgens de inhoud:
 5. **Toon elke schakel** met *omdat, doordat, waardoor, dus, maar*. Bij elke *dus* staat de reden vlak ervoor.
    *Fout:* Stroom stijgt → I²R stijgt → sensor warmt op → meetfout.
    *Goed:* De meetstroom ontwikkelt vermogen $P = I^2 R$, waardoor de sensor zichzelf opwarmt en de meting te hoog uitvalt.
-6. **Houd een rode draad.** Elke alinea beantwoordt één vraag, en die vragen volgen op elkaar: wat gebeurt er, waarom gebruik je het, wat heb je ervoor nodig. Schrijf het verband uit in gewone zinnen, zonder labels als **Probleem:** of **Oplossing:**.
+6. **Houd een rode draad.** Elke alinea beantwoordt één vraag, en die vragen volgen op elkaar: wat gebeurt er, waarom gebruik je het, wat heb je ervoor nodig. Schrijf het verband uit in gewone zinnen, zonder losse labels als **Probleem:** of **Oplossing:**. Dat geldt voor beschrijvende tekst: een uitgewerkte oefening houdt *Gegeven*, *Gevraagd* en *Oplossing*. Een vetgedrukte volzin die iets belangrijks zegt mag wel.
 7. **Kies op waarde.** Een feit komt erin als het op een slide staat, in een examenvraag voorkomt, door de docent als te kennen is aangeduid of nodig is voor de volgende zin. Wat de docent overslaat, laat je weg, ook uit tabellen en figuren. Figuren en voorbeelden uit de slides zijn de eerste kandidaten.
 8. **Ruim verwarring op.** Lijken twee begrippen of methodes op elkaar, zeg dan wat verschilt en wanneer je welke kiest. Een denkfout noem je enkel als ze gedocumenteerd is (`Verwarring <Vak>.md`, examenfeedback, transcript) én punten kost.
 9. **Leg elk begrip één keer volledig uit.** Elders herhaal je klein wat de lezer daar nodig heeft, ook een figuur of schema. Een verwijzing alleen volstaat niet.
